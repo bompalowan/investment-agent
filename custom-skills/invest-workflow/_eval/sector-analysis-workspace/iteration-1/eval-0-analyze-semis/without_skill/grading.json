@@ -1,0 +1,44 @@
+{
+  "eval_id": 0,
+  "eval_name": "analyze-semis",
+  "config": "without_skill",
+  "expectations": [
+    {
+      "text": "Report markdown file created in outputs directory",
+      "passed": true,
+      "evidence": "9743 chars"
+    },
+    {
+      "text": "Growth ranking table with composite scores present",
+      "passed": true,
+      "evidence": "Found"
+    },
+    {
+      "text": "Performance vs QQQ benchmark comparison included",
+      "passed": true,
+      "evidence": "QQQ referenced"
+    },
+    {
+      "text": "SEPA quick screen results for top stocks",
+      "passed": true,
+      "evidence": "Found"
+    },
+    {
+      "text": "Sector leaders shortlist with thesis",
+      "passed": true,
+      "evidence": "Found"
+    },
+    {
+      "text": "Data date and source explicitly stated",
+      "passed": true,
+      "evidence": "Found"
+    },
+    {
+      "text": "At least 10 semiconductor stocks analyzed",
+      "passed": true,
+      "evidence": "12 known semi tickers found"
+    }
+  ],
+  "pass_count": 7,
+  "total_count": 7
+}

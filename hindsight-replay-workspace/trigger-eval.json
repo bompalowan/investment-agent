@@ -1,0 +1,22 @@
+[
+  {"query": "hindsight replay MU — I want to see when the best times to buy were in the past year. I know it dropped hard in Q1 but I'm curious what signals were there", "should_trigger": true},
+  {"query": "when should i have bought NVDA? like looking back at the last 2 years, when were the real opportunities that I missed", "should_trigger": true},
+  {"query": "replay AAPL on 2025-08-05 — that was the big Japan crash day right? show me what the data looked like at that moment", "should_trigger": true},
+  {"query": "find past buy moments for TSLA. i always panic sell when it drops and then it recovers. help me see what those bottoms actually looked like", "should_trigger": true},
+  {"query": "time machine AMZN — go back and show me the best entries in the last 6 months with all the SEPA data and sentiment stuff", "should_trigger": true},
+  {"query": "I want to understand what MU looked like on april 7 2025. reconstruct the analysis like im standing there with no future knowledge", "should_trigger": true},
+  {"query": "teach me when to buy GOOGL. use historical data to show me what optimal entries looked like and give me a checklist i can reuse", "should_trigger": true},
+  {"query": "show me the best time to have bought AMD last year. i want to see the fear vs reality analysis at those moments", "should_trigger": true},
+  {"query": "past opportunities for MSFT — when was it actually a good buy in the past year and what made it a good setup at that time?", "should_trigger": true},
+  {"query": "optimal buy history META. show me the top 3 entries with the full SEPA scorecard and sentiment divergence as they were on those dates", "should_trigger": true},
+  {"query": "should I buy NVDA right now? what's the current valuation and entry point look like today", "should_trigger": false},
+  {"query": "deep dive on AAPL — give me the full 8-step analysis with fundamentals, technicals, estimates, and a verdict", "should_trigger": false},
+  {"query": "compare P/E ratios of MSFT vs its peers over the last year. I want charts showing relative valuation", "should_trigger": false},
+  {"query": "analyze the NASDAQ semiconductor sector — rank the top stocks by growth and momentum", "should_trigger": false},
+  {"query": "what is TSLA worth? build me a DCF with sensitivity table and peer comps", "should_trigger": false},
+  {"query": "scan all NASDAQ stocks and give me a sector breakdown by market cap tier", "should_trigger": false},
+  {"query": "MU dropped 5% today — what happened? is this a buying opportunity or should I wait", "should_trigger": false},
+  {"query": "backtest a simple moving average crossover strategy on NVDA for the last 3 years and show me the win rate", "should_trigger": false},
+  {"query": "research NASDAQ semiconductors end to end — full pipeline from universe scan to entry decisions for top picks", "should_trigger": false},
+  {"query": "what's AAPL's earnings history? show me the last 8 quarters of beat/miss with surprise percentages", "should_trigger": false}
+]

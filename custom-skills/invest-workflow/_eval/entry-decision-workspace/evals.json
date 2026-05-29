@@ -1,0 +1,8 @@
+{
+  "skill_name": "entry-decision",
+  "evals": [
+    {"id": 0, "prompt": "what is MSFT worth?", "expected_output": "DCF + relative valuation with blended fair value, sensitivity matrix, bull/base/bear scenarios, entry plan", "files": []},
+    {"id": 1, "prompt": "should I buy AMD right now?", "expected_output": "Full valuation + entry timing with position sizing, stop loss, R:R ratio, and clear verdict", "files": []},
+    {"id": 2, "prompt": "build a DCF for GOOGL and tell me if it's overvalued", "expected_output": "Detailed DCF build with WACC, FCFF projection, terminal value, peer comps, and over/undervalued conclusion", "files": []}
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "ticker": "AMD",
+  "company_name": "Advanced Micro Devices, Inc.",
+  "report_date": "2026-05-29",
+  "source": "Yahoo Finance via yfinance",
+  "price": 514.1069,
+  "market_cap": 838096060416.0,
+  "shares_outstanding": 1630600639.0,
+  "total_debt": 3871000064.0,
+  "cash": 12346999808.0,
+  "beta": 2.399,
+  "sector": "Technology",
+  "industry": "Semiconductors",
+  "rf": 0.044530000686645504,
+  "rf_source": "live 10Y UST (^TNX)",
+  "erp": 0.055,
+  "ke": 0.1764750006866455,
+  "kd": 0.03384138409562165,
+  "wacc": 0.17579589485722455,
+  "hist_cagr": 0.13643599335368428,
+  "y1_growth": 0.5371,
+  "g_terminal": 0.025,
+  "growth_path": [
+    0.5371,
+    0.411575,
+    0.28605,
+    0.16052500000000003,
+    0.035
+  ],
+  "ebit_margin": 0.08089974791545472,
+  "da_pct": 0.11882877642039946,
+  "capex_pct": 0.024665503199534613,
+  "nwc_pct": 0.08136513476827613,
+  "tax_rate": 0.15,
+  "projection_rows": [
+    {
+      "year": "Y1",
+      "revenue": 53243606900.00001,
+      "ebit": 4307394376.319566,
+      "nopat": 3661285219.8716307,
+      "da": 6326872660.135739,
+      "capex": 1313280356.3467133,
+      "nwc": 4332173250.967617,
+      "fcff": 4342704272.693039
+    },
+    {
+      "year": "Y2",
+      "revenue": 75157344409.86751,
+      "ebit": 6080210216.753291,
+      "nopat": 5168178684.240297,
+      "da": 8930855275.231106,
+      "capex": 1853793719.0101118,
+      "nwc": 6115187456.734614,
+      "fcff": 6130052783.726678
+    },
+    {
+      "year": "Y3",
+      "revenue": 96656102778.3101,
+      "ebit": 7819454349.25557,
+      "nopat": 6646536196.867234,
+      "da": 11485526426.710962,
+      "capex": 2384071412.3329544,
+      "nwc": 7864436828.73355,
+      "fcff": 7883554382.511693
+    },
+    {
+      "year": "Y4",
+      "revenue": 112171823676.79834,
+      "ebit": 9074672258.66982,
+      "nopat": 7713471419.869348,
+      "da": 13329240556.35874,
+      "capex": 2766774475.797702,
+      "nwc": 9126875550.666004,
+      "fcff": 9149061949.764381
+    },
+    {
+      "year": "Y5",
+      "revenue": 116097837505.48627,
+      "ebit": 9392285787.723263,
+      "nopat": 7983442919.564774,
+      "da": 13795763975.831295,
+      "capex": 2863611582.450621,
+      "nwc": 9446316194.939314,
+      "fcff": 9469279118.006132
+    }
+  ],
+  "peer_rows": [
+    {
+      "ticker": "NVDA",
+      "pe_fwd": 17.053131,
+      "ev_rev": 20.295,
+      "ev_ebitda": 31.082,
+      "gross_margin": 0.74144995,
+      "rev_growth": 0.852
+    },
+    {
+      "ticker": "AVGO",
+      "pe_fwd": 23.839687,
+      "ev_rev": 30.339,
+      "ev_ebitda": 55.661,
+      "gross_margin": 0.76725996,
+      "rev_growth": 0.295
+    },
+    {
+      "ticker": "INTC",
+      "pe_fwd": 77.56605,
+      "ev_rev": 11.782,
+      "ev_ebitda": 44.69,
+      "gross_margin": 0.372,
+      "rev_growth": 0.072
+    },
+    {
+      "ticker": "QCOM",
+      "pe_fwd": 23.480257,
+      "ev_rev": 5.887,
+      "ev_ebitda": 20.148,
+      "gross_margin": 0.54799,
+      "rev_growth": -0.035
+    },
+    {
+      "ticker": "MRVL",
+      "pe_fwd": 36.935646,
+      "ev_rev": 20.853,
+      "ev_ebitda": 67.015,
+      "gross_margin": 0.51509,
+      "rev_growth": 0.276
+    }
+  ],
+  "peer_medians_raw": {
+    "pe_fwd": 23.839687,
+    "ev_rev": 20.295,
+    "ev_ebitda": 44.69,
+    "gross_margin": 0.54799,
+    "rev_growth": 0.276
+  },
+  "growth_adjustment": 1.1,
+  "relative_components": {
+    "implied_pe": 339.846514990378,
+    "implied_ev_rev": 517.9795730130338,
+    "implied_ev_ebitda": 248.9730863793682
+  },
+  "valuation": {
+    "implied_price_dcf": 168.8548760347193,
+    "implied_price_rel": 339.846514990378,
+    "blended": 254.35069551254867,
+    "terminal_value_pct": 0.9176427293852758,
+    "pv_fcff": 21977768091.529434,
+    "pv_tv": 244881100924.94965,
+    "enterprise_value": 266858869016.47906,
+    "equity_value": 275334868760.47906
+  },
+  "sensitivity": [
+    [
+      175.67618811781426,
+      176.03369500867822,
+      176.41659375427113,
+      176.8276891361464,
+      177.27021481499878
+    ],
+    [
+      171.8938366609705,
+      172.22271784376522,
+      172.57415667011475,
+      172.95055636813646,
+      173.35467411304148
+    ],
+    [
+      168.22833851980107,
+      168.53155345787857,
+      168.8548760347193,
+      169.2003749956865,
+      169.57041295058653
+    ],
+    [
+      164.67405297388888,
+      164.95418402447334,
+      165.25229571895352,
+      165.5701766316052,
+      165.90986068987795
+    ],
+    [
+      161.2258018950512,
+      161.48511134702943,
+      161.76054742041228,
+      162.05366278333193,
+      162.36621603368195
+    ]
+  ],
+  "scenarios": {
+    "bull": 219.58554973991735,
+    "base": 168.8548760347193,
+    "bear": 128.20506098820798
+  },
+  "technicals": {
+    "ma50": 328.1086016845703,
+    "ma150": 256.7838004557292,
+    "ma200": 237.57305030822755,
+    "ma200_20_sessions_ago": 210.38029960632323,
+    "pivot": 458.7900085449219,
+    "buy_zone_low": 458.7900085449219,
+    "buy_zone_high": 481.729508972168,
+    "in_buy_zone": false,
+    "extended": true,
+    "avg_vol_20d": 38647452.2,
+    "today_vol": 8037444.0,
+    "vol_ratio": 0.20796827584924213,
+    "breakout_ratio": 0.907501753142861
+  },
+  "position_sizing": {
+    "risk_pct": 0.01,
+    "stop_price": 472.97834800000004,
+    "target_1": 591.2229349999999,
+    "target_2": 668.33897,
+    "rr_ratio_target_1": 1.8749999999999996,
+    "illustrative_account": 100000,
+    "illustrative_shares": 24,
+    "illustrative_position_value": 12338.5656
+  },
+  "options_strategy": "Nearest listed expiry 2026-06-05; ATM call strike 515.0; implied volatility \u2248 71.8%. IV percentile is not available from yfinance. Given AMD screens overvalued on both DCF and comps and is already extended above the proper buy zone, avoid bullish premium-buying here; if expressing a cautious/bearish view, use a defined-risk bear put spread rather than stock.",
+  "earnings": {
+    "next_earnings_date": "2026-08-05",
+    "days_to_earnings": 68
+  },
+  "verdict": {
+    "rating": "\ud83d\udd34 PASS",
+    "confidence": "Medium"
+  }
+}

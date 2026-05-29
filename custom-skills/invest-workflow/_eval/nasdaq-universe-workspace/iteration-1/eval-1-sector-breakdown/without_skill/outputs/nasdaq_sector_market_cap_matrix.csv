@@ -1,0 +1,14 @@
+Sector,Mega,Large,Mid,Small,Micro,Unknown MCap,Total,Share %
+Financial Services,0,31,82,278,331,288,1010,23.7
+Healthcare,0,45,109,275,470,68,967,22.69
+Technology,19,79,116,129,241,57,641,15.04
+Industrials,0,29,42,86,191,37,385,9.03
+Consumer Cyclical,2,27,41,58,166,17,311,7.3
+Communication Services,5,22,25,44,93,18,207,4.86
+Consumer Defensive,3,9,19,34,69,13,147,3.45
+Basic Materials,1,3,18,26,46,11,105,2.46
+Real Estate,0,9,13,12,33,27,94,2.21
+Energy,0,5,11,9,31,2,58,1.36
+Utilities,0,9,6,8,12,6,41,0.96
+Unclassified,0,0,1,0,7,288,296,6.95
+Total,30,268,483,959,1690,832,4262,100.0

@@ -1,0 +1,51 @@
+{
+  "eval_name": "eval-aapl-manual-date",
+  "pass_rate": 0.3333333333333333,
+  "expectations": [
+    {
+      "text": "Report file exists",
+      "passed": true,
+      "evidence": "File exists"
+    },
+    {
+      "text": "Has SEPA scorecard table",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "text": "Has sentiment divergence analysis",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "text": "Has narrative sections",
+      "passed": false,
+      "evidence": "M:False,C:False,D:False"
+    },
+    {
+      "text": "Has Framework section",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "text": "Has checklist",
+      "passed": true,
+      "evidence": "True"
+    },
+    {
+      "text": "Present tense narrative",
+      "passed": false,
+      "evidence": "1/6"
+    },
+    {
+      "text": "No future data",
+      "passed": false,
+      "evidence": "1 markers"
+    },
+    {
+      "text": "Data source attribution",
+      "passed": true,
+      "evidence": "True"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "data_date": "2026-05-29",
+  "winner": {
+    "sector": "Materials",
+    "avg_revenue_growth": 0.44167935051030804,
+    "avg_ytd_return": 0.3915697211759788,
+    "growth_leadership_score": 96.36363636363637,
+    "stocks_after_filter": 46,
+    "sample_size": 30
+  },
+  "top3": [
+    {
+      "sector": "Materials",
+      "avg_revenue_growth": 0.44167935051030804,
+      "avg_ytd_return": 0.3915697211759788,
+      "growth_leadership_score": 96.36363636363637
+    },
+    {
+      "sector": "Technology",
+      "avg_revenue_growth": 0.2247503393841612,
+      "avg_ytd_return": 0.7638514116256613,
+      "growth_leadership_score": 83.63636363636364
+    },
+    {
+      "sector": "Communication Services",
+      "avg_revenue_growth": 0.2618773018994484,
+      "avg_ytd_return": 0.07226689445658922,
+      "growth_leadership_score": 69.0909090909091
+    }
+  ],
+  "sector_medians": {
+    "forward_pe": 16.544281,
+    "ev_ebitda": 17.250500000000002,
+    "ps_ttm": 4.263795,
+    "gross_margin": 0.238915005
+  },
+  "performance_vs_qqq": {
+    "XLB": {
+      "YTD": null,
+      "3M": null,
+      "6M": null,
+      "12M": null
+    },
+    "QQQ": {
+      "YTD": null,
+      "3M": null,
+      "6M": null,
+      "12M": null
+    }
+  },
+  "sepa_pass_count": 7,
+  "leaders": [
+    "KALU",
+    "VOXR",
+    "SSRM",
+    "ASPI",
+    "USLM",
+    "AYA",
+    "LIN",
+    "STLD",
+    "CENX",
+    "NWPX"
+  ],
+  "skipped_count": 0
+}

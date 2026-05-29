@@ -1,0 +1,56 @@
+{
+  "ticker": "PLTR",
+  "date": "2026-05-29",
+  "company": "Palantir Technologies Inc.",
+  "price": 157.29989624023438,
+  "verdict": "\ud83d\udd34 PASS",
+  "sepa_score": 3,
+  "stage": "4",
+  "pattern": "None",
+  "market_supportive": true,
+  "snapshot": {
+    "sector": "Technology",
+    "industry": "Software - Infrastructure",
+    "market_cap": 377096929280.0,
+    "beta": 1.521,
+    "ytd_return": -0.06296918435473253
+  },
+  "financials": {
+    "fy_prev": 2024,
+    "fy_last": 2025,
+    "revenue": [
+      2865507000.0,
+      4475446000.0,
+      5224174000.0
+    ],
+    "ebitda": [
+      341990000.0,
+      1440160000.0,
+      2018253000.0
+    ],
+    "eps": [
+      0.190277,
+      0.63,
+      0.8904530000000002
+    ],
+    "fcf": [
+      1141231000.0,
+      2100591000.0,
+      2688276000.0
+    ]
+  },
+  "estimates": {
+    "current_fy_eps": 1.46358,
+    "next_fy_eps": 2.07428,
+    "current_fy_revision_30d": 0.10678554413666386,
+    "next_fy_revision_30d": 0.1137193419526652
+  },
+  "relative_strength": {
+    "pltr_3m": 0.08355650771017142,
+    "pltr_6m": -0.0510955408935444,
+    "pltr_12m": 0.2859703779650211,
+    "qqq_3m": 0.21399732674063365,
+    "qqq_6m": 0.20333200114119587,
+    "qqq_12m": 0.4249203007774227
+  }
+}

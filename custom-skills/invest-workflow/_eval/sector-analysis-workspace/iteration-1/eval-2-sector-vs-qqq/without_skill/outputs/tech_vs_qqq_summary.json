@@ -1,0 +1,92 @@
+{
+  "data_date": "2026-05-29",
+  "generated_at_utc": "2026-05-29 05:45 UTC",
+  "source": "Yahoo Finance via yfinance",
+  "universe_size": 641,
+  "eligible_size": 333,
+  "ranked_size": 321,
+  "qqq_return_1y_pct": 42.16542925346951,
+  "qqq_return_6m_pct": 21.118163790160494,
+  "qqq_return_3m_pct": 21.28102286041422,
+  "winsorized_equal_weight_tech_return_1y_pct": 102.03063304996138,
+  "median_tech_alpha_1y_pct": -5.514088264801778,
+  "sepa_pass_count": 116,
+  "leaders": [
+    {
+      "symbol": "NVTS",
+      "name": "Navitas Semiconductor Corporati",
+      "return_1y": 428.9425034340681,
+      "alpha_1y": 386.77707418059856,
+      "score": 92.72585669781932
+    },
+    {
+      "symbol": "KOPN",
+      "name": "Kopin Corporation",
+      "return_1y": 341.60585180127407,
+      "alpha_1y": 299.4404225478046,
+      "score": 89.12772585669782
+    },
+    {
+      "symbol": "INTC",
+      "name": "Intel Corporation",
+      "return_1y": 496.98765130690583,
+      "alpha_1y": 454.82222205343635,
+      "score": 86.13707165109035
+    },
+    {
+      "symbol": "ASTS",
+      "name": "AST SpaceMobile, Inc.",
+      "return_1y": 464.65845592317135,
+      "alpha_1y": 422.49302666970186,
+      "score": 85.95015576323986
+    },
+    {
+      "symbol": "AIP",
+      "name": "Arteris, Inc.",
+      "return_1y": 371.51977686700326,
+      "alpha_1y": 329.3543476135337,
+      "score": 85.26479750778816
+    },
+    {
+      "symbol": "BAND",
+      "name": "Bandwidth Inc.",
+      "return_1y": 300.13879568338274,
+      "alpha_1y": 257.9733664299132,
+      "score": 84.47040498442368
+    },
+    {
+      "symbol": "ACMR",
+      "name": "ACM Research, Inc.",
+      "return_1y": 303.9147522176558,
+      "alpha_1y": 261.74932296418626,
+      "score": 83.62928348909657
+    },
+    {
+      "symbol": "SIMO",
+      "name": "Silicon Motion Technology Corpo",
+      "return_1y": 356.33339576796726,
+      "alpha_1y": 314.1679665144977,
+      "score": 83.61370716510902
+    },
+    {
+      "symbol": "AMD",
+      "name": "Advanced Micro Devices, Inc.",
+      "return_1y": 358.36506454104693,
+      "alpha_1y": 316.1996352875774,
+      "score": 83.33333333333333
+    },
+    {
+      "symbol": "ICHR",
+      "name": "Ichor Holdings",
+      "return_1y": 330.104253972308,
+      "alpha_1y": 287.93882471883853,
+      "score": 83.0373831775701
+    }
+  ],
+  "files": {
+    "report": "/Users/sbomb/Desktop/investment/01-setup-invest-agent/custom-skills/invest-workflow/sector-analysis-workspace/iteration-1/eval-2-sector-vs-qqq/without_skill/outputs/tech_vs_qqq_report.md",
+    "rankings_csv": "/Users/sbomb/Desktop/investment/01-setup-invest-agent/custom-skills/invest-workflow/sector-analysis-workspace/iteration-1/eval-2-sector-vs-qqq/without_skill/outputs/tech_vs_qqq_rankings.csv",
+    "leaders_csv": "/Users/sbomb/Desktop/investment/01-setup-invest-agent/custom-skills/invest-workflow/sector-analysis-workspace/iteration-1/eval-2-sector-vs-qqq/without_skill/outputs/tech_vs_qqq_leaders.csv",
+    "chart_png": "/Users/sbomb/Desktop/investment/01-setup-invest-agent/custom-skills/invest-workflow/sector-analysis-workspace/iteration-1/eval-2-sector-vs-qqq/without_skill/outputs/tech_vs_qqq_chart.png"
+  }
+}

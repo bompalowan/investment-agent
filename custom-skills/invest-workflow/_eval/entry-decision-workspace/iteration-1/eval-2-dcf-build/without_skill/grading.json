@@ -1,0 +1,54 @@
+{
+  "eval_id": 2,
+  "eval_name": "dcf-googl",
+  "config": "without_skill",
+  "expectations": [
+    {
+      "text": "Report markdown file created",
+      "passed": true,
+      "evidence": "5646 chars"
+    },
+    {
+      "text": "DCF valuation with WACC and FCFF",
+      "passed": true,
+      "evidence": "Found"
+    },
+    {
+      "text": "Relative valuation with peer comps",
+      "passed": true,
+      "evidence": "Found"
+    },
+    {
+      "text": "Blended fair value stated",
+      "passed": true,
+      "evidence": "Found"
+    },
+    {
+      "text": "5x5 sensitivity matrix (WACC \u00d7 terminal g)",
+      "passed": true,
+      "evidence": "Found"
+    },
+    {
+      "text": "Bull/Base/Bear scenarios present",
+      "passed": true,
+      "evidence": "Found"
+    },
+    {
+      "text": "Entry plan with stop loss and sizing",
+      "passed": false,
+      "evidence": "Not found"
+    },
+    {
+      "text": "Clear verdict (BUY/WATCH/PASS) stated",
+      "passed": false,
+      "evidence": "Not found"
+    },
+    {
+      "text": "Data date and source stated",
+      "passed": true,
+      "evidence": "Found"
+    }
+  ],
+  "pass_count": 7,
+  "total_count": 9
+}

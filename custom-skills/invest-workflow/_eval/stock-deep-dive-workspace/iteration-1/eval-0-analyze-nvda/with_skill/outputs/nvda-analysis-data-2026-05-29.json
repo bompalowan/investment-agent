@@ -1,0 +1,184 @@
+{
+  "report_date": "2026-05-29",
+  "ticker": "NVDA",
+  "snapshot": {
+    "name": "NVIDIA Corporation",
+    "sector": "Technology",
+    "industry": "Semiconductors",
+    "market_cap": 5211753545728.0,
+    "price": 215.175,
+    "52w_high": 236.54,
+    "52w_low": 132.92,
+    "beta": 2.244,
+    "avg_volume": 164380275.0,
+    "forward_pe": 16.999802,
+    "trailing_pe": 32.95176,
+    "ev_ebitda": 31.082,
+    "ps_ttm": 20.559916,
+    "dividend_yield": 0.47,
+    "short_percent_float": 0.0128,
+    "current_ratio": 3.441,
+    "latest_price_date": "2026-05-29",
+    "ytd_return": 0.1538157504256943
+  },
+  "financials": {
+    "Revenue ($B)": [
+      60.922,
+      130.497,
+      253.491
+    ],
+    "EBITDA ($B)": [
+      35.583,
+      86.137,
+      192.97
+    ],
+    "EPS": [
+      1.19,
+      2.94,
+      6.53
+    ],
+    "FCF ($B)": [
+      27.021,
+      60.853,
+      119.076
+    ],
+    "Gross Margin": [
+      0.7271757329043695,
+      0.7498869705816992,
+      0.741454331711974
+    ],
+    "Operating Margin": [
+      0.5412166376678376,
+      0.6241752683969747,
+      0.6402002437956377
+    ],
+    "Net Margin": [
+      0.4884934834706674,
+      0.5584802715771244,
+      0.629659435640713
+    ],
+    "Debt/Equity": [
+      0.25724789427148775,
+      0.12583357494926065,
+      0.06316952638202523
+    ]
+  },
+  "estimates": {
+    "current": {
+      "eps_consensus": 8.9427,
+      "rev_consensus": 391486764200.0,
+      "analysts": 47,
+      "rev_30_pct": 0.07233433299718084,
+      "rev_60_pct": 0.07804289411727838,
+      "rev_90_pct": 0.13809270491573788,
+      "revisions_up_30": 40.0,
+      "revisions_down_30": 2.0,
+      "eps_spread": 0.1939024390243902,
+      "rev_spread": 0.16323439166888298
+    },
+    "next": {
+      "eps_consensus": 12.6575,
+      "rev_consensus": 547672763019.0,
+      "analysts": 48,
+      "rev_30_pct": 0.12730258734090194,
+      "rev_60_pct": 0.13950226505052266,
+      "rev_90_pct": 0.25379754797515286,
+      "revisions_up_30": 40.0,
+      "revisions_down_30": 1.0,
+      "eps_spread": 0.6580310880829014,
+      "rev_spread": 0.7051234636093353
+    }
+  },
+  "earnings_mode": "RECAP",
+  "beat_history": [
+    {
+      "quarter": "2025-07-31",
+      "eps_est": 1.00867,
+      "eps_actual": 1.05,
+      "eps_surprise": 0.040999997,
+      "rev_est": null,
+      "rev_actual": 46743000000.0,
+      "rev_surprise": null
+    },
+    {
+      "quarter": "2025-10-31",
+      "eps_est": 1.25647,
+      "eps_actual": 1.3,
+      "eps_surprise": 0.0346,
+      "rev_est": null,
+      "rev_actual": 57006000000.0,
+      "rev_surprise": null
+    },
+    {
+      "quarter": "2026-01-31",
+      "eps_est": 1.53812,
+      "eps_actual": 1.62,
+      "eps_surprise": 0.053200003,
+      "rev_est": null,
+      "rev_actual": 68127000000.0,
+      "rev_surprise": null
+    },
+    {
+      "quarter": "2026-04-30",
+      "eps_est": 1.77191,
+      "eps_actual": 1.87,
+      "eps_surprise": 0.0554,
+      "rev_est": null,
+      "rev_actual": 81615000000.0,
+      "rev_surprise": null
+    }
+  ],
+  "technical": {
+    "sepa_score": 8,
+    "stage": "2",
+    "pattern": {
+      "pattern": "Bull Flag",
+      "pivot": 235.74000549316406,
+      "buy_zone": [
+        235.74000549316406,
+        247.5270057678223
+      ]
+    },
+    "conditions": {
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true,
+      "8": true
+    },
+    "market_environment": "Bull / constructive"
+  },
+  "relative_strength": {
+    "3M": [
+      0.2140732068769282,
+      0.215440014998024
+    ],
+    "6M": [
+      0.20983928367300209,
+      0.21380801493768753
+    ],
+    "12M": [
+      0.5458056294393072,
+      0.42473658799605873
+    ]
+  },
+  "ratings": {
+    "Strong Buy": 10,
+    "Buy": 48,
+    "Hold": 2,
+    "Sell": 1,
+    "Strong Sell": 0
+  },
+  "consensus_target": 296.81033,
+  "risk_summary": [
+    "- Insider activity: net insider selling over the last 6 months, with 20 sale disclosures totaling about $0.5B and 0 purchase disclosures totaling $0.0B.",
+    "- Short interest: 1.28% of float \u2014 low, not a squeeze setup.",
+    "- Concentration risk: largest reported institutional holder is Blackrock Inc. at 7.96% of shares outstanding \u2014 below the 15% red-flag threshold.",
+    "- Upcoming catalysts: ex-dividend date 2026-06-04 and next earnings date 2026-08-27; recent post-earnings volatility remains a near-term swing risk.",
+    "- Balance sheet: debt/equity is 0.06 with current ratio 3.44 \u2014 no debt-stress flag today."
+  ],
+  "verdict": "\ud83d\udfe1 WATCH"
+}

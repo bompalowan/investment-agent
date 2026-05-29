@@ -1,0 +1,83 @@
+{
+  "assertions": [
+    {
+      "id": "a1",
+      "text": "Produces at least 3 P/E charts (PNG files)",
+      "check": "chart_count"
+    },
+    {
+      "id": "a2",
+      "text": "Includes peer stock comparison in charts or report",
+      "check": "peers"
+    },
+    {
+      "id": "a3",
+      "text": "Shows P/E vs price dual-axis analysis",
+      "check": "dual_axis"
+    },
+    {
+      "id": "a4",
+      "text": "Includes NASDAQ/QQQ benchmark comparison",
+      "check": "nasdaq_benchmark"
+    },
+    {
+      "id": "a5",
+      "text": "Contains comparative statistics table",
+      "check": "stats_table"
+    },
+    {
+      "id": "a6",
+      "text": "Includes forward P/E or valuation synthesis",
+      "check": "forward_pe"
+    },
+    {
+      "id": "a7",
+      "text": "Report saved as markdown with proper structure",
+      "check": "report_md"
+    }
+  ],
+  "results": [
+    {
+      "assertion_id": "a1",
+      "text": "Produces at least 3 P/E charts (PNG files)",
+      "passed": true,
+      "evidence": "Found 3 PNG files: ['pe-chart1-nvda-vs-peers.png', 'pe-chart2-nvda-price.png', 'pe-chart3-nvda-vs-nasdaq.png']"
+    },
+    {
+      "assertion_id": "a2",
+      "text": "Includes peer stock comparison in charts or report",
+      "passed": true,
+      "evidence": "Peer-related pattern matches: 4/4"
+    },
+    {
+      "assertion_id": "a3",
+      "text": "Shows P/E vs price dual-axis analysis",
+      "passed": true,
+      "evidence": "Dual-axis patterns: 2, chart2 PNG: True"
+    },
+    {
+      "assertion_id": "a4",
+      "text": "Includes NASDAQ/QQQ benchmark comparison",
+      "passed": true,
+      "evidence": "NASDAQ benchmark patterns: 2, chart3 PNG: True"
+    },
+    {
+      "assertion_id": "a5",
+      "text": "Contains comparative statistics table",
+      "passed": true,
+      "evidence": "Table patterns found: 5/5"
+    },
+    {
+      "assertion_id": "a6",
+      "text": "Includes forward P/E or valuation synthesis",
+      "passed": true,
+      "evidence": "Forward P/E / synthesis patterns: 5/5"
+    },
+    {
+      "assertion_id": "a7",
+      "text": "Report saved as markdown with proper structure",
+      "passed": true,
+      "evidence": "MD files: 1, has headers: True, sections: True"
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "symbol": "AVGO",
+  "company": "Broadcom Inc.",
+  "analysis_date": "2026-05-29",
+  "source": "Yahoo Finance via yfinance",
+  "verdict": "\ud83d\udfe1 WATCH",
+  "price": 441.0299,
+  "market_cap": 2087586365440.0,
+  "enterprise_value": 2071597809664.0,
+  "total_debt": 66056998912.0,
+  "total_cash": 14174000128.0,
+  "net_debt": 51882998784.0,
+  "sepa": {
+    "price": 441.0299072265625,
+    "ma50": 385.55760864257815,
+    "ma150": 358.9873036702474,
+    "ma200": 351.35908142089846,
+    "high_52w": 441.0299072265625,
+    "low_52w": 240.0251922607422,
+    "pct_from_high": 0.0,
+    "pct_above_low": 0.8374317423625539,
+    "rs_12m_vs_qqq": 0.4108589493049797,
+    "score": 8,
+    "stage": 2,
+    "checks": {
+      "Price > 150DMA & 200DMA": true,
+      "150DMA > 200DMA": true,
+      "200DMA rising 1m": true,
+      "50DMA > 150DMA & 200DMA": true,
+      "Price > 50DMA": true,
+      "Price >= 30% above 52W low": true,
+      "Price within 25% of 52W high": true,
+      "12M RS vs QQQ positive": true
+    },
+    "extension_vs_50dma": 0.14387551260960496
+  },
+  "returns": {
+    "3M": 0.386221208654969,
+    "6M": 0.11376784944151574,
+    "12M": 0.8374317423625539
+  },
+  "qqq_returns": {
+    "3M": 0.21540520984081035,
+    "6M": 0.20472751557190483,
+    "12M": 0.42657279305757423
+  },
+  "soxx_returns": {
+    "3M": 0.6179370902840355,
+    "6M": 0.9576144144658489,
+    "12M": 1.7398781940999233
+  },
+  "annual_financials": [
+    {
+      "period": "2025-10-31",
+      "revenue": 63887000000.0,
+      "ebitda": 34714000000.0,
+      "eps": 4.77,
+      "gross_margin": 0.6776652527118193,
+      "operating_margin": 0.40814250160439525,
+      "net_margin": 0.3619828760154648,
+      "free_cash_flow": 26914000000.0
+    },
+    {
+      "period": "2024-10-31",
+      "revenue": 51574000000.0,
+      "ebitda": 23879000000.0,
+      "eps": 1.23,
+      "gross_margin": 0.6303369915073487,
+      "operating_margin": 0.2907666653740257,
+      "net_margin": 0.11430177996664986,
+      "free_cash_flow": 19414000000.0
+    },
+    {
+      "period": "2023-10-31",
+      "revenue": 35819000000.0,
+      "ebitda": 20554000000.0,
+      "eps": 3.298,
+      "gross_margin": 0.6892989754041151,
+      "operating_margin": 0.459281386973394,
+      "net_margin": 0.39314330383316115,
+      "free_cash_flow": 17633000000.0
+    },
+    {
+      "period": "2022-10-31",
+      "revenue": 33203000000.0,
+      "ebitda": 19155000000.0,
+      "eps": 2.653,
+      "gross_margin": 0.6654519169954523,
+      "operating_margin": 0.4301418546516881,
+      "net_margin": 0.3462036562961178,
+      "free_cash_flow": 16312000000.0
+    }
+  ],
+  "latest_quarter": {
+    "revenue": 19311000000.0,
+    "revenue_yoy": 0.2946500402252614,
+    "eps": 1.5,
+    "eps_yoy": 0.3157894736842106,
+    "operating_margin": 0.448759774221946
+  },
+  "estimates": {
+    "0q": {
+      "eps_avg": 2.39569,
+      "eps_growth": 0.5163,
+      "rev_avg": 22112367080.0,
+      "rev_growth": 0.4738,
+      "eps_current": 2.39569,
+      "eps_90d": 2.15558,
+      "up_30d": 3.0,
+      "down_30d": 1.0
+    },
+    "+1q": {
+      "eps_avg": 3.18632,
+      "eps_growth": 0.8854,
+      "rev_avg": 28464176800.0,
+      "rev_growth": 0.78440005,
+      "eps_current": 3.18632,
+      "eps_90d": 2.87454,
+      "up_30d": 2.0,
+      "down_30d": 3.0
+    },
+    "0y": {
+      "eps_avg": 11.35303,
+      "eps_growth": 0.66470003,
+      "rev_avg": 103042636830.0,
+      "rev_growth": 0.6129,
+      "eps_current": 11.35303,
+      "eps_90d": 10.32107,
+      "up_30d": 3.0,
+      "down_30d": 3.0
+    },
+    "+1y": {
+      "eps_avg": 18.39642,
+      "eps_growth": 0.6204,
+      "rev_avg": 159955046890.0,
+      "rev_growth": 0.5523,
+      "eps_current": 18.39642,
+      "eps_90d": 14.519,
+      "up_30d": 5.0,
+      "down_30d": 2.0
+    }
+  },
+  "earnings_surprises": [
+    {
+      "quarter": "2025-04-30",
+      "eps_actual": 1.58,
+      "eps_estimate": 1.5708,
+      "surprise_percent": 0.0058999998
+    },
+    {
+      "quarter": "2025-07-31",
+      "eps_actual": 1.69,
+      "eps_estimate": 1.66338,
+      "surprise_percent": 0.016
+    },
+    {
+      "quarter": "2025-10-31",
+      "eps_actual": 1.95,
+      "eps_estimate": 1.86817,
+      "surprise_percent": 0.0438
+    },
+    {
+      "quarter": "2026-01-31",
+      "eps_actual": 2.05,
+      "eps_estimate": 2.02326,
+      "surprise_percent": 0.013200001
+    }
+  ],
+  "analyst_summary": {
+    "target_mean_price": 481.9678,
+    "target_high_price": 630.0,
+    "target_low_price": 215.88,
+    "upside_to_target_mean": 0.09282341174600628,
+    "recommendation_key": "strong_buy",
+    "recommendation_counts": {
+      "period": "0m",
+      "strongBuy": 8,
+      "buy": 36,
+      "hold": 3,
+      "sell": 0,
+      "strongSell": 0
+    },
+    "analyst_count": 47
+  },
+  "valuation": {
+    "peer_medians": {
+      "forward_pe": 28.135544,
+      "ev_ebitda": 40.676500000000004,
+      "ps_ttm": 17.78162475
+    },
+    "implied_values": {
+      "pe": 517.8286096101513,
+      "ev_ebitda": 287.2769472657939,
+      "ps": 239.9354329078893,
+      "relative_blended": 348.3469965946115,
+      "dcf_bear": 60.22344350343728,
+      "dcf_base": 84.81670604365674,
+      "dcf_bull": 116.77143910704133,
+      "blended_fair_value": 216.5818513191341
+    },
+    "dcf_assumptions": {
+      "base_fcf": 26914000000.0,
+      "growth_schedule": [
+        0.18,
+        0.15,
+        0.12,
+        0.09999999999999999,
+        0.07999999999999999
+      ],
+      "risk_free_rate": 0.04434000015258789,
+      "beta": 1.44,
+      "equity_risk_premium": 0.055,
+      "cost_of_equity": 0.12354000015258788,
+      "pretax_cost_of_debt": 0.04859439654950578,
+      "tax_rate": 0.21,
+      "after_tax_cost_of_debt": 0.038389573274109565,
+      "equity_weight": 0.9693277912186378,
+      "debt_weight": 0.030672208781362273,
+      "wacc": 0.12092824848154908
+    }
+  },
+  "risks": [
+    "Valuation is stretched versus this model set: blended fair value $216.58 vs current price $441.03.",
+    "Technically extended: price is +14.4% above the 50DMA, which weakens reward/risk for a fresh entry.",
+    "Event risk is elevated with the next earnings date on 2026-06-04 (source: Yahoo Finance calendar).",
+    "Insiders were net sellers over the last 6 months (-493,112 shares, source: Yahoo Finance insider purchases)."
+  ],
+  "starter_zone": "$377.85\u2013$393.27"
+}

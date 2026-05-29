@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eval Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --border: #e8e6dc;
+      --text: #141413;
+      --text-muted: #b0aea5;
+      --accent: #d97757;
+      --accent-hover: #c4613f;
+      --green: #788c5d;
+      --green-bg: #eef2e8;
+      --red: #c44;
+      --red-bg: #fceaea;
+      --header-bg: #141413;
+      --header-text: #faf9f5;
+      --radius: 6px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---- Header ---- */
+    .header {
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .header .instructions {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      margin-top: 0.25rem;
+    }
+    .header .progress {
+      font-size: 0.875rem;
+      opacity: 0.8;
+      text-align: right;
+    }
+
+    /* ---- Main content ---- */
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* ---- Sections ---- */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      flex-shrink: 0;
+    }
+    .section-header {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.75rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .section-body {
+      padding: 1rem;
+    }
+
+    /* ---- Config badge ---- */
+    .config-badge {
+      display: inline-block;
+      padding: 0.2rem 0.625rem;
+      border-radius: 9999px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-left: 0.75rem;
+      vertical-align: middle;
+    }
+    .config-badge.config-primary {
+      background: rgba(33, 150, 243, 0.12);
+      color: #1976d2;
+    }
+    .config-badge.config-baseline {
+      background: rgba(255, 193, 7, 0.15);
+      color: #f57f17;
+    }
+
+    /* ---- Prompt ---- */
+    .prompt-text {
+      white-space: pre-wrap;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    /* ---- Outputs ---- */
+    .output-file {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .output-file + .output-file {
+      margin-top: 1rem;
+    }
+    .output-file-header {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .output-file-header .dl-btn {
+      font-size: 0.7rem;
+      color: var(--accent);
+      text-decoration: none;
+      cursor: pointer;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+    .output-file-header .dl-btn:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+    .output-file-content {
+      padding: 0.75rem;
+      overflow-x: auto;
+    }
+    .output-file-content pre {
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+    }
+    .output-file-content img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    .output-file-content iframe {
+      width: 100%;
+      height: 600px;
+      border: none;
+    }
+    .output-file-content table {
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+      width: 100%;
+    }
+    .output-file-content table td,
+    .output-file-content table th {
+      border: 1px solid var(--border);
+      padding: 0.375rem 0.5rem;
+      text-align: left;
+    }
+    .output-file-content table th {
+      background: var(--bg);
+      font-weight: 600;
+    }
+    .output-file-content .download-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .output-file-content .download-link:hover {
+      background: var(--border);
+    }
+    .empty-state {
+      color: var(--text-muted);
+      font-style: italic;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    /* ---- Feedback ---- */
+    .prev-feedback {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.625rem 0.75rem;
+      margin-top: 0.75rem;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .prev-feedback-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+      color: var(--text-muted);
+    }
+    .feedback-textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      resize: vertical;
+      color: var(--text);
+    }
+    .feedback-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    .feedback-status {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      min-height: 1.1em;
+    }
+
+    /* ---- Grades (collapsible) ---- */
+    .grades-toggle {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .grades-toggle:hover {
+      color: var(--accent);
+    }
+    .grades-toggle .arrow {
+      margin-right: 0.5rem;
+      transition: transform 0.15s;
+      font-size: 0.75rem;
+    }
+    .grades-toggle .arrow.open {
+      transform: rotate(90deg);
+    }
+    .grades-content {
+      display: none;
+      margin-top: 0.75rem;
+    }
+    .grades-content.open {
+      display: block;
+    }
+    .grades-summary {
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .grade-badge {
+      display: inline-block;
+      padding: 0.125rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .grade-pass { background: var(--green-bg); color: var(--green); }
+    .grade-fail { background: var(--red-bg); color: var(--red); }
+    .assertion-list {
+      list-style: none;
+    }
+    .assertion-item {
+      padding: 0.625rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8125rem;
+    }
+    .assertion-item:last-child { border-bottom: none; }
+    .assertion-status {
+      font-weight: 600;
+      margin-right: 0.5rem;
+    }
+    .assertion-status.pass { color: var(--green); }
+    .assertion-status.fail { color: var(--red); }
+    .assertion-evidence {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+      padding-left: 1.5rem;
+    }
+
+    /* ---- View tabs ---- */
+    .view-tabs {
+      display: flex;
+      gap: 0;
+      padding: 0 2rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .view-tab {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.625rem 1.25rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      transition: all 0.15s;
+    }
+    .view-tab:hover { color: var(--text); }
+    .view-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .view-panel { display: none; }
+    .view-panel.active { display: flex; flex-direction: column; flex: 1; overflow: hidden; }
+
+    /* ---- Benchmark view ---- */
+    .benchmark-view {
+      padding: 1.5rem 2rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .benchmark-table {
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.8125rem;
+      width: 100%;
+      margin-bottom: 1.5rem;
+    }
+    .benchmark-table th, .benchmark-table td {
+      padding: 0.625rem 0.75rem;
+      text-align: left;
+      border: 1px solid var(--border);
+    }
+    .benchmark-table th {
+      font-family: 'Poppins', sans-serif;
+      background: var(--header-bg);
+      color: var(--header-text);
+      font-weight: 500;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .benchmark-table tr:hover { background: var(--bg); }
+    .benchmark-table tr.benchmark-row-with { background: rgba(33, 150, 243, 0.06); }
+    .benchmark-table tr.benchmark-row-without { background: rgba(255, 193, 7, 0.06); }
+    .benchmark-table tr.benchmark-row-with:hover { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-without:hover { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-table tr.benchmark-row-avg { font-weight: 600; border-top: 2px solid var(--border); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-with { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-without { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-delta-positive { color: var(--green); font-weight: 600; }
+    .benchmark-delta-negative { color: var(--red); font-weight: 600; }
+    .benchmark-notes {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+    .benchmark-notes h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+    }
+    .benchmark-notes ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+    }
+    .benchmark-notes li {
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      margin-bottom: 0.375rem;
+    }
+    .benchmark-empty {
+      color: var(--text-muted);
+      font-style: italic;
+      text-align: center;
+      padding: 3rem;
+    }
+
+    /* ---- Navigation ---- */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+    .nav-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .nav-btn:hover:not(:disabled) {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .done-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    .done-btn:hover {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .done-btn.ready {
+      border: none;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+    }
+    .done-btn.ready:hover {
+      background: var(--accent-hover);
+    }
+    /* ---- Done overlay ---- */
+    .done-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+    }
+    .done-overlay.visible {
+      display: flex;
+    }
+    .done-card {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 2rem 3rem;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 500px;
+    }
+    .done-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .done-card p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+    .done-card .btn-row {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+    .done-card button {
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+    .done-card button:hover {
+      background: var(--bg);
+    }
+    /* ---- Toast ---- */
+    .toast {
+      position: fixed;
+      bottom: 5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 0.625rem 1.25rem;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      z-index: 200;
+    }
+    .toast.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" style="height:100vh; display:flex; flex-direction:column;">
+    <div class="header">
+      <div>
+        <h1>Eval Review: <span id="skill-name"></span></h1>
+        <div class="instructions">Review each output and leave feedback below. Navigate with arrow keys or buttons. When done, copy feedback and paste into Claude Code.</div>
+      </div>
+      <div class="progress" id="progress"></div>
+    </div>
+
+    <!-- View tabs (only shown when benchmark data exists) -->
+    <div class="view-tabs" id="view-tabs" style="display:none;">
+      <button class="view-tab active" onclick="switchView('outputs')">Outputs</button>
+      <button class="view-tab" onclick="switchView('benchmark')">Benchmark</button>
+    </div>
+
+    <!-- Outputs panel (qualitative review) -->
+    <div class="view-panel active" id="panel-outputs">
+    <div class="main">
+      <!-- Prompt -->
+      <div class="section">
+        <div class="section-header">Prompt <span class="config-badge" id="config-badge" style="display:none;"></span></div>
+        <div class="section-body">
+          <div class="prompt-text" id="prompt-text"></div>
+        </div>
+      </div>
+
+      <!-- Outputs -->
+      <div class="section">
+        <div class="section-header">Output</div>
+        <div class="section-body" id="outputs-body">
+          <div class="empty-state">No output files found</div>
+        </div>
+      </div>
+
+      <!-- Previous Output (collapsible) -->
+      <div class="section" id="prev-outputs-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="togglePrevOutputs()">
+            <span class="arrow" id="prev-outputs-arrow">&#9654;</span>
+            Previous Output
+          </div>
+        </div>
+        <div class="grades-content" id="prev-outputs-content"></div>
+      </div>
+
+      <!-- Grades (collapsible) -->
+      <div class="section" id="grades-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="toggleGrades()">
+            <span class="arrow" id="grades-arrow">&#9654;</span>
+            Formal Grades
+          </div>
+        </div>
+        <div class="grades-content" id="grades-content"></div>
+      </div>
+
+      <!-- Feedback -->
+      <div class="section">
+        <div class="section-header">Your Feedback</div>
+        <div class="section-body">
+          <textarea
+            class="feedback-textarea"
+            id="feedback"
+            placeholder="What do you think of this output? Any issues, suggestions, or things that look great?"
+          ></textarea>
+          <div class="feedback-status" id="feedback-status"></div>
+          <div class="prev-feedback" id="prev-feedback" style="display:none;">
+            <div class="prev-feedback-label">Previous feedback</div>
+            <div id="prev-feedback-text"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav" id="outputs-nav">
+      <button class="nav-btn" id="prev-btn" onclick="navigate(-1)">&#8592; Previous</button>
+      <button class="done-btn" id="done-btn" onclick="showDoneDialog()">Submit All Reviews</button>
+      <button class="nav-btn" id="next-btn" onclick="navigate(1)">Next &#8594;</button>
+    </div>
+    </div><!-- end panel-outputs -->
+
+    <!-- Benchmark panel (quantitative stats) -->
+    <div class="view-panel" id="panel-benchmark">
+      <div class="benchmark-view" id="benchmark-content">
+        <div class="benchmark-empty">No benchmark data available. Run a benchmark to see quantitative results here.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Done overlay -->
+  <div class="done-overlay" id="done-overlay">
+    <div class="done-card">
+      <h2>Review Complete</h2>
+      <p>Your feedback has been saved. Go back to your Claude Code session and tell Claude you're done reviewing.</p>
+      <div class="btn-row">
+        <button onclick="closeDoneDialog()">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ---- Embedded data (injected by generate_review.py) ----
+    const EMBEDDED_DATA = {"skill_name": "hindsight-replay", "runs": [{"id": "eval-mu-autodetect-with_skill", "prompt": "hindsight replay MU", "eval_id": 0, "outputs": [{"name": "hindsight-MU-2026-05-29.md", "type": "text", "content": "# Hindsight Replay: MU \u2014 Micron Technology, Inc.\n**Analysis Date:** 2026-05-29 | **Lookback:** 2025-05-28 to 2026-05-28  \n**Source:** Yahoo Finance via yfinance  \n**Mode:** Auto-detect\n\n---\n\n## Summary\n\nFound 1 optimal entry point for MU in the past 12 months.\nBest composite score: 2025-10-22 at $198.31 (Score: 86/100).\n\n| Rank | Date | Price | Score | SEPA | Fund | Sent | Pattern | Key Signal |\n|---|---|---|---|---|---|---|---|---|\n| #1 | 2025-10-22 | $198.31 | 86/100 | 30/30 | 25/25 | 17/25 | 14/20 | 8/8 SEPA, explosive EPS inflection, tight shelf 4.0% below pivot |\n\n---\n\n## Entry Point #1: 2025-10-22 \u2014 Score: 86/100\n\n### The Moment\n\nIt is 2025-10-22. MU is trading at $198.31, just 4.0% below its 52-week high of $206.60 and 207.1% above its 52-week low of $64.57. The VIX sits at 18.6 \u2014 not a panic reading, but high enough to keep investors selective. QQQ is advancing, and MU is still showing positive relative strength versus QQQ on both 3-month and 12-month lookbacks in the scan.\n\nThis is not a classic blood-in-the-streets bottom. It is a leadership continuation setup: the chart is tight, the trend template is fully aligned, and the business has already flipped from cyclical recovery into visible earnings acceleration. The hesitation comes from the market's long memory \u2014 investors still fear that every memory upcycle eventually rolls over.\n\n> \"It is 2025-10-22. MU is trading at $198.31, only 4.0% below its 52-week high. The market is not panicking, but investors are still asking whether this semiconductor breakout is real or just another memory-cycle head fake.\"\n\n### What the Crowd Saw\n\n- Memory stocks are still viewed as highly cyclical, so many investors assume the earnings surge will fade as quickly as it arrived.\n- MU has already run hard from the summer lows, making the setup feel late rather than early.\n- Semiconductor leadership is crowded, so any wobble in risk appetite could push capital elsewhere.\n- A DRAM/NAND pricing rollover would threaten the whole bullish case, so the default crowd reaction is to sell strength rather than trust continuation.\n\n### What the Data Actually Shows\n\n#### SEPA Scorecard (as of 2025-10-22)\n\n| # | Condition | Status | Value |\n|---|---|---|---|\n| 1 | Price > 150MA & 200MA | \u2705 | $198.31 vs $118.54 & $113.01 |\n| 2 | 150MA > 200MA | \u2705 | $118.54 vs $113.01 |\n| 3 | 200MA rising \u22651 month | \u2705 | $103.57 \u2192 $113.01 (+9.1%) |\n| 4 | 50MA > 150MA & 200MA | \u2705 | $155.75 vs $118.54 & $113.01 |\n| 5 | Price > 50MA | \u2705 | $198.31 vs $155.75 |\n| 6 | Price \u226530% above 52W low | \u2705 | +207.1% from $64.57 |\n| 7 | Price within 25% of 52W high | \u2705 | -4.0% from $206.60 |\n| 8 | RS > QQQ (12M) | \u2705 | Positive relative-strength pass in scanner |\n\n**SEPA Score:** 8/8 | **Stage:** 2 | **Pattern:** Bull flag / tight shelf\n\n#### Financial Snapshot (most recent filing before 2025-10-22)\n\n| Metric | Value | YoY Change |\n|---|---|---|\n| Revenue (Annual) | $37.38B | +48.9% |\n| EPS (Diluted) | 7.59 | +984.3% |\n| Gross Margin | 39.8% | +17.5pp |\n| Operating Margin | 26.2% | +21.0pp |\n| FCF | $1.67B | +1,278.5% |\n| Debt/Equity | 0.28 |  |\n\n*Filing date: unavailable in yfinance | Period ending: 2025-08-31*\n\n#### Sentiment Divergence Signals\n\n| Signal | Value | Reading |\n|---|---|---|\n| Price vs 52W High | -4.0% | Low Fear |\n| EPS Growth (YoY) | +984.3% | Strong Anchor |\n| Volume Pattern (20d) | Up/Down ratio: 1.30x | Accumulation |\n| VIX | 18.6 | Moderate |\n| RS vs QQQ (3M) | Positive in scanner | Outperforming |\n\n**Divergence Score:** 17/25 \u2014 Moderate divergence: skepticism lingers even though the earnings and relative-strength data are already confirming a leadership stock.\n\n### The Divergence\n\nThe price action says investors are willing to believe in MU only while the tape remains perfect. That is the residue of the old memory-cycle playbook: every upcycle eventually gets overbuilt, margins roll over, and the multiple compresses before the fundamentals visibly crack. That fear explains why a stock with this much earnings acceleration can still feel fragile even while sitting near highs.\n\nThe data argues the market is still behind the business improvement. Revenue is up 48.9% year over year, EPS is up 984.3%, gross margin has expanded by 17.5 percentage points, and operating margin has expanded by 21.0 percentage points. This is not a hope-driven move \u2014 it is a real earnings engine with confirmed accumulation and positive relative strength versus QQQ.\n\nThe key disconnect is that the crowd is still anchored to cyclicality while the numbers increasingly resemble a structural AI-memory winner. The opportunity is not created by a crash; it is created by skepticism lagging behind a real earnings inflection.\n\n### The Setup\n\nMU is forming a tight shelf after a steep advance from late-summer lows. The most recent 10-day range contracted to 0.32x of the prior 30-day range, while price sat only 4.0% below the recent consolidation high. Volume did not fully dry up, but the tape still leaned constructive because up-day volume ran 1.30x down-day volume.\n\n- **Pattern:** Bull flag / tight shelf\n- **Pivot Point:** ~$206.60 (recent 30-day high)\n- **Buy Zone:** $206.60 \u2013 $216.93 (pivot to +5%)\n- **Stop Level:** $196.27 (-5.0% from pivot)\n- **Volume Confirmation:** Watch for 38.7M+ shares on breakout day (1.5x 20-day average)\n- **Risks to Monitor:** DRAM/NAND pricing rollover, AI demand digestion, or a failed breakout that loses the 50-day moving average\n\n### The Framework\n\nThis setup works because it combines three things that rarely line up cleanly in cyclical semiconductors: an earnings inflection, unmistakable relative strength, and a tradable technical pivot. The stock is no longer attractive because it looks washed out. It is attractive because the business has improved faster than investor psychology has reset.\n\nThe deeper lesson is that not every high-quality entry comes from maximum fear. In leadership stocks, the best opportunities often appear when the market has accepted that fundamentals are better, but has not yet accepted that the improvement can persist. That is why SEPA matters here: it forces the chart to confirm that institutions are acting on the same conclusion.\n\nFor MU specifically, the framework is to wait for evidence that the memory-cycle narrative is being replaced by a structural-demand narrative. When revenue, EPS, and margins inflect higher while the stock presses highs with positive RS, the burden of proof shifts from the bull to the bear.\n\n### Entry #1 Checklist\n\n```text\n\u2705 Conditions present at this entry:\n1. Price is above all major moving averages with full SEPA alignment (Price > 50MA > 150MA > 200MA).\n2. 200-day moving average is rising, up 9.1% over the prior month.\n3. Price is within 5% of the pivot ($198.31 vs pivot $206.60).\n4. 12-month return is beating QQQ (scanner pass).\n5. Annual revenue growth is at least 15% (actual: +48.9%).\n6. Annual EPS growth is at least 20% (actual: +984.3%).\n7. Gross and operating margins are both expanding sharply (+17.5pp and +21.0pp).\n```\n\n---\n\n## Cross-Entry Pattern Analysis\n\n### What Was Common Across All Entries\n\nOnly one MU setup scored above the skill's 50/100 threshold inside the default 12-month window, so this section should be read as a signature profile rather than a repeated multi-entry study.\n\n| Signal | Entry #1 | Consistent? |\n|---|---|---|\n| Price vs 52W High | -4.0% | Only sample |\n| SEPA Score | 8/8 | Only sample |\n| Stage | 2 | Only sample |\n| EPS Growth | +984.3% | Only sample |\n| Revenue Growth | +48.9% | Only sample |\n| Volume Pattern | Accumulation | Only sample |\n| VIX | 18.6 | Only sample |\n| Divergence Score | 17/25 | Only sample |\n\n### Key Insight\n\nMU's best high-confidence entry in this window was not a crash-recovery setup. It was a continuation setup where fundamentals had already turned decisively higher, but investors still hesitated because they did not trust the durability of the memory upcycle. In other words, the signature is **skeptical leadership**, not deep-value panic.\n\nThat matters because it changes what to look for in future replays. For MU, the highest-quality opportunities may come when the business is visibly accelerating and the chart is tight near highs, rather than when the stock merely looks cheap.\n\n---\n\n## Master Checklist for MU\n\nSynthesized from the qualifying entry point in this scan \u2014 a provisional framework for recognizing future buy moments in MU:\n\n```text\n\ud83c\udfaf MU Buy Signal Checklist:\n\nFEAR SIGNALS (the setup \u2014 what creates the opportunity):\n\u25a1 1. Investors are still framing MU as a short-lived memory-cycle trade, not a structural winner.\n\u25a1 2. The stock has enough recent volatility to shake out weak hands, but is still within ~10% of its pivot/high.\n\u25a1 3. Volume on down days is not overwhelming demand; accumulation or neutral tape is acceptable.\n\u25a1 4. VIX is elevated enough to keep skepticism alive (roughly 18-25), but not so high that the whole market is breaking down.\n\nREALITY ANCHORS (the confirmation \u2014 what proves fear is overblown):\n\u25a1 5. Annual EPS growth \u2265 20%.\n\u25a1 6. Annual revenue growth \u2265 15%.\n\u25a1 7. Operating margin > 15% and improving year over year.\n\u25a1 8. Free cash flow is positive and debt/equity remains below 0.40.\n\nTECHNICAL STRUCTURE (the timing \u2014 when to act):\n\u25a1 9. SEPA score \u2265 7/8.\n\u25a1 10. Stage 2 leadership structure is intact.\n\u25a1 11. Price is within 5% of a clear pivot after a volatility contraction.\n\u25a1 12. Breakout-day volume should reach at least 1.5x the 20-day average.\n\nSTOCK-SPECIFIC:\n\u25a1 13. The memory-demand narrative (DRAM/HBM/AI servers) is still strengthening rather than peaking.\n\u25a1 14. Margin expansion is being driven by mix and pricing, not only by temporary cost cuts.\n\nMINIMUM THRESHOLD: At least 11 of 14 conditions, including #5, #9, #10, and one stock-specific condition.\n```\n\n---\n\n## Data Limitations\n\n- **Historical consensus estimates:** yfinance does not provide point-in-time analyst estimates for each historical entry date. Actual reported results were used instead.\n- **Analyst price targets:** Only current analyst target data is available from yfinance; it was treated as a loose scanner input, not a core conclusion driver.\n- **Filing dates:** yfinance exposes period-end financial columns, not actual SEC filing dates. This report uses the latest period ending before the target date.\n- **Entry count:** Only one MU setup cleared the skill's 50/100 threshold in the default 12-month scan, so the cross-entry synthesis is lower-confidence than a three-entry study.\n- **Rate limiting during verification:** Yahoo rate limits prevented a final re-pull of exact RS percentages; the stored scan result confirmed positive 3M and 12M RS versus QQQ at the entry date.\n\n---\n\n## Disclaimer\n\nResearch and educational output only. Not financial advice. This is a hindsight analysis using historical data reconstruction \u2014 past patterns do not guarantee future results. The framework is designed to build analytical muscle and pattern recognition, not to provide trading signals.\n\nAlways do your own due diligence before making investment decisions.\n\n**Source:** Yahoo Finance via yfinance | **Analysis Date:** 2026-05-29\n"}], "grading": {"eval_name": "eval-mu-autodetect", "pass_rate": 1.0, "expectations": [{"text": "Report file exists", "passed": true, "evidence": "File exists at with_skill/outputs/hindsight-MU-2026-05-29.md"}, {"text": "Has SEPA scorecard table", "passed": true, "evidence": "Found SEPA scorecard"}, {"text": "Has sentiment divergence analysis", "passed": true, "evidence": "Found sentiment divergence section"}, {"text": "Has narrative sections (Moment, Crowd, Data)", "passed": true, "evidence": "Moment:True, Crowd:True, Data:True"}, {"text": "Has Framework section", "passed": true, "evidence": "Found Framework section"}, {"text": "Has numbered checklist with thresholds", "passed": true, "evidence": "Found checklist"}, {"text": "Has Master Checklist (auto-detect)", "passed": true, "evidence": "Found Master Checklist"}, {"text": "Narrative uses present tense", "passed": true, "evidence": "Found 3/6 present-tense markers"}, {"text": "No future data in narrative", "passed": true, "evidence": "No future-data leakage found"}, {"text": "Data source attribution present", "passed": true, "evidence": "Found source attribution"}]}}, {"id": "eval-mu-autodetect-without_skill", "prompt": "hindsight replay MU", "eval_id": 0, "outputs": [{"name": "report.md", "type": "text", "content": "# Hindsight Replay Report: MU\n\n- **Ticker:** MU\n- **Company:** Micron Technology, Inc.\n- **Data source:** Yahoo Finance via `yfinance`\n- **Price data through:** 2026-05-28 (freshness vs system date: 1 day(s))\n- **Analysis scope:** automatically detect the strongest MU buy windows in the trailing 365 calendar days\n- **Latest close in dataset:** $923.52\n\n## Executive summary\n\nUsing daily price/volume history, quarterly statements available before each date, QQQ for relative strength, and VIX for macro stress, the model selected three useful hindsight entry moments: **2026-03-18**, **2025-08-28**, **2025-11-05**. The top-ranked setup is the strongest recent continuation signal, while the older entries have enough follow-through data to validate how the signal behaved after the fact.\n\n| Rank | Date | Window | Score | Price | Pattern | Stage | 6M fwd return |\n|---|---|---|---:|---:|---|---|---:|\n| 1 | 2026-03-18 | 2026-03-17 \u2192 2026-03-18 | 80.7 | $461.54 | Pivot retest / flat-base edge | Stage 2 uptrend | n/a |\n| 2 | 2025-08-28 | 2025-08-28 \u2192 2025-08-28 | 56.1 | $121.82 | Pivot retest / flat-base edge | Stage 2 uptrend | 238.6% |\n| 3 | 2025-11-05 | 2025-11-05 \u2192 2025-11-05 | 55.3 | $237.30 | Pivot retest / flat-base edge | Stage 2 uptrend | 214.7% |\n\nOne-line reads:\n- **2026-03-18** \u2014 score **80.7/100** (Elite hindsight setup); price **$461.54**, stage **Stage 2 uptrend**, pattern **Pivot retest / flat-base edge**, 6M forward return **n/a**.\n- **2025-08-28** \u2014 score **56.1/100** (Workable buy window); price **$121.82**, stage **Stage 2 uptrend**, pattern **Pivot retest / flat-base edge**, 6M forward return **238.6%**.\n- **2025-11-05** \u2014 score **55.3/100** (Workable buy window); price **$237.30**, stage **Stage 2 uptrend**, pattern **Pivot retest / flat-base edge**, 6M forward return **214.7%**.\n\n## Method used\n\n- **SEPA / trend quality (30 pts):** 8-rule trend template using 50/150/200-day averages, 52-week range, and 12M outperformance vs QQQ.\n- **Fundamentals (25 pts):** latest reported quarter and trailing up-to-4-quarter sums available before the date; emphasis on revenue growth, EPS growth, FCF, and margin direction.\n- **Sentiment divergence (25 pts):** distance below 52-week high, EPS anchor, up-volume vs down-volume, and VIX regime.\n- **Pattern quality (20 pts):** volatility contraction, volume dry-up, and closeness to a pivot/high within the recent base.\n- **Clustering:** consecutive qualifying days were grouped into windows; the highest-scoring day in each window became the representative entry.\n\n## Best detected entry points\n\n## Entry 1: 2026-03-18 (window 2026-03-17 to 2026-03-18)\n\n**Key signal:** Elite hindsight setup; composite 80.7/100, driven by SEPA 30.0/30 + fundamentals 25/25 + sentiment 16.7/25 + pattern 9/20.\n\n**Hindsight validation:** 3M forward return n/a; 6M forward return n/a; 12M forward return n/a.\n\n### What the market context looked like then\n- MU close: **$461.54**\n- 52-week range position: **614.8% above low**, **0.0% below high**\n- QQQ relative strength: 3M **96.9%**, 6M **190.1%**, 12M **325.4%**\n- VIX: **25.1**\n- Pattern read: **Pivot retest / flat-base edge**\n- Stage read: **Stage 2 uptrend**\n\n### Company snapshot at that moment\n- Company: **Micron Technology, Inc.**\n- Sector / industry: **Technology / Semiconductors**\n- Market cap (current yfinance field, not point-in-time): **$1.04T**\n- Price vs moving averages: close **$461.54**, 50DMA **$396.75**, 150DMA **$265.62**, 200DMA **$228.18**\n- Estimated pivot: **$461.54**; distance to pivot: **0.0%**\n\n### Financial snapshot visible before that date\n- Latest reported quarter-end available: **2026-02-28**\n- TTM-style revenue (sum of last up to 4 reported quarters): **$58.12B** across **4 quarter(s)**\n- TTM-style diluted EPS: **21.18**\n- TTM free cash flow: **$10.28B**\n- Latest reported revenue growth vs year-ago quarter: **196.3%**\n- Latest reported EPS growth vs year-ago quarter: **756.0%**\n- Gross margin: **74.4%** (change vs year-ago quarter: **37.6%**)\n- Operating margin: **67.6%** (change vs year-ago quarter: **45.6%**)\n- Debt / equity: **0.15**\n\n### Composite score breakdown\n- SEPA score: **30.0/30**\n- Fundamental score: **25/25**\n- Sentiment-divergence score: **16.7/25**\n- Technical-pattern score: **9/20**\n- Total: **80.7/100**\n\n### SEPA checklist\n| Rule | Result |\n|---|---|\n| Price > 150DMA and 200DMA | \u2705 |\n| 150DMA > 200DMA | \u2705 |\n| 200DMA rising vs 1 month ago | \u2705 |\n| 50DMA > 150DMA and 200DMA | \u2705 |\n| Price > 50DMA | \u2705 |\n| Price at least 30% above 52-week low | \u2705 |\n| Price within 25% of 52-week high | \u2705 |\n| 12M total return > QQQ | \u2705 |\n\n### What the crowd likely saw\nthe stock was already near a breakout level, so late buyers likely felt they had missed the easy part; macro nerves were elevated (VIX 25.1); yet up-day volume was already beating down-day volume, hinting institutions were accumulating.\n\n### What a disciplined growth investor could have seen\nSEPA passed 8/8 rules; TTM free cash flow was $10.28B; latest reported revenue growth was 196.3%; latest reported EPS growth was 756.0%; 6M relative strength vs QQQ was 190.1%; the base sat only 0.0% under the estimated pivot.\n\n### Why this entry worked in hindsight\nthe setup already had 190.1% relative strength vs QQQ on a backward-looking 6M basis; the pattern quality was pivot retest / flat-base edge.\n\n## Entry 2: 2025-08-28 (window 2025-08-28 to 2025-08-28)\n\n**Key signal:** Workable buy window; composite 56.1/100, driven by SEPA 30.0/30 + fundamentals 5/25 + sentiment 7.1/25 + pattern 14/20.\n\n**Hindsight validation:** 3M forward return 88.9%; 6M forward return 238.6%; 12M forward return n/a.\n\n### What the market context looked like then\n- MU close: **$121.82**\n- 52-week range position: **88.7% above low**, **4.5% below high**\n- QQQ relative strength: 3M **15.0%**, 6M **17.5%**, 12M **1.8%**\n- VIX: **14.4**\n- Pattern read: **Pivot retest / flat-base edge**\n- Stage read: **Stage 2 uptrend**\n\n### Company snapshot at that moment\n- Company: **Micron Technology, Inc.**\n- Sector / industry: **Technology / Semiconductors**\n- Market cap (current yfinance field, not point-in-time): **$1.04T**\n- Price vs moving averages: close **$121.82**, 50DMA **$118.06**, 150DMA **$100.19**, 200DMA **$99.82**\n- Estimated pivot: **$127.60**; distance to pivot: **4.5%**\n\n### Financial snapshot visible before that date\n- Latest reported quarter-end available: **2025-05-31**\n- TTM-style revenue (sum of last up to 4 reported quarters): **$17.35B** across **3 quarter(s)**\n- TTM-style diluted EPS: **3.09**\n- TTM free cash flow: **$1.56B**\n- Latest reported revenue growth vs year-ago quarter: **n/a**\n- Latest reported EPS growth vs year-ago quarter: **n/a**\n- Gross margin: **37.7%** (change vs year-ago quarter: **n/a**)\n- Operating margin: **23.3%** (change vs year-ago quarter: **n/a**)\n- Debt / equity: **0.32**\n\n### Composite score breakdown\n- SEPA score: **30.0/30**\n- Fundamental score: **5/25**\n- Sentiment-divergence score: **7.1/25**\n- Technical-pattern score: **14/20**\n- Total: **56.1/100**\n\n### SEPA checklist\n| Rule | Result |\n|---|---|\n| Price > 150DMA and 200DMA | \u2705 |\n| 150DMA > 200DMA | \u2705 |\n| 200DMA rising vs 1 month ago | \u2705 |\n| 50DMA > 150DMA and 200DMA | \u2705 |\n| Price > 50DMA | \u2705 |\n| Price at least 30% above 52-week low | \u2705 |\n| Price within 25% of 52-week high | \u2705 |\n| 12M total return > QQQ | \u2705 |\n\n### What the crowd likely saw\nthe stock was already near a breakout level, so late buyers likely felt they had missed the easy part; macro stress was moderate rather than euphoric (VIX 14.4); yet up-day volume was already beating down-day volume, hinting institutions were accumulating.\n\n### What a disciplined growth investor could have seen\nSEPA passed 8/8 rules; TTM free cash flow was $1.56B; 6M relative strength vs QQQ was 17.5%; the base sat only 4.5% under the estimated pivot.\n\n### Why this entry worked in hindsight\n3M follow-through was 88.9%; 6M follow-through was 238.6%; the setup already had 17.5% relative strength vs QQQ on a backward-looking 6M basis; the pattern quality was pivot retest / flat-base edge.\n\n## Entry 3: 2025-11-05 (window 2025-11-05 to 2025-11-05)\n\n**Key signal:** Workable buy window; composite 55.3/100, driven by SEPA 30.0/30 + fundamentals 5/25 + sentiment 8.3/25 + pattern 12/20.\n\n**Hindsight validation:** 3M forward return 66.3%; 6M forward return 214.7%; 12M forward return n/a.\n\n### What the market context looked like then\n- MU close: **$237.30**\n- 52-week range position: **267.5% above low**, **0.0% below high**\n- QQQ relative strength: 3M **102.8%**, 6M **158.7%**, 12M **110.6%**\n- VIX: **18.0**\n- Pattern read: **Pivot retest / flat-base edge**\n- Stage read: **Stage 2 uptrend**\n\n### Company snapshot at that moment\n- Company: **Micron Technology, Inc.**\n- Sector / industry: **Technology / Semiconductors**\n- Market cap (current yfinance field, not point-in-time): **$1.04T**\n- Price vs moving averages: close **$237.30**, 50DMA **$176.40**, 150DMA **$127.27**, 200DMA **$119.11**\n- Estimated pivot: **$237.30**; distance to pivot: **0.0%**\n\n### Financial snapshot visible before that date\n- Latest reported quarter-end available: **2025-08-31**\n- TTM-style revenue (sum of last up to 4 reported quarters): **$28.67B** across **4 quarter(s)**\n- TTM-style diluted EPS: **5.92**\n- TTM free cash flow: **$1.63B**\n- Latest reported revenue growth vs year-ago quarter: **n/a**\n- Latest reported EPS growth vs year-ago quarter: **n/a**\n- Gross margin: **44.7%** (change vs year-ago quarter: **n/a**)\n- Operating margin: **32.6%** (change vs year-ago quarter: **n/a**)\n- Debt / equity: **0.28**\n\n### Composite score breakdown\n- SEPA score: **30.0/30**\n- Fundamental score: **5/25**\n- Sentiment-divergence score: **8.3/25**\n- Technical-pattern score: **12/20**\n- Total: **55.3/100**\n\n### SEPA checklist\n| Rule | Result |\n|---|---|\n| Price > 150DMA and 200DMA | \u2705 |\n| 150DMA > 200DMA | \u2705 |\n| 200DMA rising vs 1 month ago | \u2705 |\n| 50DMA > 150DMA and 200DMA | \u2705 |\n| Price > 50DMA | \u2705 |\n| Price at least 30% above 52-week low | \u2705 |\n| Price within 25% of 52-week high | \u2705 |\n| 12M total return > QQQ | \u2705 |\n\n### What the crowd likely saw\nthe stock was already near a breakout level, so late buyers likely felt they had missed the easy part; macro stress was moderate rather than euphoric (VIX 18.0); yet up-day volume was already beating down-day volume, hinting institutions were accumulating.\n\n### What a disciplined growth investor could have seen\nSEPA passed 8/8 rules; TTM free cash flow was $1.63B; 6M relative strength vs QQQ was 158.7%; the base sat only 0.0% under the estimated pivot.\n\n### Why this entry worked in hindsight\n3M follow-through was 66.3%; 6M follow-through was 214.7%; the setup already had 158.7% relative strength vs QQQ on a backward-looking 6M basis; the pattern quality was pivot retest / flat-base edge.\n\n## Cross-entry analysis\n\n| Common trait | What showed up repeatedly | Why it mattered |\n|---|---|---|\n| Trend quality | All three windows passed 8/8 SEPA rules | MU was already in a confirmed uptrend before the best moves accelerated. |\n| Base quality | Each entry sat at or just below a recent pivot | The stock did not need a heroic reversal; it needed only a clean breakout or continuation. |\n| Capital discipline | TTM free cash flow stayed positive in every selected window | That kept the growth story supported by cash generation instead of pure narrative. |\n| Relative strength | MU was not lagging QQQ on a 12M basis | The stock was acting like a leader, not a speculative catch-up trade. |\n\n## Master checklist for spotting MU-like opportunities again\n\n1. Wait for **all 8 SEPA rules** to pass, especially a rising 200DMA and price above all major moving averages.\n2. Prefer entries where MU is **inside 10% of a recent pivot** rather than far extended above it.\n3. Demand **positive free cash flow** and at least stable margins from the latest visible quarter.\n4. Look for **up-day volume beating down-day volume**; that was present in each selected window.\n5. The best setups happened when the market was **not fully euphoric** yet; mild fear or skepticism helped.\n6. For hindsight ranking, prioritize dates that combine **trend alignment + strong pattern contraction**, not just deep pullbacks.\n\n## Important limitations\n\n- Quarterly statement columns in yfinance are period-end dates, not filing timestamps, so this replay uses the latest quarter-end visible before each date as a **practical proxy**.\n- Market cap in the company snapshot comes from the current `info` field and is **not point-in-time historical**.\n- This is a hindsight study for research, not investment advice.\n\n## Source note\n\n- Prices, volume, company metadata, and financial statements: Yahoo Finance via `yfinance`.\n- Benchmark and macro context: QQQ and ^VIX via `yfinance`.\n"}], "grading": {"eval_name": "eval-mu-autodetect", "pass_rate": 0.5, "expectations": [{"text": "Report file exists", "passed": true, "evidence": "File exists"}, {"text": "Has SEPA scorecard table", "passed": false, "evidence": "False"}, {"text": "Has sentiment divergence analysis", "passed": true, "evidence": "True"}, {"text": "Has narrative sections", "passed": false, "evidence": "M:False,C:True,D:False"}, {"text": "Has Framework section", "passed": false, "evidence": "False"}, {"text": "Has checklist", "passed": true, "evidence": "True"}, {"text": "Has Master Checklist", "passed": true, "evidence": "True"}, {"text": "Present tense narrative", "passed": false, "evidence": "1/6"}, {"text": "No future data", "passed": false, "evidence": "1 markers"}, {"text": "Data source attribution", "passed": true, "evidence": "True"}]}}, {"id": "eval-nvda-2yr-lookback-with_skill", "prompt": "when should I have bought NVDA last 2 years", "eval_id": 1, "outputs": [{"name": "hindsight-NVDA-2026-05-29.md", "type": "text", "content": "# Hindsight Replay: NVDA \u2014 NVIDIA Corporation\n**Analysis Date:** 2026-05-29 | **Lookback:** 2024-05-28 to 2026-05-28\n**Source:** Yahoo Finance via yfinance\n**Mode:** Auto-detect\n\n---\n\n## Summary\n\nFound 3 optimal entry points for NVDA in the past 24 months.\nBest composite score: 2026-01-16 at $186.22 (Score: 86.0/100).\n\n| Rank | Date | Price | Score | SEPA | Fund | Sent | Pattern | Key Signal |\n|---|---|---|---|---|---|---|---|---|\n| #1 | 2026-01-16 | $186.22 | 86.0/100 | 30.0/30 | 25/25 | 17/25 | 14/20 | Flat base / VCP hybrid, stage 2, -10.0% off high |\n| #2 | 2024-10-01 | $116.95 | 82.0/100 | 30.0/30 | 25/25 | 16/25 | 11/20 | Early basing, stage 2, -13.7% off high |\n| #3 | 2025-05-23 | $131.26 | 81.2/100 | 26.2/30 | 25/25 | 16/25 | 14/20 | VCP, stage 1, -12.1% off high |\n\n---\n\n## Entry Point #1: 2026-01-16 \u2014 Score: 86.0/100\n\n### The Moment\n\nIt's January 16, 2026. NVDA is trading at $186.22, down -10.0% from its October 2025 high of $207.02. The VIX sits at 15.86, and QQQ remains in an uptrend.\n\nThis is not a panic low. It's the kind of controlled reset that shakes out late buyers while preserving the long-term trend. NVDA is still +97.5% above its rolling 52-week low, which means the stock is correcting inside strength rather than collapsing into a new downtrend.\n\n> \"It's January 16, 2026. NVDA is trading at $186.22, down -10.0% from its October 2025 high of $207.02. The VIX is at 15.86, and QQQ remains in an uptrend. Most investors are no longer euphoric \u2014 which is exactly why this setup becomes interesting.\"\n\n### What the Crowd Saw\n\n- NVDA sits -10.0% below its rolling 52-week high, so the stock no longer looks invincible.\n- The crowd worries that AI infrastructure spending may cool just as expectations remain extreme.\n- Export-control and China exposure headlines keep reminding investors that a geopolitically driven slowdown could hit demand or margins.\n- Over the last 3 months NVDA has lagged QQQ by -1.4%.\n\n### What the Data Actually Shows\n\n#### SEPA Scorecard (as of 2026-01-16)\n\n| # | Condition | Status | Value |\n|---|---|---|---|\n| 1 | Price > 150MA & 200MA | \u2705 | $186.22 vs $178.35 & $164.03 |\n| 2 | 150MA > 200MA | \u2705 | $178.35 vs $164.03 |\n| 3 | 200MA rising \u22651 month | \u2705 | $156.62 \u2192 $164.03 (+4.7%) |\n| 4 | 50MA > 150MA & 200MA | \u2705 | $184.54 vs $178.35 & $164.03 |\n| 5 | Price > 50MA | \u2705 | $186.22 vs $184.54 |\n| 6 | Price \u226530% above 52W low | \u2705 | +97.5% from $94.29 |\n| 7 | Price within 25% of 52W high | \u2705 | -10.0% from $207.02 |\n| 8 | RS > QQQ (12M) | \u2705 | +39.5% vs QQQ +21.7% |\n\n**SEPA Score:** 8/8 | **Stage:** 2 | **Pattern:** Flat base / VCP hybrid\n\n\n#### Financial Snapshot (most recent filing before 2026-01-16)\n\n| Metric | Value | YoY Change |\n|---|---|---|\n| Revenue (Annual) | $130.5B | +114.2% |\n| EPS (Diluted) | 2.94 | +147.1% |\n| Gross Margin | 75.0% | +2.3pp |\n| Operating Margin | 62.4% | +8.3pp |\n| FCF | $60.9B | +125.2% |\n| Debt/Equity | 0.13 |  |\n\n*Filing date proxy: 2025-01-31 | Period ending: 2025-01-31*\n\n\n#### Sentiment Divergence Signals\n\n| Signal | Value | Reading |\n|---|---|---|\n| Price vs 52W High | -10.0% | Moderate Fear |\n| EPS Growth (YoY) | +147.1% | Strong Anchor |\n| Volume Pattern (20d) | Up/Down ratio: 1.24x | Accumulation |\n| VIX | 15.86 | Complacent |\n| RS vs QQQ (3M) | -1.4% | Inline |\n\n**Divergence Score:** 17/25 \u2014 Good divergence: the tape is cautious, yet the business data still anchors the thesis.\n\n\n### The Divergence\n\nThe key mismatch is simple: price is acting like growth is about to break, but the last annual filing still shows revenue up +114.2% and EPS up +147.1%. Operating margin is 62.4%, which is the profile of a dominant AI infrastructure supplier, not a business in fundamental decay.\n\nThat does not mean the stock cannot fall further. It means the market is discounting a much worse scenario than the available operating data confirms. When a leader with a 8/8 SEPA score, positive free cash flow, and a constructive base trades -10.0% below its high, the burden of proof shifts back to the bears.\n\n### The Setup\n\nThe structure is a **Flat base / VCP hybrid**. The actionable level is the recent consolidation high near $190.52. That sets a buy zone from $190.52 to $200.05. A sensible technical stop sits near $175.28, about -8.0% below the pivot.\n\nThe confirmation signal is not just price. You want to see a breakout through the pivot on at least **1.5x** the 20-day average volume (roughly 237,436,680 shares). If the stock clears the pivot without volume, the move is more vulnerable to failure.\n\n- **Pattern:** Flat base / VCP hybrid\n- **Pivot Point:** ~$190.52 (recent consolidation high)\n- **Buy Zone:** $190.52 \u2013 $200.05 (pivot to +5%)\n- **Stop Level:** $175.28 (-8.0% from pivot)\n- **Volume Confirmation:** Watch for 1.5x+ average on breakout day (~237,436,680 shares)\n\n### The Framework\n\nHigh-quality NVDA entries do not appear when everything looks perfect. They appear when the story is questioned, the stock has reset enough to create discomfort, and the core business still refuses to crack. That combination matters because institutions rarely build large positions when a chart is obvious and euphoric; they tend to add during orderly fear, especially when margins and cash generation stay strong.\n\nThe pattern also reflects supply mechanics. A pullback or flat base absorbs weak hands, volume dries up, and the stock stops making emotional moves. Once selling pressure is mostly exhausted, relatively small incremental demand can push price back through the pivot. For a leader like NVDA, the edge comes from waiting for both sides of the equation: the **reality anchor** (still-strong financials) and the **timing trigger** (constructive base near a pivot).\n\n### Entry #1 Checklist\n\n```\n\u2705 Conditions present at this entry:\n1. Price is at least 10% below the rolling 52-week high (actual: -10.0%).\n2. SEPA score is at least 7/8 (actual: 8/8).\n3. Revenue growth remains triple-digit or clearly above 15% (actual: +114.2%).\n4. EPS growth stays positive and strong (actual: +147.1%).\n5. Free cash flow is positive (actual: $60.9B).\n6. Price is within 10% of a valid pivot (actual distance: -2.3%).\n7. Breakout volume target is at least 1.5x the 20-day average (237,436,680 shares).\n```\n---\n\n## Entry Point #2: 2024-10-01 \u2014 Score: 82.0/100\n\n### The Moment\n\nIt's October 01, 2024. NVDA is trading at $116.95, down -13.7% from its June 2024 high of $135.51. The VIX sits at 19.26, and QQQ remains in an uptrend.\n\nThis is not a panic low. It's the kind of controlled reset that shakes out late buyers while preserving the long-term trend. NVDA is still +190.2% above its rolling 52-week low, which means the stock is correcting inside strength rather than collapsing into a new downtrend.\n\n> \"It's October 01, 2024. NVDA is trading at $116.95, down -13.7% from its June 2024 high of $135.51. The VIX is at 19.26, and QQQ remains in an uptrend. Most investors are no longer euphoric \u2014 which is exactly why this setup becomes interesting.\"\n\n### What the Crowd Saw\n\n- NVDA sits -13.7% below its rolling 52-week high, so the stock no longer looks invincible.\n- The crowd worries that AI infrastructure spending may cool just as expectations remain extreme.\n- Export-control and China exposure headlines keep reminding investors that a geopolitically driven slowdown could hit demand or margins.\n- Over the last 3 months NVDA has lagged QQQ by -6.9%.\n\n### What the Data Actually Shows\n\n#### SEPA Scorecard (as of 2024-10-01)\n\n| # | Condition | Status | Value |\n|---|---|---|---|\n| 1 | Price > 150MA & 200MA | \u2705 | $116.95 vs $106.56 & $94.99 |\n| 2 | 150MA > 200MA | \u2705 | $106.56 vs $94.99 |\n| 3 | 200MA rising \u22651 month | \u2705 | $87.93 \u2192 $94.99 (+8.0%) |\n| 4 | 50MA > 150MA & 200MA | \u2705 | $115.73 vs $106.56 & $94.99 |\n| 5 | Price > 50MA | \u2705 | $116.95 vs $115.73 |\n| 6 | Price \u226530% above 52W low | \u2705 | +190.2% from $40.30 |\n| 7 | Price within 25% of 52W high | \u2705 | -13.7% from $135.51 |\n| 8 | RS > QQQ (12M) | \u2705 | +161.3% vs QQQ +34.1% |\n\n**SEPA Score:** 8/8 | **Stage:** 2 | **Pattern:** Early basing\n\n\n#### Financial Snapshot (most recent filing before 2024-10-01)\n\n| Metric | Value | YoY Change |\n|---|---|---|\n| Revenue (Annual) | $60.9B | +125.9% |\n| EPS (Diluted) | 1.19 | +583.9% |\n| Gross Margin | 72.7% | +15.8pp |\n| Operating Margin | 54.1% | +33.4pp |\n| FCF | $27.0B | +609.6% |\n| Debt/Equity | 0.26 |  |\n\n*Filing date proxy: 2024-01-31 | Period ending: 2024-01-31*\n\n\n#### Sentiment Divergence Signals\n\n| Signal | Value | Reading |\n|---|---|---|\n| Price vs 52W High | -13.7% | Moderate Fear |\n| EPS Growth (YoY) | +583.9% | Strong Anchor |\n| Volume Pattern (20d) | Up/Down ratio: 1.01x | Neutral |\n| VIX | 19.26 | Moderate |\n| RS vs QQQ (3M) | -6.9% | Lagging |\n\n**Divergence Score:** 16/25 \u2014 Good divergence: the tape is cautious, yet the business data still anchors the thesis.\n\n\n### The Divergence\n\nThe key mismatch is simple: price is acting like growth is about to break, but the last annual filing still shows revenue up +125.9% and EPS up +583.9%. Operating margin is 54.1%, which is the profile of a dominant AI infrastructure supplier, not a business in fundamental decay.\n\nThat does not mean the stock cannot fall further. It means the market is discounting a much worse scenario than the available operating data confirms. When a leader with a 8/8 SEPA score, positive free cash flow, and a constructive base trades -13.7% below its high, the burden of proof shifts back to the bears.\n\n### The Setup\n\nThe structure is a **Early basing**. The actionable level is the recent consolidation high near $129.31. That sets a buy zone from $129.31 to $135.77. A sensible technical stop sits near $118.96, about -8.0% below the pivot.\n\nThe confirmation signal is not just price. You want to see a breakout through the pivot on at least **1.5x** the 20-day average volume (roughly 457,207,695 shares). If the stock clears the pivot without volume, the move is more vulnerable to failure.\n\n- **Pattern:** Early basing\n- **Pivot Point:** ~$129.31 (recent consolidation high)\n- **Buy Zone:** $129.31 \u2013 $135.77 (pivot to +5%)\n- **Stop Level:** $118.96 (-8.0% from pivot)\n- **Volume Confirmation:** Watch for 1.5x+ average on breakout day (~457,207,695 shares)\n\n### The Framework\n\nHigh-quality NVDA entries do not appear when everything looks perfect. They appear when the story is questioned, the stock has reset enough to create discomfort, and the core business still refuses to crack. That combination matters because institutions rarely build large positions when a chart is obvious and euphoric; they tend to add during orderly fear, especially when margins and cash generation stay strong.\n\nThe pattern also reflects supply mechanics. A pullback or flat base absorbs weak hands, volume dries up, and the stock stops making emotional moves. Once selling pressure is mostly exhausted, relatively small incremental demand can push price back through the pivot. For a leader like NVDA, the edge comes from waiting for both sides of the equation: the **reality anchor** (still-strong financials) and the **timing trigger** (constructive base near a pivot).\n\n### Entry #2 Checklist\n\n```\n\u2705 Conditions present at this entry:\n1. Price is at least 10% below the rolling 52-week high (actual: -13.7%).\n2. SEPA score is at least 7/8 (actual: 8/8).\n3. Revenue growth remains triple-digit or clearly above 15% (actual: +125.9%).\n4. EPS growth stays positive and strong (actual: +583.9%).\n5. Free cash flow is positive (actual: $27.0B).\n6. Price is within 10% of a valid pivot (actual distance: -9.6%).\n7. Breakout volume target is at least 1.5x the 20-day average (457,207,695 shares).\n```\n---\n\n## Entry Point #3: 2025-05-23 \u2014 Score: 81.2/100\n\n### The Moment\n\nIt's May 23, 2025. NVDA is trading at $131.26, down -12.1% from its January 2025 high of $149.38. The VIX sits at 22.29, and QQQ is choppy but still above long-term support.\n\nThis is not a panic low. It's the kind of controlled reset that shakes out late buyers while preserving the long-term trend. NVDA is still +39.2% above its rolling 52-week low, which means the stock is correcting inside strength rather than collapsing into a new downtrend.\n\n> \"It's May 23, 2025. NVDA is trading at $131.26, down -12.1% from its January 2025 high of $149.38. The VIX is at 22.29, and QQQ is choppy but still above long-term support. Most investors are no longer euphoric \u2014 which is exactly why this setup becomes interesting.\"\n\n### What the Crowd Saw\n\n- NVDA sits -12.1% below its rolling 52-week high, so the stock no longer looks invincible.\n- The crowd worries that AI infrastructure spending may cool just as expectations remain extreme.\n- Export-control and China exposure headlines keep reminding investors that a geopolitically driven slowdown could hit demand or margins.\n- The stock is near a pivot, but investors still fear that any miss or guidance haircut would trigger fast profit-taking.\n\n### What the Data Actually Shows\n\n#### SEPA Scorecard (as of 2025-05-23)\n\n| # | Condition | Status | Value |\n|---|---|---|---|\n| 1 | Price > 150MA & 200MA | \u2705 | $131.26 vs $128.08 & $126.09 |\n| 2 | 150MA > 200MA | \u2705 | $128.08 vs $126.09 |\n| 3 | 200MA rising \u22651 month | \u2705 | $125.62 \u2192 $126.09 (+0.4%) |\n| 4 | 50MA > 150MA & 200MA | \u274c | $114.76 vs $128.08 & $126.09 |\n| 5 | Price > 50MA | \u2705 | $131.26 vs $114.76 |\n| 6 | Price \u226530% above 52W low | \u2705 | +39.2% from $94.29 |\n| 7 | Price within 25% of 52W high | \u2705 | -12.1% from $149.38 |\n| 8 | RS > QQQ (12M) | \u2705 | +38.3% vs QQQ +12.4% |\n\n**SEPA Score:** 7/8 | **Stage:** 1 | **Pattern:** VCP\n\n\n#### Financial Snapshot (most recent filing before 2025-05-23)\n\n| Metric | Value | YoY Change |\n|---|---|---|\n| Revenue (Annual) | $130.5B | +114.2% |\n| EPS (Diluted) | 2.94 | +147.1% |\n| Gross Margin | 75.0% | +2.3pp |\n| Operating Margin | 62.4% | +8.3pp |\n| FCF | $60.9B | +125.2% |\n| Debt/Equity | 0.13 |  |\n\n*Filing date proxy: 2025-01-31 | Period ending: 2025-01-31*\n\n\n#### Sentiment Divergence Signals\n\n| Signal | Value | Reading |\n|---|---|---|\n| Price vs 52W High | -12.1% | Moderate Fear |\n| EPS Growth (YoY) | +147.1% | Strong Anchor |\n| Volume Pattern (20d) | Up/Down ratio: 1.17x | Neutral |\n| VIX | 22.29 | Moderate |\n| RS vs QQQ (3M) | +4.3% | Inline |\n\n**Divergence Score:** 16/25 \u2014 Good divergence: the tape is cautious, yet the business data still anchors the thesis.\n\n\n### The Divergence\n\nThe key mismatch is simple: price is acting like growth is about to break, but the last annual filing still shows revenue up +114.2% and EPS up +147.1%. Operating margin is 62.4%, which is the profile of a dominant AI infrastructure supplier, not a business in fundamental decay.\n\nThat does not mean the stock cannot fall further. It means the market is discounting a much worse scenario than the available operating data confirms. When a leader with a 7/8 SEPA score, positive free cash flow, and a constructive base trades -12.1% below its high, the burden of proof shifts back to the bears.\n\n### The Setup\n\nThe structure is a **VCP**. The actionable level is the recent consolidation high near $135.54. That sets a buy zone from $135.54 to $142.31. A sensible technical stop sits near $124.70, about -8.0% below the pivot.\n\nThe confirmation signal is not just price. You want to see a breakout through the pivot on at least **1.5x** the 20-day average volume (roughly 312,796,028 shares). If the stock clears the pivot without volume, the move is more vulnerable to failure.\n\n- **Pattern:** VCP\n- **Pivot Point:** ~$135.54 (recent consolidation high)\n- **Buy Zone:** $135.54 \u2013 $142.31 (pivot to +5%)\n- **Stop Level:** $124.70 (-8.0% from pivot)\n- **Volume Confirmation:** Watch for 1.5x+ average on breakout day (~312,796,028 shares)\n\n### The Framework\n\nHigh-quality NVDA entries do not appear when everything looks perfect. They appear when the story is questioned, the stock has reset enough to create discomfort, and the core business still refuses to crack. That combination matters because institutions rarely build large positions when a chart is obvious and euphoric; they tend to add during orderly fear, especially when margins and cash generation stay strong.\n\nThe pattern also reflects supply mechanics. A pullback or flat base absorbs weak hands, volume dries up, and the stock stops making emotional moves. Once selling pressure is mostly exhausted, relatively small incremental demand can push price back through the pivot. For a leader like NVDA, the edge comes from waiting for both sides of the equation: the **reality anchor** (still-strong financials) and the **timing trigger** (constructive base near a pivot).\n\n### Entry #3 Checklist\n\n```\n\u2705 Conditions present at this entry:\n1. Price is at least 10% below the rolling 52-week high (actual: -12.1%).\n2. SEPA score is at least 7/8 (actual: 7/8).\n3. Revenue growth remains triple-digit or clearly above 15% (actual: +114.2%).\n4. EPS growth stays positive and strong (actual: +147.1%).\n5. Free cash flow is positive (actual: $60.9B).\n6. Price is within 10% of a valid pivot (actual distance: -3.2%).\n7. Breakout volume target is at least 1.5x the 20-day average (312,796,028 shares).\n```\n\n---\n\n## Cross-Entry Pattern Analysis\n\n### What Was Common Across All Entries\n\n| Signal | Entry #1 | Entry #2 | Entry #3 | Consistent? |\n|---|---|---|---|---|\n| Price vs 52W High | -10.0% | -13.7% | -12.1% | \u2705 |\n| SEPA Score | 8/8 | 8/8 | 7/8 | \u2705 |\n| Stage | 2 | 2 | 1 | \u2705 |\n| EPS Growth | +147.1% | +583.9% | +147.1% | \u2705 |\n| Revenue Growth | +114.2% | +125.9% | +114.2% | \u2705 |\n| Volume Pattern | Accumulation | Neutral | Neutral | \u2705 |\n| VIX | 15.86 | 19.26 | 22.29 | \u2705 |\n| Divergence Score | 17/25 | 16/25 | 16/25 | \u2705 |\n\n### Key Insight\n\nThe repeating signature is not \"buy NVDA when it looks strongest.\" It is **buy NVDA when the narrative gets noisy, price resets 10-15% from a prior high, and the operating machine is still printing elite growth and margins**. In all three cases, the stock stopped looking easy precisely when the business remained exceptional.\n\nJust as important, none of these entries required catching a bottom. The better pattern was to wait for constructive structure: a repaired or improving long-term trend, a tight base near a pivot, and some evidence that selling pressure was drying up. For a leader like NVDA, that blend of **fear + intact fundamentals + organized technical structure** is the real edge.\n\n## Master Checklist for NVDA\n\nSynthesized from all entry points \u2014 the unified framework for recognizing future buy moments in NVDA:\n\n```text\n\ud83c\udfaf NVDA Buy Signal Checklist:\n\nFEAR SIGNALS (the setup \u2014 what creates the opportunity):\n\u25a1 1. Price is 10-15% below the rolling 52W high\n\u25a1 2. The market is questioning AI demand durability or valuation, not just chasing upside\n\u25a1 3. 20d volume is at or below ~0.9x the 50d average (selling pressure cooling)\n\u25a1 4. VIX is roughly 16-23 \u2014 fear present, but not total panic\n\nREALITY ANCHORS (the confirmation \u2014 what proves fear is overblown):\n\u25a1 5. Annual EPS growth is still at least +100%\n\u25a1 6. Annual revenue growth is still at least +100%\n\u25a1 7. Operating margin remains above 50%\n\u25a1 8. Free cash flow stays positive\n\nTECHNICAL STRUCTURE (the timing \u2014 when to act):\n\u25a1 9. SEPA score is at least 7/8\n\u25a1 10. Stage is 1\u21922 transition or full Stage 2\n\u25a1 11. A flat base, VCP, or tight consolidation is forming within 10% of pivot\n\u25a1 12. Breakout volume is at least 1.5x the 20-day average\n\nSTOCK-SPECIFIC:\n\u25a1 13. China/export-control or AI-spending fears are pressuring sentiment without breaking the business model\n\u25a1 14. Recent pullback has not destroyed 150MA/200MA support or long-term relative strength vs QQQ\n\nMINIMUM THRESHOLD: 10 of 14 conditions present for a high-confidence NVDA entry.\n```\n\n---\n\n## Data Limitations\n\n- **Historical consensus estimates:** yfinance provides current consensus and not point-in-time historical estimates. Actual reported financials are used as the reality anchor.\n- **Analyst price targets:** Only current targets are available via yfinance, so any analyst-gap contribution to the sentiment score is a present-day proxy.\n- **News and headlines:** The crowd narrative is inferred primarily from price action, sector context, VIX, and known NVDA risk themes rather than a complete historical news archive.\n- **Financial statement timing:** yfinance exposes statement period-end dates; those are used as filing-date proxies in the report.\n- **Entry window selection:** NVDA stayed above the composite threshold for long stretches during its Stage-2 advance, so spaced peak dates were used to isolate distinct buy windows instead of treating the full run as one endless setup.\n\n---\n\n## Disclaimer\n\nResearch and educational output only. Not financial advice. This is a hindsight analysis using historical data reconstruction \u2014 past patterns do not guarantee future results. The framework is designed to build analytical muscle and pattern recognition, not to provide trading signals.\n\nAlways do your own due diligence before making investment decisions.\n\n**Source:** Yahoo Finance via yfinance | **Analysis Date:** 2026-05-29\n"}], "grading": {"eval_name": "eval-nvda-2yr-lookback", "pass_rate": 1.0, "expectations": [{"text": "Report file exists", "passed": true, "evidence": "File exists at with_skill/outputs/hindsight-NVDA-2026-05-29.md"}, {"text": "Has SEPA scorecard table", "passed": true, "evidence": "Found SEPA scorecard"}, {"text": "Has sentiment divergence analysis", "passed": true, "evidence": "Found sentiment divergence section"}, {"text": "Has narrative sections (Moment, Crowd, Data)", "passed": true, "evidence": "Moment:True, Crowd:True, Data:True"}, {"text": "Has Framework section", "passed": true, "evidence": "Found Framework section"}, {"text": "Has numbered checklist with thresholds", "passed": true, "evidence": "Found checklist"}, {"text": "Has Master Checklist (auto-detect)", "passed": true, "evidence": "Found Master Checklist"}, {"text": "Narrative uses present tense", "passed": true, "evidence": "Found 5/6 present-tense markers"}, {"text": "No future data in narrative", "passed": true, "evidence": "No future-data leakage found"}, {"text": "Data source attribution present", "passed": true, "evidence": "Found source attribution"}]}}, {"id": "eval-nvda-2yr-lookback-without_skill", "prompt": "when should I have bought NVDA last 2 years", "eval_id": 1, "outputs": [{"name": "report.md", "type": "text", "content": "# NVDA hindsight replay: best buy moments over the last 2 years\n\n- **Ticker:** NVDA\n- **Data window analyzed:** 2024-05-28 to 2026-05-28\n- **Data source:** Yahoo Finance via `yfinance` (`auto_adjust=True`, so prices are split-adjusted)\n- **Report generated:** 2026-05-29 09:44:28\n\n## Bottom line\n\n- **Best single hindsight dip-buy:** **2024-08-07** at about **$98.86**. It came after a **27.0% correction**, RSI had reset to **34.0**, and the next **3 months returned 41.5%** with only **-1.4%** max additional downside in the next month.\n- **Best hindsight breakout buy:** **2025-06-27** at about **$157.72**. It was a clean momentum continuation setup: a fresh breakout on **1.33x** normal volume, followed by **20.8%** over 6 months.\n- If you wanted the *lowest-stress* entries, the best zones were usually **after 20%+ pullbacks with RSI near 30-40**, not when NVDA was already extremely overbought.\n\n## How I scored \u201cgood entry\u201d\n\nI used daily price/volume data and looked for two setup types:\n1. **Pullback low** \u2014 a 5-day local low, 5% to 30% below the prior 120-day high, RSI between 28 and 60, with the longer-term trend still broadly intact.\n2. **Breakout** \u2014 a close above the prior 20-day high, above the 50DMA and 200DMA, with volume above the 20-day average.\n\nEach candidate was ranked by forward **1-month, 3-month, and 6-month returns**, with a penalty for the **worst drawdown in the next month**. This is a **hindsight** study, so it tells you what worked best after the fact, not what was obvious in real time.\n\n## Best completed buy moments (non-overlapping)\n\n| Date | Setup | Close | 1M | 3M | 6M | Next-1M max drawdown | Why it was attractive |\n|---|---|---:|---:|---:|---:|---:|---|\n| 2024-08-07 | Pullback low | $98.86 | 4.0% | 41.5% | 31.3% | -1.4% | 27.0% off the prior 120-day high; RSI 34.0 (reset, not euphoric); little to no additional downside in the next month |\n| 2025-02-03 | Pullback low | $116.62 | 0.5% | -2.4% | 52.8% | -5.6% | 21.9% off the prior 120-day high; RSI 39.1 (reset, not euphoric); a volatile but still favorable washout low |\n| 2024-09-06 | Pullback low | $102.78 | 24.2% | 41.1% | 5.8% | 0.0% | 24.2% off the prior 120-day high; RSI 30.4 (reset, not euphoric); little to no additional downside in the next month |\n| 2025-06-27 | Breakout | $157.72 | 11.3% | 13.0% | 20.8% | -4.0% | fresh 20-day breakout; volume 1.33x 20-day average; trend already above 50DMA and 200DMA |\n| 2024-05-28 | Breakout | $113.84 | 8.9% | 12.7% | 19.4% | -6.1% | fresh 20-day breakout; volume 1.56x 20-day average; trend already above 50DMA and 200DMA |\n\n## What made each of the top entries good\n\n### 2024-08-07 \u2014 Pullback low near $98.86\n- **Context:** NVDA had corrected **27.0%** from its prior 120-day high.\n- **Momentum reset:** RSI was **34.0**, meaning sentiment had cooled off.\n- **Reward after entry:** 4.0% in 1 month, 41.5% in 3 months, 31.3% in 6 months.\n- **Risk after entry:** worst additional drawdown in the next month was **-1.4%**.\n- **Interpretation:** this was the classic \u201cbuy the fear while the long trend survives\u201d setup.\n\n### 2025-02-03 \u2014 Pullback low near $116.62\n- **Context:** NVDA had corrected **21.9%** from its prior 120-day high.\n- **Momentum reset:** RSI was **39.1**, meaning sentiment had cooled off.\n- **Reward after entry:** 0.5% in 1 month, -2.4% in 3 months, 52.8% in 6 months.\n- **Risk after entry:** worst additional drawdown in the next month was **-5.6%**.\n- **Interpretation:** this was more of a patient swing/position-trade entry than an instant breakout.\n\n### 2024-09-06 \u2014 Pullback low near $102.78\n- **Context:** NVDA had corrected **24.2%** from its prior 120-day high.\n- **Momentum reset:** RSI was **30.4**, meaning sentiment had cooled off.\n- **Reward after entry:** 24.2% in 1 month, 41.1% in 3 months, 5.8% in 6 months.\n- **Risk after entry:** worst additional drawdown in the next month was **0.0%**.\n- **Interpretation:** this was the classic \u201cbuy the fear while the long trend survives\u201d setup.\n\n### 2025-06-27 \u2014 Breakout near $157.72\n- **Context:** price pushed to a fresh 20-day high while the medium- and long-term trend was already positive.\n- **Volume confirmation:** volume ran at **1.33x** the 20-day average.\n- **Reward after entry:** 11.3% in 1 month, 13.0% in 3 months, 20.8% in 6 months.\n- **Risk after entry:** worst additional drawdown in the next month was **-4.0%**.\n- **Interpretation:** not the cheapest entry, but a valid \u201cconfirmation beats guessing\u201d buy.\n\n### 2024-05-28 \u2014 Breakout near $113.84\n- **Context:** price pushed to a fresh 20-day high while the medium- and long-term trend was already positive.\n- **Volume confirmation:** volume ran at **1.56x** the 20-day average.\n- **Reward after entry:** 8.9% in 1 month, 12.7% in 3 months, 19.4% in 6 months.\n- **Risk after entry:** worst additional drawdown in the next month was **-6.1%**.\n- **Interpretation:** not the cheapest entry, but a valid \u201cconfirmation beats guessing\u201d buy.\n\n## Recent setups worth noting (forward 6M not complete yet)\n\n| Date | Setup | Close | 1M | 3M | Why it stands out |\n|---|---|---:|---:|---:|---|\n| 2026-02-13 | Pullback low | $182.80 | -0.5% | 23.3% | 11.7% off the prior 120-day high; RSI 46.7 (reset, not euphoric); a volatile but still favorable washout low |\n| 2026-01-20 | Pullback low | $178.06 | 5.5% | 12.3% | 14.0% off the prior 120-day high; RSI 32.1 (reset, not euphoric); a volatile but still favorable washout low |\n\n## Repeatable lesson from NVDA over this period\n\n- The **best risk-adjusted buys** were usually **after sharp but contained corrections** (roughly **20% to 27% off highs**) when **RSI reset into the low-30s to low-40s**.\n- The **cleanest momentum buys** came on **breakouts with above-average volume**, but they tended to be **less forgiving** than buying the correction lows.\n- Buying when NVDA was **very extended / RSI > 80** could still work, but the entry quality was generally worse than buying after a reset.\n\n## Caveats\n\n- This is **hindsight**, so it benefits from knowing the future path.\n- NVDA is a **very high-volatility stock**; even good entries can be choppy.\n- This report is for **research/informational use**, not personalized financial advice."}], "grading": {"eval_name": "eval-nvda-2yr-lookback", "pass_rate": 0.3, "expectations": [{"text": "Report file exists", "passed": true, "evidence": "File exists"}, {"text": "Has SEPA scorecard table", "passed": false, "evidence": "False"}, {"text": "Has sentiment divergence analysis", "passed": false, "evidence": "False"}, {"text": "Has narrative sections", "passed": false, "evidence": "M:False,C:False,D:False"}, {"text": "Has Framework section", "passed": false, "evidence": "False"}, {"text": "Has checklist", "passed": false, "evidence": "False"}, {"text": "Has Master Checklist", "passed": false, "evidence": "False"}, {"text": "Present tense narrative", "passed": false, "evidence": "1/6"}, {"text": "No future data", "passed": true, "evidence": "0 markers"}, {"text": "Data source attribution", "passed": true, "evidence": "True"}]}}, {"id": "eval-aapl-manual-date-with_skill", "prompt": "replay AAPL on 2025-08-05", "eval_id": 2, "outputs": [{"name": "hindsight-AAPL-2026-05-29.md", "type": "text", "content": "# Hindsight Replay: AAPL \u2014 Apple Inc.\n**Analysis Date:** 2026-05-29 | **Lookback:** 2024-08-05 to 2025-08-05  \n**Source:** Yahoo Finance via yfinance; Apple Q3 FY2025 earnings press release (2025-07-31) for context  \n**Mode:** Manual (2025-08-05)  \n**Trading Date Used:** 2025-08-05\n\n---\n\n## Summary\n\nManual replay for a single date. On **2025-08-05**, AAPL is **not** a high-confidence SEPA entry.\n\n**Verdict:** \u26aa **NEUTRAL / repair watch**  \n**Composite Score:** **30.8/100**  \n**Read-through:** Apple has just delivered a strong June-quarter earnings beat, but the chart has not repaired. Price is still below the 50/150/200-day moving averages, 12-month relative strength vs QQQ is negative, and the stock is only 17.7% above its 52-week low.\n\n| Date | Price | Score | SEPA | Fund | Sent | Pattern | Key Signal |\n|---|---:|---:|---:|---:|---:|---:|---|\n| 2025-08-05 | $202.92 | 30.8/100 | 3.8/30 | 9/25 | 13/25 | 5/20 | Earnings beat is real, but technical repair is incomplete |\n\n---\n\n## Entry Point #1: 2025-08-05 \u2014 Score: 30.8/100\n\n### The Moment\n\nIt is **2025-08-05**. AAPL is trading at **$202.92**, about **21.7% below** its 52-week high of **$259.02** from late December 2024, but only **17.7% above** its 52-week low of **$172.42** set during the April 2025 washout. The **VIX is 17.9**, which suggests only modest market anxiety rather than panic.\n\nThe fundamental backdrop has just improved. Apple reported June-quarter revenue of **$94.0B (+10% YoY)** and diluted EPS of **$1.57 (+12% YoY)** on **2025-07-31**, with Services reaching a new all-time high. But the tape is skeptical: AAPL remains below all major moving averages and is badly lagging QQQ over 3, 6, and 12 months.\n\n### What the Crowd Saw\n\n- Tariff and supply-chain worries could compress margins even after the earnings beat.\n- China/consumer hardware concerns still matter more than one good quarter for a mega-cap hardware name.\n- The chart remains damaged: price is below the 50-day, 150-day, and 200-day moving averages.\n- Relative strength is weak versus QQQ, so investors can buy cleaner leadership elsewhere.\n- The post-earnings story can be framed as a good report inside a broken trend, not a fresh institutional breakout.\n\n### What the Data Actually Shows\n\n#### SEPA Scorecard (as of 2025-08-05)\n\n| # | Condition | Status | Value |\n|---|---|---|---|\n| 1 | Price > 150MA & 200MA | \u274c | $202.92 vs $216.24 & $221.29 |\n| 2 | 150MA > 200MA | \u274c | $216.24 vs $221.29 |\n| 3 | 200MA rising \u22651 month | \u274c | $223.06 \u2192 $221.29 (-0.8%) |\n| 4 | 50MA > 150MA & 200MA | \u274c | $205.33 vs $216.24 & $221.29 |\n| 5 | Price > 50MA | \u274c | $202.92 vs $205.33 |\n| 6 | Price \u226530% above 52W low | \u274c | +17.7% from $172.42 |\n| 7 | Price within 25% of 52W high | \u2705 | -21.7% from $259.02 |\n| 8 | RS > QQQ (12M) | \u274c | AAPL -7.7% vs QQQ +24.9% |\n\n**SEPA Score:** 1/8 (3.8/30) | **Stage:** 4 | **Pattern:** Early basing / no valid SEPA pattern yet\n\n#### Financial Snapshot (most recent earnings release before 2025-08-05)\n\n| Metric | Value | YoY Change |\n|---|---:|---:|\n| Revenue (June quarter) | $94.0B | +10.0% |\n| EPS (Diluted) | $1.57 | +12.0% |\n| Gross Margin | 46.5% | n/a* |\n| Operating Margin | 30.0% | n/a* |\n| FCF (quarter) | $24.4B | n/a* |\n| Debt/Equity | 1.54x | \u2014 |\n\nQuarterly YoY margin/FCF comparisons are limited by available yfinance quarterly history. Trailing annual filing data used in the scoring model shows FY2024 revenue **$391.0B (+2.0%)**, diluted EPS **$6.08 (-0.8%)**, gross margin **46.2%**, operating margin **31.5%**, and FCF **$108.8B**.\n\n*Release date: 2025-07-31 | Period ending: Apple reported fiscal quarter ended 2025-06-28; Yahoo Finance quarterly statements are labeled 2025-06-30*\n\n#### Sentiment Divergence Signals\n\n| Signal | Value | Reading |\n|---|---:|---|\n| Price vs 52W High | -21.7% | High Fear |\n| EPS Growth (trailing annual filing) | -0.8% | Broken |\n| Volume Pattern (20d) | Up/Down ratio: 0.88x | Neutral |\n| VIX | 17.9 | Complacent / Low Fear |\n| RS vs QQQ (3M) | +2.2% vs QQQ +16.4% | Lagging |\n| Analyst Gap** | +53.0% | Large upside vs current mean target |\n\n**Divergence Score:** 13/25 \u2014 Mixed divergence: valuation upside and a recent earnings beat are present, but the tape is not under extreme fear and relative strength remains weak.\n\n**Note:** Current analyst target from yfinance is used only as a rough proxy, not as a true point-in-time August 2025 target.\n\n### The Divergence\n\nThis is the core tension on the date. The **business** looks much better than the **chart**. Apple has just printed a real earnings beat, Services is still compounding, and cash generation remains enormous. If you are looking only at the income statement, the fear looks overdone.\n\nBut price is telling a different story. AAPL is still below every major moving average, the 200-day line is falling, and the stock has underperformed QQQ by **14.2 percentage points over 3 months** and **32.6 points over 12 months**. That means institutions are not treating this as leadership yet. On 2025-08-05 the market is saying: *good company, not proven momentum stock.*\n\nSo the divergence exists, but it is incomplete. The earnings release improves the fundamental case, yet it does not erase the technical damage from the prior drawdown. This is a date to respect the business while withholding a classic SEPA buy decision.\n\n### The Setup\n\nWhat is forming is **repair**, not a finished breakout setup. AAPL is only **5.4% below** the 30-day consolidation high near **$214.40**, and recent price volatility has started to contract. That is constructive. But because the stock is still below the 50/150/200-day stack, this is not a valid VCP or Stage 2 continuation pattern.\n\n- **Pattern:** Early basing / repair\n- **Pivot Point:** ~$214.40 (recent 30-day range high)\n- **Buy Zone:** $214.40 \u2013 $225.12 (pivot to +5%)\n- **Stop Level:** ~$203.68 (-5.0% from pivot)\n- **Volume Confirmation:** Watch for **77M+ shares** on a breakout day (1.5x the 20-day average of ~51.4M)\n\nThe correct interpretation is simple: the setup is **almost interesting**, but still **too early**. The stock first needs to reclaim the 50-day average, then prove it can rotate back above the longer-term trend stack with improving relative strength.\n\n### The Framework\n\nFor mega-cap leaders like Apple, the highest-probability entries usually require **two confirmations at once**: (1) fundamentals prove the business is still durable, and (2) the chart proves institutions are willing to pay up again. On this date, confirmation #1 is present; confirmation #2 is not.\n\nThat distinction matters. A strong earnings print can stop the bleeding, but it does not automatically create a leadership trend. The market often makes you wait through a repair phase while price works off overhead supply and large holders decide whether to re-accumulate.\n\nThe lesson is to separate **business quality** from **entry quality**. Apple can be fundamentally healthy and still be a poor tactical entry on a given day. In SEPA terms, when moving-average alignment and relative strength are broken, patience is usually the edge.\n\n### Entry #1 Checklist\n\n```text\n2025-08-05 manual replay checklist:\n1. \u2705 Earnings release shows real strength: revenue +10% YoY and EPS +12% YoY\n2. \u2705 Price is within 25% of the 52-week high (-21.7%)\n3. \u2705 Stock is close enough to a near-term pivot to monitor (~5.4% below $214.40)\n4. \u2705 Cash generation remains strong (quarterly FCF ~$24.4B)\n5. \u274c Price is not above the 50/150/200-day moving averages\n6. \u274c 150-day MA is not above the 200-day MA, and the 200-day MA is still falling\n7. \u274c 12-month relative strength vs QQQ is negative (-32.6 percentage points)\n8. \u274c Price is only 17.7% above the 52-week low, below the 30% SEPA threshold\n\nResult: WATCH the repair, but this is not a valid SEPA entry yet.\n```\n\n---\n\n## Single-Date Takeaway\n\nThis manual replay does **not** reconstruct a \u201cyou should buy here\u201d moment. It reconstructs a **transition** moment: fundamentals have improved, sentiment is less negative than the chart implies, but technical confirmation is still absent.\n\nFor AAPL on **2025-08-05**, the right mindset is: **respect the earnings beat, but wait for proof**. The proof would be a decisive reclaim of the recent pivot, a move back above the 50-day line, and then a rebuild toward full Stage 2 alignment with relative strength improving versus QQQ.\n\n---\n\n## Data Limitations\n\n- **Historical analyst targets and consensus estimates:** yfinance exposes current analyst target data, not the exact August 2025 target set. Current data is used only as a proxy and flagged accordingly.\n- **Quarterly point-in-time history:** Yahoo Finance quarterly statement history is limited, so quarterly YoY margin and FCF comparisons are incomplete.\n- **Fiscal period labeling:** Apple\u2019s earnings release states the quarter ended **2025-06-28**; Yahoo Finance quarterly tables are labeled **2025-06-30**.\n- **News context:** Crowd narrative is inferred from price action, Apple\u2019s 2025-07-31 earnings release, and accessible contemporaneous market coverage; some direct publisher pages were not fetchable.\n- **Cross-entry analysis:** Skipped by request because this is single-date manual mode.\n\n---\n\n## Disclaimer\n\nResearch and educational output only. Not financial advice. This is a hindsight reconstruction using historical data available on or before the selected date. Past patterns do not guarantee future results.\n\nAlways do your own due diligence before making investment decisions.\n\n**Source:** Yahoo Finance via yfinance | **Analysis Date:** 2026-05-29\n"}], "grading": {"eval_name": "eval-aapl-manual-date", "pass_rate": 1.0, "expectations": [{"text": "Report file exists", "passed": true, "evidence": "File exists at with_skill/outputs/hindsight-AAPL-2026-05-29.md"}, {"text": "Has SEPA scorecard table", "passed": true, "evidence": "Found SEPA scorecard"}, {"text": "Has sentiment divergence analysis", "passed": true, "evidence": "Found sentiment divergence section"}, {"text": "Has narrative sections (Moment, Crowd, Data)", "passed": true, "evidence": "Moment:True, Crowd:True, Data:True"}, {"text": "Has Framework section", "passed": true, "evidence": "Found Framework section"}, {"text": "Has numbered checklist with thresholds", "passed": true, "evidence": "Found checklist"}, {"text": "Narrative uses present tense", "passed": true, "evidence": "Found 4/6 present-tense markers"}, {"text": "No future data in narrative", "passed": true, "evidence": "No future-data leakage found"}, {"text": "Data source attribution present", "passed": true, "evidence": "Found source attribution"}]}}, {"id": "eval-aapl-manual-date-without_skill", "prompt": "replay AAPL on 2025-08-05", "eval_id": 2, "outputs": [{"name": "report.md", "type": "text", "content": "# AAPL Hindsight Replay \u2014 2025-08-05\n\n**Replay target date:** 2025-08-05  \n**Report generated:** 2026-05-29  \n**Primary source:** Yahoo Finance via `yfinance`  \n**Quick answer:** AAPL was **not** a strong trend-following buy on 2025-08-05, but it **was** a solid long-term dip-buy candidate. In hindsight, buying that day worked very well.\n\n> Research only, not financial advice.\n\n## Bottom line\n\n- **At-the-time verdict:** **WATCH / scale-in only**\n- **Why:** Apple had just posted an earnings beat, but the stock was below every major moving average and badly lagging QQQ.\n- **Hindsight outcome:** excellent. AAPL returned **+17.7% in 1 month**, **+33.4% in 3 months**, and **+33.1% in 6 months** from that date.\n\n## 1) What AAPL looked like on 2025-08-05\n\n| Metric | Value |\n|---|---:|\n| Close (adj.) | $202.12 |\n| Open | $202.60 |\n| Day high / low | $204.53 / $201.36 |\n| Volume | 44,155,100 |\n| 50-day avg volume | 54,126,432 |\n| Approx. market cap* | $3.00T |\n| 52-week high / low | $257.38 / $171.51 |\n| Distance from 52-week high | -21.5% |\n| Distance above 52-week low | +17.8% |\n| Trailing EPS (last 4 reported quarters) | 6.59 |\n| Trailing P/E | 30.7x |\n\n*Market cap estimated from 2025-06-30 shares issued from the quarterly balance sheet and the 2025-08-05 adjusted close.*\n\n## 2) Technical / tape read at that moment\n\n| Signal | Value | Read |\n|---|---:|---|\n| 21DMA | $209.32 | price was -3.4% below |\n| 50DMA | $204.52 | price was -1.2% below |\n| 150DMA | $215.16 | price was -6.1% below |\n| 200DMA | $220.08 | price was -8.2% below |\n| 200DMA slope | -0.8% vs 1 month earlier | falling |\n| SEPA-style trend score | 1/8 | weak |\n\nSEPA-style checklist:\n\n- \u274c Price > 150DMA and 200DMA\n- \u274c 150DMA > 200DMA\n- \u274c 200DMA rising vs 1 month earlier\n- \u274c 50DMA > 150DMA and 200DMA\n- \u274c Price > 50DMA\n- \u274c At least 30% above 52-week low\n- \u2705 Within 25% of 52-week high\n- \u274c 1-year relative strength vs QQQ positive\n\n**Interpretation:** this was **not** a classical Minervini/SEPA entry. Apple was below the 21/50/150/200-day averages, its 200DMA was rolling over, and its 12-month relative performance vs QQQ was very poor.\n\n## 3) Relative performance into the date\n\n| Lookback ending 2025-08-05 | AAPL | QQQ | Excess vs QQQ |\n|---|---:|---:|---:|\n| 1w | -2.9% | -1.4% | -1.6% |\n| 1m | -3.4% | +1.4% | -4.8% |\n| 3m | +2.4% | +16.5% | -14.2% |\n| 6m | -12.6% | +7.1% | -19.7% |\n| 12m | -7.3% | +25.6% | -32.8% |\n\nThe key message: by early August 2025, Apple was acting like a laggard, not a leader.\n\n## 4) Fundamental snapshot available by then\n\n### Latest earnings event before the replay date\n\n- **Earnings date:** 2025-07-31\n- **EPS:** 1.57 reported vs 1.43 estimated (**10.12% surprise**) \n- **Latest reported quarter (2025-06-30):** revenue $94.0B, net income $23.4B, diluted EPS 1.57\n\n### Most recent full fiscal year available at that time (FY2024)\n\n| FY2024 metric | Value |\n|---|---:|\n| Revenue | $391.0B |\n| Gross profit | $180.7B |\n| Operating income | $123.2B |\n| Net income | $93.7B |\n| Diluted EPS | 6.08 |\n| Free cash flow | $108.8B |\n| Total debt | $106.6B |\n| Stockholders equity | $57.0B |\n| Gross margin | +46.2% |\n| Operating margin | +31.5% |\n| Net margin | +24.0% |\n\n**Interpretation:** this was still an elite business: enormous revenue scale, huge free cash flow, strong margins, and ongoing buybacks. The debate on 2025-08-05 was not business quality; it was entry timing.\n\n## 5) Market backdrop on 2025-08-05\n\n- **QQQ close:** $558.20\n- **QQQ 1-month return into the date:** +1.4%\n- **QQQ 12-month return into the date:** +25.6%\n- **VIX close:** 17.85\n\nThis was not a panic-volatility day, but Apple itself had already been weak and had just suffered a post-earnings breakdown. That made the setup company-specific and technical, not just macro.\n\n## 6) Was it a good buy moment?\n\n### Bull case on that day\n\n- Apple had just beaten EPS estimates meaningfully.\n- The company remained massively profitable and cash generative.\n- At ~30.7x trailing EPS, valuation was not cheap, but it was no longer at an obvious momentum-premium extreme after falling ~21.5% from its 52-week high.\n- Buying high-quality megacaps after post-earnings shakeouts can work if the underlying business remains intact.\n\n### Bear case on that day\n\n- Trend was poor: price sat below all major moving averages.\n- Relative strength was weak: AAPL had badly trailed QQQ over 1, 3, 6, and 12 months.\n- There was no technical confirmation yet that the selloff had ended.\n- For a rules-based growth investor, this was a **falling knife / damaged chart**, not a proper breakout setup.\n\n### My call\n\nNot a clean technical buy on 2025-08-05, but a reasonable opportunistic long-term entry for investors willing to buy a high-quality mega-cap after a post-earnings shakeout.\n\nIf I were using a strict technical framework, I would have said **wait for reclaim of the 50DMA and improving relative strength**. If I were a long-term investor accumulating Apple on weakness, I would have been comfortable starting a partial position.\n\n## 7) Hindsight: what happened after 2025-08-05?\n\n| Forward return from 2025-08-05 | AAPL | QQQ | Excess vs QQQ |\n|---|---:|---:|---:|\n| 1w | +12.1% | +2.2% | +9.8% |\n| 1m | +17.7% | +1.7% | +15.9% |\n| 3m | +33.4% | +12.4% | +21.0% |\n| 6m | +33.1% | +10.3% | +22.8% |\n\nThat is the crucial hindsight result: **the buy worked extremely well**, especially over the next 1 to 3 months.\n\n## Final verdict\n\n- **Ex-ante (what it looked like that day):** quality company, weak chart, mixed setup.\n- **Ex-post (what actually happened):** very good buy point in hindsight.\n- **Best plain-English answer:** **Yes for long-term dip buyers, no for strict trend followers.**\n\n## Method / limitations\n\n- Prices are adjusted daily bars from Yahoo Finance via `yfinance`.\n- Fundamentals are limited to what `yfinance` exposes cleanly; historical analyst sentiment and full as-of-date consensus history are not fully reconstructable from `yfinance` alone.\n- I avoided using post-2025-08-05 information in the *at-the-time* judgment, except in the explicit hindsight section.\n"}], "grading": {"eval_name": "eval-aapl-manual-date", "pass_rate": 0.3333333333333333, "expectations": [{"text": "Report file exists", "passed": true, "evidence": "File exists"}, {"text": "Has SEPA scorecard table", "passed": false, "evidence": "False"}, {"text": "Has sentiment divergence analysis", "passed": false, "evidence": "False"}, {"text": "Has narrative sections", "passed": false, "evidence": "M:False,C:False,D:False"}, {"text": "Has Framework section", "passed": false, "evidence": "False"}, {"text": "Has checklist", "passed": true, "evidence": "True"}, {"text": "Present tense narrative", "passed": false, "evidence": "1/6"}, {"text": "No future data", "passed": false, "evidence": "1 markers"}, {"text": "Data source attribution", "passed": true, "evidence": "True"}]}}], "previous_feedback": {}, "previous_outputs": {}, "benchmark": {"skill_name": "hindsight-replay", "iteration": 1, "configurations": [{"name": "with_skill", "label": "Hindsight Replay Skill"}, {"name": "without_skill", "label": "Baseline (No Skill)"}], "evals": [{"name": "eval-mu-autodetect", "results": {"with_skill": {"pass_rate": 1.0, "assertions_passed": 10, "assertions_total": 10, "duration_seconds": 674, "expectations": [{"text": "Report file exists", "passed": true, "evidence": "File exists at with_skill/outputs/hindsight-MU-2026-05-29.md"}, {"text": "Has SEPA scorecard table", "passed": true, "evidence": "Found SEPA scorecard"}, {"text": "Has sentiment divergence analysis", "passed": true, "evidence": "Found sentiment divergence section"}, {"text": "Has narrative sections (Moment, Crowd, Data)", "passed": true, "evidence": "Moment:True, Crowd:True, Data:True"}, {"text": "Has Framework section", "passed": true, "evidence": "Found Framework section"}, {"text": "Has numbered checklist with thresholds", "passed": true, "evidence": "Found checklist"}, {"text": "Has Master Checklist (auto-detect)", "passed": true, "evidence": "Found Master Checklist"}, {"text": "Narrative uses present tense", "passed": true, "evidence": "Found 3/6 present-tense markers"}, {"text": "No future data in narrative", "passed": true, "evidence": "No future-data leakage found"}, {"text": "Data source attribution present", "passed": true, "evidence": "Found source attribution"}]}, "without_skill": {"pass_rate": 0.5, "assertions_passed": 5, "assertions_total": 10, "duration_seconds": 460, "expectations": [{"text": "Report file exists", "passed": true, "evidence": "File exists"}, {"text": "Has SEPA scorecard table", "passed": false, "evidence": "False"}, {"text": "Has sentiment divergence analysis", "passed": true, "evidence": "True"}, {"text": "Has narrative sections", "passed": false, "evidence": "M:False,C:True,D:False"}, {"text": "Has Framework section", "passed": false, "evidence": "False"}, {"text": "Has checklist", "passed": true, "evidence": "True"}, {"text": "Has Master Checklist", "passed": true, "evidence": "True"}, {"text": "Present tense narrative", "passed": false, "evidence": "1/6"}, {"text": "No future data", "passed": false, "evidence": "1 markers"}, {"text": "Data source attribution", "passed": true, "evidence": "True"}]}}}, {"name": "eval-nvda-2yr-lookback", "results": {"with_skill": {"pass_rate": 1.0, "assertions_passed": 10, "assertions_total": 10, "duration_seconds": 638, "expectations": [{"text": "Report file exists", "passed": true, "evidence": "File exists at with_skill/outputs/hindsight-NVDA-2026-05-29.md"}, {"text": "Has SEPA scorecard table", "passed": true, "evidence": "Found SEPA scorecard"}, {"text": "Has sentiment divergence analysis", "passed": true, "evidence": "Found sentiment divergence section"}, {"text": "Has narrative sections (Moment, Crowd, Data)", "passed": true, "evidence": "Moment:True, Crowd:True, Data:True"}, {"text": "Has Framework section", "passed": true, "evidence": "Found Framework section"}, {"text": "Has numbered checklist with thresholds", "passed": true, "evidence": "Found checklist"}, {"text": "Has Master Checklist (auto-detect)", "passed": true, "evidence": "Found Master Checklist"}, {"text": "Narrative uses present tense", "passed": true, "evidence": "Found 5/6 present-tense markers"}, {"text": "No future data in narrative", "passed": true, "evidence": "No future-data leakage found"}, {"text": "Data source attribution present", "passed": true, "evidence": "Found source attribution"}]}, "without_skill": {"pass_rate": 0.3, "assertions_passed": 3, "assertions_total": 10, "duration_seconds": 287, "expectations": [{"text": "Report file exists", "passed": true, "evidence": "File exists"}, {"text": "Has SEPA scorecard table", "passed": false, "evidence": "False"}, {"text": "Has sentiment divergence analysis", "passed": false, "evidence": "False"}, {"text": "Has narrative sections", "passed": false, "evidence": "M:False,C:False,D:False"}, {"text": "Has Framework section", "passed": false, "evidence": "False"}, {"text": "Has checklist", "passed": false, "evidence": "False"}, {"text": "Has Master Checklist", "passed": false, "evidence": "False"}, {"text": "Present tense narrative", "passed": false, "evidence": "1/6"}, {"text": "No future data", "passed": true, "evidence": "0 markers"}, {"text": "Data source attribution", "passed": true, "evidence": "True"}]}}}, {"name": "eval-aapl-manual-date", "results": {"with_skill": {"pass_rate": 1.0, "assertions_passed": 9, "assertions_total": 9, "duration_seconds": 354, "expectations": [{"text": "Report file exists", "passed": true, "evidence": "File exists at with_skill/outputs/hindsight-AAPL-2026-05-29.md"}, {"text": "Has SEPA scorecard table", "passed": true, "evidence": "Found SEPA scorecard"}, {"text": "Has sentiment divergence analysis", "passed": true, "evidence": "Found sentiment divergence section"}, {"text": "Has narrative sections (Moment, Crowd, Data)", "passed": true, "evidence": "Moment:True, Crowd:True, Data:True"}, {"text": "Has Framework section", "passed": true, "evidence": "Found Framework section"}, {"text": "Has numbered checklist with thresholds", "passed": true, "evidence": "Found checklist"}, {"text": "Narrative uses present tense", "passed": true, "evidence": "Found 4/6 present-tense markers"}, {"text": "No future data in narrative", "passed": true, "evidence": "No future-data leakage found"}, {"text": "Data source attribution present", "passed": true, "evidence": "Found source attribution"}]}, "without_skill": {"pass_rate": 0.3333333333333333, "assertions_passed": 3, "assertions_total": 9, "duration_seconds": 241, "expectations": [{"text": "Report file exists", "passed": true, "evidence": "File exists"}, {"text": "Has SEPA scorecard table", "passed": false, "evidence": "False"}, {"text": "Has sentiment divergence analysis", "passed": false, "evidence": "False"}, {"text": "Has narrative sections", "passed": false, "evidence": "M:False,C:False,D:False"}, {"text": "Has Framework section", "passed": false, "evidence": "False"}, {"text": "Has checklist", "passed": true, "evidence": "True"}, {"text": "Present tense narrative", "passed": false, "evidence": "1/6"}, {"text": "No future data", "passed": false, "evidence": "1 markers"}, {"text": "Data source attribution", "passed": true, "evidence": "True"}]}}}], "with_skill_aggregate": {"mean_pass_rate": 1.0, "stddev_pass_rate": 0.0, "mean_duration": 555.3333333333334, "stddev_duration": 175.2864322568445}, "without_skill_aggregate": {"mean_pass_rate": 0.37777777777777777, "stddev_pass_rate": 0.10715167512214395, "mean_duration": 329.3333333333333, "stddev_duration": 115.47438388375724}, "delta": {"pass_rate_improvement": 0.6222222222222222, "duration_increase": 226.00000000000006}}};
+
+    // ---- State ----
+    let feedbackMap = {};  // run_id -> feedback text
+    let currentIndex = 0;
+    let visitedRuns = new Set();
+
+    // ---- Init ----
+    async function init() {
+      // Load saved feedback from server — but only if this isn't a fresh
+      // iteration (indicated by previous_feedback being present). When
+      // previous feedback exists, the feedback.json on disk is stale from
+      // the prior iteration and should not pre-fill the textareas.
+      const hasPrevious = Object.keys(EMBEDDED_DATA.previous_feedback || {}).length > 0
+        || Object.keys(EMBEDDED_DATA.previous_outputs || {}).length > 0;
+      if (!hasPrevious) {
+        try {
+          const resp = await fetch("/api/feedback");
+          const data = await resp.json();
+          if (data.reviews) {
+            for (const r of data.reviews) feedbackMap[r.run_id] = r.feedback;
+          }
+        } catch { /* first run, no feedback yet */ }
+      }
+
+      document.getElementById("skill-name").textContent = EMBEDDED_DATA.skill_name;
+      showRun(0);
+
+      // Wire up feedback auto-save
+      const textarea = document.getElementById("feedback");
+      let saveTimeout = null;
+      textarea.addEventListener("input", () => {
+        clearTimeout(saveTimeout);
+        document.getElementById("feedback-status").textContent = "";
+        saveTimeout = setTimeout(() => saveCurrentFeedback(), 800);
+      });
+    }
+
+    // ---- Navigation ----
+    function navigate(delta) {
+      const newIndex = currentIndex + delta;
+      if (newIndex >= 0 && newIndex < EMBEDDED_DATA.runs.length) {
+        saveCurrentFeedback();
+        showRun(newIndex);
+      }
+    }
+
+    function updateNavButtons() {
+      document.getElementById("prev-btn").disabled = currentIndex === 0;
+      document.getElementById("next-btn").disabled =
+        currentIndex === EMBEDDED_DATA.runs.length - 1;
+    }
+
+    // ---- Show a run ----
+    function showRun(index) {
+      currentIndex = index;
+      const run = EMBEDDED_DATA.runs[index];
+
+      // Progress
+      document.getElementById("progress").textContent =
+        `${index + 1} of ${EMBEDDED_DATA.runs.length}`;
+
+      // Prompt
+      document.getElementById("prompt-text").textContent = run.prompt;
+
+      // Config badge
+      const badge = document.getElementById("config-badge");
+      const configMatch = run.id.match(/(with_skill|without_skill|new_skill|old_skill)/);
+      if (configMatch) {
+        const config = configMatch[1];
+        const isBaseline = config === "without_skill" || config === "old_skill";
+        badge.textContent = config.replace(/_/g, " ");
+        badge.className = "config-badge " + (isBaseline ? "config-baseline" : "config-primary");
+        badge.style.display = "inline-block";
+      } else {
+        badge.style.display = "none";
+      }
+
+      // Outputs
+      renderOutputs(run);
+
+      // Previous outputs
+      renderPrevOutputs(run);
+
+      // Grades
+      renderGrades(run);
+
+      // Previous feedback
+      const prevFb = (EMBEDDED_DATA.previous_feedback || {})[run.id];
+      const prevEl = document.getElementById("prev-feedback");
+      if (prevFb) {
+        document.getElementById("prev-feedback-text").textContent = prevFb;
+        prevEl.style.display = "block";
+      } else {
+        prevEl.style.display = "none";
+      }
+
+      // Feedback
+      document.getElementById("feedback").value = feedbackMap[run.id] || "";
+      document.getElementById("feedback-status").textContent = "";
+
+      updateNavButtons();
+
+      // Track visited runs and promote done button when all visited
+      visitedRuns.add(index);
+      const doneBtn = document.getElementById("done-btn");
+      if (visitedRuns.size >= EMBEDDED_DATA.runs.length) {
+        doneBtn.classList.add("ready");
+      }
+
+      // Scroll main content to top
+      document.querySelector(".main").scrollTop = 0;
+    }
+
+    // ---- Render outputs ----
+    function renderOutputs(run) {
+      const container = document.getElementById("outputs-body");
+      container.innerHTML = "";
+
+      const outputs = run.outputs || [];
+      if (outputs.length === 0) {
+        container.innerHTML = '<div class="empty-state">No output files</div>';
+        return;
+      }
+
+      for (const file of outputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        // Always show file header with download link
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const content = document.createElement("div");
+        content.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          content.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          content.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          content.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(content, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          content.appendChild(a);
+        } else if (file.type === "error") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          pre.style.color = "var(--red)";
+          content.appendChild(pre);
+        }
+
+        fileDiv.appendChild(content);
+        container.appendChild(fileDiv);
+      }
+    }
+
+    // ---- XLSX rendering via SheetJS ----
+    function renderXlsx(container, b64Data) {
+      try {
+        const raw = Uint8Array.from(atob(b64Data), c => c.charCodeAt(0));
+        const wb = XLSX.read(raw, { type: "array" });
+
+        for (let i = 0; i < wb.SheetNames.length; i++) {
+          const sheetName = wb.SheetNames[i];
+          const ws = wb.Sheets[sheetName];
+
+          if (wb.SheetNames.length > 1) {
+            const sheetLabel = document.createElement("div");
+            sheetLabel.style.cssText =
+              "font-weight:600; font-size:0.8rem; color:#b0aea5; margin-top:0.5rem; margin-bottom:0.25rem;";
+            sheetLabel.textContent = "Sheet: " + sheetName;
+            container.appendChild(sheetLabel);
+          }
+
+          const htmlStr = XLSX.utils.sheet_to_html(ws, { editable: false });
+          const wrapper = document.createElement("div");
+          wrapper.innerHTML = htmlStr;
+          container.appendChild(wrapper);
+        }
+      } catch (err) {
+        container.textContent = "Error rendering spreadsheet: " + err.message;
+      }
+    }
+
+    // ---- Grades ----
+    function renderGrades(run) {
+      const section = document.getElementById("grades-section");
+      const content = document.getElementById("grades-content");
+
+      if (!run.grading) {
+        section.style.display = "none";
+        return;
+      }
+
+      const grading = run.grading;
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("grades-arrow").classList.remove("open");
+
+      const summary = grading.summary || {};
+      const expectations = grading.expectations || [];
+
+      let html = '<div style="padding: 1rem;">';
+
+      // Summary line
+      const passRate = summary.pass_rate != null
+        ? Math.round(summary.pass_rate * 100) + "%"
+        : "?";
+      const badgeClass = summary.pass_rate >= 0.8 ? "grade-pass" : summary.pass_rate >= 0.5 ? "" : "grade-fail";
+      html += '<div class="grades-summary">';
+      html += '<span class="grade-badge ' + badgeClass + '">' + passRate + '</span>';
+      html += '<span>' + (summary.passed || 0) + ' passed, ' + (summary.failed || 0) + ' failed of ' + (summary.total || 0) + '</span>';
+      html += '</div>';
+
+      // Assertions list
+      html += '<ul class="assertion-list">';
+      for (const exp of expectations) {
+        const statusClass = exp.passed ? "pass" : "fail";
+        const statusIcon = exp.passed ? "\u2713" : "\u2717";
+        html += '<li class="assertion-item">';
+        html += '<span class="assertion-status ' + statusClass + '">' + statusIcon + '</span>';
+        html += '<span>' + escapeHtml(exp.text) + '</span>';
+        if (exp.evidence) {
+          html += '<div class="assertion-evidence">' + escapeHtml(exp.evidence) + '</div>';
+        }
+        html += '</li>';
+      }
+      html += '</ul>';
+
+      html += '</div>';
+      content.innerHTML = html;
+    }
+
+    function toggleGrades() {
+      const content = document.getElementById("grades-content");
+      const arrow = document.getElementById("grades-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Previous outputs (collapsible) ----
+    function renderPrevOutputs(run) {
+      const section = document.getElementById("prev-outputs-section");
+      const content = document.getElementById("prev-outputs-content");
+      const prevOutputs = (EMBEDDED_DATA.previous_outputs || {})[run.id];
+
+      if (!prevOutputs || prevOutputs.length === 0) {
+        section.style.display = "none";
+        return;
+      }
+
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("prev-outputs-arrow").classList.remove("open");
+
+      // Render the files into the content area
+      content.innerHTML = "";
+      const wrapper = document.createElement("div");
+      wrapper.style.padding = "1rem";
+
+      for (const file of prevOutputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const fc = document.createElement("div");
+        fc.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          fc.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          fc.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          fc.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(fc, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          fc.appendChild(a);
+        }
+
+        fileDiv.appendChild(fc);
+        wrapper.appendChild(fileDiv);
+      }
+
+      content.appendChild(wrapper);
+    }
+
+    function togglePrevOutputs() {
+      const content = document.getElementById("prev-outputs-content");
+      const arrow = document.getElementById("prev-outputs-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Feedback (saved to server -> feedback.json) ----
+    function saveCurrentFeedback() {
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // Build reviews array from map
+      const reviews = [];
+      for (const [run_id, feedback] of Object.entries(feedbackMap)) {
+        if (feedback.trim()) {
+          reviews.push({ run_id, feedback, timestamp: new Date().toISOString() });
+        }
+      }
+
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reviews, status: "in_progress" }),
+      }).then(() => {
+        document.getElementById("feedback-status").textContent = "Saved";
+      }).catch(() => {
+        // Static mode or server unavailable — no-op on auto-save,
+        // feedback will be downloaded on final submit
+        document.getElementById("feedback-status").textContent = "Will download on submit";
+      });
+    }
+
+    // ---- Done ----
+    function showDoneDialog() {
+      // Save current textarea to feedbackMap (but don't POST yet)
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // POST once with status: complete — include ALL runs so the model
+      // can distinguish "no feedback" (looks good) from "not reviewed"
+      const reviews = [];
+      const ts = new Date().toISOString();
+      for (const r of EMBEDDED_DATA.runs) {
+        reviews.push({ run_id: r.id, feedback: feedbackMap[r.id] || "", timestamp: ts });
+      }
+      const payload = JSON.stringify({ reviews, status: "complete" }, null, 2);
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+      }).then(() => {
+        document.getElementById("done-overlay").classList.add("visible");
+      }).catch(() => {
+        // Server not available (static mode) — download as file
+        const blob = new Blob([payload], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "feedback.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        document.getElementById("done-overlay").classList.add("visible");
+      });
+    }
+
+    function closeDoneDialog() {
+      // Reset status back to in_progress
+      saveCurrentFeedback();
+      document.getElementById("done-overlay").classList.remove("visible");
+    }
+
+    // ---- Toast ----
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("visible");
+      setTimeout(() => toast.classList.remove("visible"), 2000);
+    }
+
+    // ---- Keyboard nav ----
+    document.addEventListener("keydown", (e) => {
+      // Don't capture when typing in textarea
+      if (e.target.tagName === "TEXTAREA") return;
+
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        navigate(-1);
+      } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        navigate(1);
+      }
+    });
+
+    // ---- Util ----
+    function getDownloadUri(file) {
+      if (file.data_uri) return file.data_uri;
+      if (file.data_b64) return "data:application/octet-stream;base64," + file.data_b64;
+      if (file.type === "text") return "data:text/plain;charset=utf-8," + encodeURIComponent(file.content);
+      return "#";
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // ---- View switching ----
+    function switchView(view) {
+      document.querySelectorAll(".view-tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+      document.querySelector(`[onclick="switchView('${view}')"]`).classList.add("active");
+      document.getElementById("panel-" + view).classList.add("active");
+    }
+
+    // ---- Benchmark rendering ----
+    function renderBenchmark() {
+      const data = EMBEDDED_DATA.benchmark;
+      if (!data) return;
+
+      // Show the tabs
+      document.getElementById("view-tabs").style.display = "flex";
+
+      const container = document.getElementById("benchmark-content");
+      const summary = data.run_summary || {};
+      const metadata = data.metadata || {};
+      const notes = data.notes || [];
+
+      let html = "";
+
+      // Header
+      html += "<h2 style='font-family: Poppins, sans-serif; margin-bottom: 0.5rem;'>Benchmark Results</h2>";
+      html += "<p style='color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.25rem;'>";
+      if (metadata.skill_name) html += "<strong>" + escapeHtml(metadata.skill_name) + "</strong> &mdash; ";
+      if (metadata.timestamp) html += metadata.timestamp + " &mdash; ";
+      if (metadata.evals_run) html += "Evals: " + metadata.evals_run.join(", ") + " &mdash; ";
+      html += (metadata.runs_per_configuration || "?") + " runs per configuration";
+      html += "</p>";
+
+      // Summary table
+      html += '<table class="benchmark-table">';
+
+      function fmtStat(stat, pct) {
+        if (!stat) return "—";
+        const suffix = pct ? "%" : "";
+        const m = pct ? (stat.mean * 100).toFixed(0) : stat.mean.toFixed(1);
+        const s = pct ? (stat.stddev * 100).toFixed(0) : stat.stddev.toFixed(1);
+        return m + suffix + " ± " + s + suffix;
+      }
+
+      function deltaClass(val) {
+        if (!val) return "";
+        const n = parseFloat(val);
+        if (n > 0) return "benchmark-delta-positive";
+        if (n < 0) return "benchmark-delta-negative";
+        return "";
+      }
+
+      // Discover config names dynamically (everything except "delta")
+      const configs = Object.keys(summary).filter(k => k !== "delta");
+      const configA = configs[0] || "config_a";
+      const configB = configs[1] || "config_b";
+      const labelA = configA.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const labelB = configB.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const a = summary[configA] || {};
+      const b = summary[configB] || {};
+      const delta = summary.delta || {};
+
+      html += "<thead><tr><th>Metric</th><th>" + escapeHtml(labelA) + "</th><th>" + escapeHtml(labelB) + "</th><th>Delta</th></tr></thead>";
+      html += "<tbody>";
+
+      html += "<tr><td><strong>Pass Rate</strong></td>";
+      html += "<td>" + fmtStat(a.pass_rate, true) + "</td>";
+      html += "<td>" + fmtStat(b.pass_rate, true) + "</td>";
+      html += '<td class="' + deltaClass(delta.pass_rate) + '">' + (delta.pass_rate || "—") + "</td></tr>";
+
+      // Time (only show row if data exists)
+      if (a.time_seconds || b.time_seconds) {
+        html += "<tr><td><strong>Time (s)</strong></td>";
+        html += "<td>" + fmtStat(a.time_seconds, false) + "</td>";
+        html += "<td>" + fmtStat(b.time_seconds, false) + "</td>";
+        html += '<td class="' + deltaClass(delta.time_seconds) + '">' + (delta.time_seconds ? delta.time_seconds + "s" : "—") + "</td></tr>";
+      }
+
+      // Tokens (only show row if data exists)
+      if (a.tokens || b.tokens) {
+        html += "<tr><td><strong>Tokens</strong></td>";
+        html += "<td>" + fmtStat(a.tokens, false) + "</td>";
+        html += "<td>" + fmtStat(b.tokens, false) + "</td>";
+        html += '<td class="' + deltaClass(delta.tokens) + '">' + (delta.tokens || "—") + "</td></tr>";
+      }
+
+      html += "</tbody></table>";
+
+      // Per-eval breakdown (if runs data available)
+      const runs = data.runs || [];
+      if (runs.length > 0) {
+        const evalIds = [...new Set(runs.map(r => r.eval_id))].sort((a, b) => a - b);
+
+        html += "<h3 style='font-family: Poppins, sans-serif; margin-bottom: 0.75rem;'>Per-Eval Breakdown</h3>";
+
+        const hasTime = runs.some(r => r.result && r.result.time_seconds != null);
+        const hasErrors = runs.some(r => r.result && r.result.errors > 0);
+
+        for (const evalId of evalIds) {
+          const evalRuns = runs.filter(r => r.eval_id === evalId);
+          const evalName = evalRuns[0] && evalRuns[0].eval_name ? evalRuns[0].eval_name : "Eval " + evalId;
+
+          html += "<h4 style='font-family: Poppins, sans-serif; margin: 1rem 0 0.5rem; color: var(--text);'>" + escapeHtml(evalName) + "</h4>";
+          html += '<table class="benchmark-table">';
+          html += "<thead><tr><th>Config</th><th>Run</th><th>Pass Rate</th>";
+          if (hasTime) html += "<th>Time (s)</th>";
+          if (hasErrors) html += "<th>Crashes During Execution</th>";
+          html += "</tr></thead>";
+          html += "<tbody>";
+
+          // Group by config and render with average rows
+          const configGroups = [...new Set(evalRuns.map(r => r.configuration))];
+          for (let ci = 0; ci < configGroups.length; ci++) {
+            const config = configGroups[ci];
+            const configRuns = evalRuns.filter(r => r.configuration === config);
+            if (configRuns.length === 0) continue;
+
+            const rowClass = ci === 0 ? "benchmark-row-with" : "benchmark-row-without";
+            const configLabel = config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+
+            for (const run of configRuns) {
+              const r = run.result || {};
+              const prClass = r.pass_rate >= 0.8 ? "benchmark-delta-positive" : r.pass_rate < 0.5 ? "benchmark-delta-negative" : "";
+              html += '<tr class="' + rowClass + '">';
+              html += "<td>" + configLabel + "</td>";
+              html += "<td>" + run.run_number + "</td>";
+              html += '<td class="' + prClass + '">' + ((r.pass_rate || 0) * 100).toFixed(0) + "% (" + (r.passed || 0) + "/" + (r.total || 0) + ")</td>";
+              if (hasTime) html += "<td>" + (r.time_seconds != null ? r.time_seconds.toFixed(1) : "—") + "</td>";
+              if (hasErrors) html += "<td>" + (r.errors || 0) + "</td>";
+              html += "</tr>";
+            }
+
+            // Average row
+            const rates = configRuns.map(r => (r.result || {}).pass_rate || 0);
+            const avgRate = rates.reduce((a, b) => a + b, 0) / rates.length;
+            const avgPrClass = avgRate >= 0.8 ? "benchmark-delta-positive" : avgRate < 0.5 ? "benchmark-delta-negative" : "";
+            html += '<tr class="benchmark-row-avg ' + rowClass + '">';
+            html += "<td>" + configLabel + "</td>";
+            html += "<td>Avg</td>";
+            html += '<td class="' + avgPrClass + '">' + (avgRate * 100).toFixed(0) + "%</td>";
+            if (hasTime) {
+              const times = configRuns.map(r => (r.result || {}).time_seconds).filter(t => t != null);
+              html += "<td>" + (times.length ? (times.reduce((a, b) => a + b, 0) / times.length).toFixed(1) : "—") + "</td>";
+            }
+            if (hasErrors) html += "<td></td>";
+            html += "</tr>";
+          }
+          html += "</tbody></table>";
+
+          // Per-assertion detail for this eval
+          const runsWithExpectations = {};
+          for (const config of configGroups) {
+            runsWithExpectations[config] = evalRuns.filter(r => r.configuration === config && r.expectations && r.expectations.length > 0);
+          }
+          const hasAnyExpectations = Object.values(runsWithExpectations).some(runs => runs.length > 0);
+          if (hasAnyExpectations) {
+            // Collect all unique assertion texts across all configs
+            const allAssertions = [];
+            const seen = new Set();
+            for (const config of configGroups) {
+              for (const run of runsWithExpectations[config]) {
+                for (const exp of (run.expectations || [])) {
+                  if (!seen.has(exp.text)) {
+                    seen.add(exp.text);
+                    allAssertions.push(exp.text);
+                  }
+                }
+              }
+            }
+
+            html += '<table class="benchmark-table" style="margin-top: 0.5rem;">';
+            html += "<thead><tr><th>Assertion</th>";
+            for (const config of configGroups) {
+              const label = config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+              html += "<th>" + escapeHtml(label) + "</th>";
+            }
+            html += "</tr></thead><tbody>";
+
+            for (const assertionText of allAssertions) {
+              html += "<tr><td>" + escapeHtml(assertionText) + "</td>";
+
+              for (const config of configGroups) {
+                html += "<td>";
+                for (const run of runsWithExpectations[config]) {
+                  const exp = (run.expectations || []).find(e => e.text === assertionText);
+                  if (exp) {
+                    const cls = exp.passed ? "benchmark-delta-positive" : "benchmark-delta-negative";
+                    const icon = exp.passed ? "\u2713" : "\u2717";
+                    html += '<span class="' + cls + '" title="Run ' + run.run_number + ': ' + escapeHtml(exp.evidence || "") + '">' + icon + "</span> ";
+                  } else {
+                    html += "— ";
+                  }
+                }
+                html += "</td>";
+              }
+              html += "</tr>";
+            }
+            html += "</tbody></table>";
+          }
+        }
+      }
+
+      // Notes
+      if (notes.length > 0) {
+        html += '<div class="benchmark-notes">';
+        html += "<h3>Analysis Notes</h3>";
+        html += "<ul>";
+        for (const note of notes) {
+          html += "<li>" + escapeHtml(note) + "</li>";
+        }
+        html += "</ul></div>";
+      }
+
+      container.innerHTML = html;
+    }
+
+    // ---- Start ----
+    init();
+    renderBenchmark();
+  </script>
+</body>
+</html>

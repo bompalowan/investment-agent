@@ -1,0 +1,14 @@
+{
+  "eval_id": 1,
+  "eval_name": "sector-breakdown",
+  "prompt": "how many stocks are on NASDAQ? break them down by sector and market cap",
+  "assertions": [
+    {"text": "Report markdown file created in outputs directory", "type": "file_exists"},
+    {"text": "Report contains a sector × market cap matrix table", "type": "content_check"},
+    {"text": "Report contains sector metrics (avg P/E, median MCap, or avg YTD)", "type": "content_check"},
+    {"text": "Tickers classified into market cap tiers (Mega/Large/Mid/Small/Micro)", "type": "content_check"},
+    {"text": "Data date and source explicitly stated in report", "type": "content_check"},
+    {"text": "At least 50 tickers enriched with sector/industry data", "type": "content_check"},
+    {"text": "Total NASDAQ stock count clearly stated", "type": "content_check"}
+  ]
+}

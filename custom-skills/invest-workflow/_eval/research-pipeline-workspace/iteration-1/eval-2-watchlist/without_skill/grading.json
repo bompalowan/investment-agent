@@ -1,0 +1,83 @@
+{
+  "assertions": [
+    {
+      "id": "a1",
+      "text": "Produces multiple report files (pipeline chains phases)",
+      "check": "multi_reports"
+    },
+    {
+      "id": "a2",
+      "text": "Includes stock deep-dive analysis with fundamentals",
+      "check": "deep_dive"
+    },
+    {
+      "id": "a3",
+      "text": "Includes SEPA/technical analysis",
+      "check": "sepa"
+    },
+    {
+      "id": "a4",
+      "text": "Includes valuation or entry decision",
+      "check": "valuation"
+    },
+    {
+      "id": "a5",
+      "text": "Contains clear verdict (BUY/WATCH/PASS/NEUTRAL)",
+      "check": "verdict"
+    },
+    {
+      "id": "a6",
+      "text": "Includes risk flags or risk assessment",
+      "check": "risks"
+    },
+    {
+      "id": "a7",
+      "text": "Pipeline summary with funnel metrics or shortlist",
+      "check": "pipeline_summary"
+    }
+  ],
+  "results": [
+    {
+      "assertion_id": "a1",
+      "text": "Produces multiple report files (pipeline chains phases)",
+      "passed": true,
+      "evidence": "Found 7 MD files: ['stock-GOOGL-2026-05-29.md', 'entry-META-2026-05-29.md', 'entry-GOOGL-2026-05-29.md', 'stock-META-2026-05-29.md', 'pipeline-watchlist-2026-05-29.md', 'stock-NFLX-2026-05-29.md', 'entry-NFLX-2026-05-29.md']"
+    },
+    {
+      "assertion_id": "a2",
+      "text": "Includes stock deep-dive analysis with fundamentals",
+      "passed": true,
+      "evidence": "Fundamental patterns: 2/2"
+    },
+    {
+      "assertion_id": "a3",
+      "text": "Includes SEPA/technical analysis",
+      "passed": true,
+      "evidence": "SEPA/technical patterns: 3/3"
+    },
+    {
+      "assertion_id": "a4",
+      "text": "Includes valuation or entry decision",
+      "passed": true,
+      "evidence": "Valuation patterns: 3/3"
+    },
+    {
+      "assertion_id": "a5",
+      "text": "Contains clear verdict (BUY/WATCH/PASS/NEUTRAL)",
+      "passed": true,
+      "evidence": "Verdict patterns: 2/3"
+    },
+    {
+      "assertion_id": "a6",
+      "text": "Includes risk flags or risk assessment",
+      "passed": true,
+      "evidence": "Risk patterns: 3/3"
+    },
+    {
+      "assertion_id": "a7",
+      "text": "Pipeline summary with funnel metrics or shortlist",
+      "passed": true,
+      "evidence": "Pipeline summary patterns: 2/3"
+    }
+  ]
+}

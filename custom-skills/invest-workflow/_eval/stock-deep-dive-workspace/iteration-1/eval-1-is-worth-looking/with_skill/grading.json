@@ -1,0 +1,59 @@
+{
+  "eval_id": 1,
+  "eval_name": "is-pltr-worth-looking",
+  "config": "with_skill",
+  "expectations": [
+    {
+      "text": "Report markdown file created",
+      "passed": true,
+      "evidence": "4855 chars"
+    },
+    {
+      "text": "Company snapshot section present",
+      "passed": true,
+      "evidence": "Found"
+    },
+    {
+      "text": "Financial summary with trends present",
+      "passed": true,
+      "evidence": "Found"
+    },
+    {
+      "text": "Estimates and revisions section present",
+      "passed": true,
+      "evidence": "Found"
+    },
+    {
+      "text": "Earnings beat/miss history present",
+      "passed": true,
+      "evidence": "Found"
+    },
+    {
+      "text": "SEPA technical scorecard present",
+      "passed": true,
+      "evidence": "Found"
+    },
+    {
+      "text": "Relative strength vs QQQ section",
+      "passed": true,
+      "evidence": "Found"
+    },
+    {
+      "text": "Analyst sentiment section present",
+      "passed": true,
+      "evidence": "Found"
+    },
+    {
+      "text": "Risk flags section present",
+      "passed": true,
+      "evidence": "Found"
+    },
+    {
+      "text": "Clear verdict (BUY/WATCH/PASS/NEUTRAL) stated",
+      "passed": true,
+      "evidence": "Found verdict emoji/text"
+    }
+  ],
+  "pass_count": 10,
+  "total_count": 10
+}

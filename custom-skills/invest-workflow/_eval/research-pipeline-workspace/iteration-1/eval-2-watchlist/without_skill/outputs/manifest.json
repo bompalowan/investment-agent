@@ -1,0 +1,29 @@
+{
+  "analysis_date": "2026-05-29",
+  "tickers": [
+    "GOOGL",
+    "META",
+    "NFLX"
+  ],
+  "reports": [
+    "reports/entry-GOOGL-2026-05-29.md",
+    "reports/entry-META-2026-05-29.md",
+    "reports/entry-NFLX-2026-05-29.md",
+    "reports/pipeline-watchlist-2026-05-29.md",
+    "reports/stock-GOOGL-2026-05-29.md",
+    "reports/stock-META-2026-05-29.md",
+    "reports/stock-NFLX-2026-05-29.md"
+  ],
+  "data_files": [
+    "data/googl_financial_summary.csv",
+    "data/googl_price_history_1y.csv",
+    "data/googl_watchlist_snapshot.json",
+    "data/meta_financial_summary.csv",
+    "data/meta_price_history_1y.csv",
+    "data/meta_watchlist_snapshot.json",
+    "data/nflx_financial_summary.csv",
+    "data/nflx_price_history_1y.csv",
+    "data/nflx_watchlist_snapshot.json",
+    "data/qqq_price_history_2y.csv"
+  ]
+}

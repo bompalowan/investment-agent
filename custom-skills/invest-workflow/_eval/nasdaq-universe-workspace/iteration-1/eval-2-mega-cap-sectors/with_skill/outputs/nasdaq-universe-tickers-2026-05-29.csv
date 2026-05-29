@@ -1,0 +1,181 @@
+ticker,company,sector,industry,country,exchange,market_cap,market_cap_tier,price,forward_pe,ytd_return
+LIN,Linde plc,Basic Materials,Specialty Chemicals,United Kingdom,NMS,232089108480.0,Mega,501.9800109863281,25.468292,16.981666267929985
+STLD,"Steel Dynamics, Inc.",Basic Materials,Steel,United States,NMS,37603483648.0,Large,260.75,15.327632,48.10292151300351
+GOOGL,Alphabet Inc.,Communication Services,Internet Content & Information,United States,NMS,4726597877760.0,Mega,390.1300048828125,26.924866,23.791849099942052
+GOOG,Alphabet Inc.,Communication Services,Internet Content & Information,United States,NMS,4678015254528.0,Mega,386.1199951171875,26.6761,22.453376299769868
+META,"Meta Platforms, Inc.",Communication Services,Internet Content & Information,United States,NMS,1612634914816.0,Mega,635.2899780273438,17.56783,-2.3246868500627405
+NFLX,"Netflix, Inc.",Communication Services,Entertainment,United States,NMS,363644583936.0,Mega,86.36000061035156,22.472788,-5.088468361489595
+TMUS,"T-Mobile US, Inc.",Communication Services,Telecom Services,United States,NMS,204547506176.0,Mega,189.0099945068359,13.527344,-5.296125477123859
+APP,Applovin Corporation,Communication Services,Advertising Agencies,United States,NMS,201526771712.0,Mega,599.8900146484375,27.359331,-2.9806560450044484
+CMCSA,Comcast Corporation,Communication Services,Telecom Services,United States,NMS,89877274624.0,Large,25.15999984741211,6.599777,-9.120786719086126
+NTES,"NetEase, Inc.",Communication Services,Electronic Gaming & Multimedia,China,NMS,79461531648.0,Large,124.0199966430664,11.674678,-15.952833630388197
+WBD,"Warner Bros. Discovery, Inc. - ",Communication Services,Entertainment,United States,NMS,67792982016.0,Large,27.040000915527344,1802.6667,-5.156083134174516
+NBIS,Nebius Group N.V.,Communication Services,Internet Content & Information,Netherlands,NMS,57467314176.0,Large,226.33999633789065,626.59875,151.62868706724706
+EA,Electronic Arts Inc.,Communication Services,Electronic Gaming & Multimedia,United States,NMS,50438660096.0,Large,201.1499938964844,20.94697,-1.5948386611321697
+BIDU,"Baidu, Inc.",Communication Services,Internet Content & Information,China,NMS,44930367488.0,Large,132.0500030517578,14.426564,-12.142381656316648
+TTWO,"Take-Two Interactive Software, ",Communication Services,Electronic Gaming & Multimedia,United States,NMS,40451194880.0,Large,217.8699951171875,21.644085,-13.40620435933162
+SATS,EchoStar Corporation,Communication Services,Telecom Services,United States,NMS,37985857536.0,Large,131.07000732421875,-1149.7369,16.83901494709785
+VOD,Vodafone Group Plc,Communication Services,Telecom Services,United Kingdom,NMS,34378350592.0,Large,14.93000030517578,8.681164,11.919041487262948
+FOXA,Fox Corporation,Communication Services,Entertainment,United States,NMS,27660865536.0,Large,65.83000183105469,11.587136,-10.751084701068104
+FOX,Fox Corporation,Communication Services,Entertainment,United States,NMS,24887633920.0,Large,59.22999954223633,11.231992,-10.203152873937205
+FWONK,Liberty Media Corporation - Ser,Communication Services,Entertainment,United States,NMS,22820155392.0,Large,91.05999755859376,42.367477,-7.119546401216037
+AMZN,"Amazon.com, Inc.",Consumer Cyclical,Internet Retail,United States,NMS,2947448045568.0,Mega,274.0,27.790766,20.971302428256067
+TSLA,"Tesla, Inc.",Consumer Cyclical,Auto Manufacturers,United States,NMS,1660405547008.0,Mega,442.1000061035156,176.15721,0.919944007103468
+BKNG,Booking Holdings Inc. Common St,Consumer Cyclical,Travel Services,United States,NMS,131589865472.0,Large,169.82000732421875,13.80196,-20.245335376552664
+PDD,PDD Holdings Inc.,Consumer Cyclical,Internet Retail,Ireland,NMS,118184607744.0,Large,83.02999877929688,6.431907,-28.267819629117177
+SBUX,Starbucks Corporation,Consumer Cyclical,Restaurants,United States,NMS,114824773632.0,Large,100.75,33.26323,19.983325634583537
+MAR,Marriott International,Consumer Cyclical,Lodging,United States,NMS,101720522752.0,Large,385.760009765625,29.490372,23.08477880671509
+MELI,"MercadoLibre, Inc.",Consumer Cyclical,Internet Retail,Uruguay,NMS,85958598656.0,Large,1695.530029296875,28.653925,-14.093830306366373
+ABNB,"Airbnb, Inc.",Consumer Cyclical,Travel Services,United States,NMS,79826411520.0,Large,134.5,22.250088,1.120220701225194
+ORLY,"O'Reilly Automotive, Inc.",Consumer Cyclical,Auto Parts,United States,NMS,73946251264.0,Large,89.2300033569336,24.683538,-1.2286838896975685
+ROST,"Ross Stores, Inc.",Consumer Cyclical,Apparel Retail,United States,NMS,73486688256.0,Large,227.1999969482422,26.526745,24.329643273837643
+DASH,"DoorDash, Inc.",Consumer Cyclical,Internet Retail,United States,NMS,68277121024.0,Large,156.6999969482422,20.129099,-28.704671852715848
+EBAY,eBay Inc.,Consumer Cyclical,Internet Retail,United States,NMS,49785716736.0,Large,112.12999725341795,16.613352,28.796232940336843
+JD,"JD.com, Inc.",Consumer Cyclical,Internet Retail,China,NMS,39353569280.0,Large,29.13999938964844,6.700429,-1.3206951843162118
+TCOM,Trip.com Group Limited,Consumer Cyclical,Travel Services,Singapore,NMS,29646522368.0,Large,47.08000183105469,10.03997,-36.79688121731915
+PSNYW,Polestar Automotive Holding UK ,Consumer Cyclical,Auto Manufacturers,Sweden,NGM,29326352384.0,Large,3.1500000953674316,,-46.61016873811998
+CASY,"Caseys General Stores, Inc.",Consumer Cyclical,Specialty Retail,United States,NMS,28948160512.0,Large,780.969970703125,38.545193,40.39656940864389
+EXPE,"Expedia Group, Inc.",Consumer Cyclical,Travel Services,United States,NMS,27311024128.0,Large,227.5500030517578,9.851623,-19.576588291406093
+ULTA,"Ulta Beauty, Inc.",Consumer Cyclical,Specialty Retail,United States,NMS,22749609984.0,Large,520.1500244140625,16.415323,-16.110244041211818
+WMT,Walmart Inc.,Consumer Defensive,Discount Stores,United States,NMS,947750764544.0,Mega,118.9000015258789,36.152676,5.445192686525879
+COST,Costco Wholesale Corporation,Consumer Defensive,Discount Stores,United States,NMS,441523011584.0,Mega,995.2000122070312,44.14492,16.465770884380483
+PEP,"Pepsico, Inc.",Consumer Defensive,Beverages - Non-Alcoholic,United States,NMS,199969783808.0,Large,146.2899932861328,15.992417,2.8545297620420573
+MNST,Monster Beverage Corporation,Consumer Defensive,Beverages - Non-Alcoholic,United States,NMS,86054936576.0,Large,87.98999786376953,34.051987,15.53307987502861
+MDLZ,"Mondelez International, Inc.",Consumer Defensive,Confectioners,United States,NMS,80086908928.0,Large,62.38999938964844,18.43115,16.290769087030977
+KDP,Keurig Dr Pepper Inc.,Consumer Defensive,Beverages - Non-Alcoholic,United States,NMS,40871206912.0,Large,30.040000915527344,11.899528,8.330333254324751
+CCEP,Coca-Cola Europacific Partners ,Consumer Defensive,Beverages - Non-Alcoholic,United Kingdom,NMS,40863895552.0,Large,92.29000091552734,16.266106,4.625328050562105
+KMB,Kimberly-Clark Corporation,Consumer Defensive,Household & Personal Products,United States,NMS,33240506368.0,Large,100.13999938964844,13.216679,-1.2426056383331496
+KHC,The Kraft Heinz Company,Consumer Defensive,Packaged Foods,United States,NMS,29015977984.0,Large,24.469999313354492,11.630393,0.3280029754326508
+DLTR,"Dollar Tree, Inc.",Consumer Defensive,Discount Stores,United States,NMS,21715728384.0,Large,113.0,15.313748,-11.511352622976345
+BKR,Baker Hughes Company,Energy,Oil & Gas Equipment & Services,United States,NMS,64196763648.0,Large,64.70999908447266,23.25339,37.27195571131563
+FANG,"Diamondback Energy, Inc.",Energy,Oil & Gas E&P,United States,NMS,54614167552.0,Large,194.13999938964844,11.1727915,27.438626793088066
+EXE,Expand Energy Corporation,Energy,Oil & Gas E&P,United States,NMS,22389426176.0,Large,93.58999633789062,9.7060795,-14.739911451202348
+IBKR,"Interactive Brokers Group, Inc.",Financial Services,Capital Markets,United States,NMS,141291847680.0,Large,83.11000061035156,29.104013,23.620402291382938
+CME,CME Group Inc.,Financial Services,Financial Data & Stock Exchanges,United States,NMS,100238163968.0,Large,277.4200134277344,21.497011,2.8700760019889415
+HOOD,"Robinhood Markets, Inc.",Financial Services,Capital Markets,United States,NMS,76398845952.0,Large,84.83999633789062,31.098108,-26.36056157271086
+NDAQ,"Nasdaq, Inc.",Financial Services,Financial Data & Stock Exchanges,United States,NMS,51464212480.0,Large,91.0,20.547558,-5.8555798134405475
+COIN,"Coinbase Global, Inc.",Financial Services,Financial Data & Stock Exchanges,United States,NMS,48015724544.0,Large,182.25,36.78385,-22.948462799403657
+FITB,Fifth Third Bancorp,Financial Services,Banks - Regional,United States,NMS,45206822912.0,Large,49.880001068115234,10.150839,4.548316967687405
+PYPL,"PayPal Holdings, Inc.",Financial Services,Credit Services,United States,NMS,39218409472.0,Large,44.459999084472656,7.696342,-23.529412536614924
+HBAN,Huntington Bancshares Incorpora,Financial Services,Banks - Regional,United States,NMS,32677347328.0,Large,16.1200008392334,8.466654,-7.780313149990715
+ACGL,Arch Capital Group Ltd.,Financial Services,Insurance - Diversified,Bermuda,NMS,31679154176.0,Large,90.66999816894533,9.1572075,-3.3986814624572204
+NTRS,Northern Trust Corporation,Financial Services,Asset Management,United States,NMS,31152707584.0,Large,168.35000610351562,14.181931,20.87163094414086
+CINF,Cincinnati Financial Corporatio,Financial Services,Insurance - Property & Casualty,United States,NMS,24749877248.0,Large,160.0,17.423538,-0.9226611198716816
+AFRM,"Affirm Holdings, Inc.",Financial Services,Credit Services,United States,NMS,24447594496.0,Large,73.0,19.144176,-1.3913262140765048
+WTW,Willis Towers Watson Public Lim,Financial Services,Insurance Brokers,United Kingdom,NMS,23801833472.0,Large,252.0099945068359,11.365439,-22.76028963967145
+FCNCA,"First Citizens BancShares, Inc.",Financial Services,Banks - Regional,United States,NMS,23278579712.0,Large,2009.030029296875,10.123098,-6.930746707481939
+IREN,IREN LIMITED,Financial Services,Capital Markets,Australia,NMS,22890106880.0,Large,64.05000305175781,-47.62082,50.00000446685855
+PFG,Principal Financial Group Inc,Financial Services,Asset Management,United States,NMS,22318399488.0,Large,103.31999969482422,10.117727,15.544622914906569
+TROW,"T. Rowe Price Group, Inc.",Financial Services,Asset Management,United States,NMS,22187307008.0,Large,103.5500030517578,10.750892,-1.032203220883554
+SOFI,"SoFi Technologies, Inc.",Financial Services,Credit Services,United States,NMS,21768118272.0,Large,16.969999313354492,21.876732,-38.2010201050945
+TW,Tradeweb Markets Inc.,Financial Services,Capital Markets,United States,NMS,21726291968.0,Large,99.6500015258789,21.798288,-6.167604153091921
+AMGN,Amgen Inc.,Healthcare,Drug Manufacturers - General,United States,NMS,181601058816.0,Large,336.4800109863281,14.332265,2.698082023765047
+GILD,"Gilead Sciences, Inc.",Healthcare,Drug Manufacturers - General,United States,NMS,169126658048.0,Large,136.22000122070312,14.204736,12.02302872536094
+ISRG,"Intuitive Surgical, Inc.",Healthcare,Medical Instruments & Supplies,United States,NMS,150034006016.0,Large,423.6300048828125,35.93581,-24.618310330296666
+VRTX,Vertex Pharmaceuticals Incorpor,Healthcare,Biotechnology,United States,NMS,113697218560.0,Large,447.9700012207031,20.863235,-0.920090154863229
+SNY,Sanofi,Healthcare,Drug Manufacturers - General,France,NMS,106019995648.0,Large,44.290000915527344,8.539214,-8.169186531421424
+REGN,"Regeneron Pharmaceuticals, Inc.",Healthcare,Biotechnology,United States,NMS,65159557120.0,Large,621.52001953125,11.559019,-19.939196778882216
+ARGX,argenx SE,Healthcare,Biotechnology,Netherlands,NMS,52401405952.0,Large,838.489990234375,22.72129,-0.1785735565231538
+IDXX,"IDEXX Laboratories, Inc.",Healthcare,Diagnostics & Research,United States,NMS,44807913472.0,Large,568.030029296875,34.392857,-15.218131975648252
+ALNY,"Alnylam Pharmaceuticals, Inc.",Healthcare,Biotechnology,United States,NMS,40729346048.0,Large,305.05999755859375,21.950205,-23.76740202356924
+RVMD,"Revolution Medicines, Inc.",Healthcare,Biotechnology,United States,NMS,32873791488.0,Large,154.6300048828125,-27.325052,95.684651293111
+RPRX,Royalty Pharma plc,Healthcare,Biotechnology,United States,NMS,31371337728.0,Large,54.47999954223633,9.704329,40.19557047491116
+MDLN,Medline Inc.,Healthcare,Medical Instruments & Supplies,United States,NMS,31118307328.0,Large,36.79999923706055,22.1211,-9.404233863299538
+NTRA,"Natera, Inc.",Healthcare,Diagnostics & Research,United States,NMS,30639497216.0,Large,213.94000244140625,-565.7992,-6.511096895179103
+ONC,BeOne Medicines Ltd.,Healthcare,Biotechnology,Switzerland,NMS,30148026368.0,Large,290.5799865722656,30.399817,-6.571925652182998
+BIIB,Biogen Inc.,Healthcare,Drug Manufacturers - General,United States,NMS,28994453504.0,Large,196.38999938964844,11.835065,10.443139860843154
+GEHC,GE HealthCare Technologies Inc.,Healthcare,Medical Devices,United States,NMS,28594497536.0,Large,62.86000061035156,11.725599,-24.100457809733655
+DXCM,"DexCom, Inc.",Healthcare,Medical Devices,United States,NMS,27914051584.0,Large,72.33999633789062,23.607887,8.716554467329196
+ILMN,"Illumina, Inc.",Healthcare,Diagnostics & Research,United States,NMS,24011309056.0,Large,158.6999969482422,26.762362,18.12429455787674
+UTHR,United Therapeutics Corporation,Healthcare,Drug Manufacturers - Specialty & Generic,United States,NMS,23858884608.0,Large,562.0900268554688,17.690311,13.160336904919667
+BNTX,BioNTech SE,Healthcare,Biotechnology,Germany,NMS,23629504512.0,Large,93.44000244140624,-17.891207,-3.3612575425980395
+INSM,Insmed Incorporated,Healthcare,Biotechnology,United States,NMS,23489464320.0,Large,108.37000274658205,268.21603,-38.81548908417628
+ROIV,Roivant Sciences Ltd.,Healthcare,Biotechnology,United Kingdom,NMS,21491798016.0,Large,29.8799991607666,-19.161829,36.25170426338076
+HON,Honeywell International Inc.,Industrials,Conglomerates,United States,NMS,147641171968.0,Large,233.0,20.333681,18.950374817171856
+RKLB,Rocket Lab Corporation,Industrials,Aerospace & Defense,United States,NMS,85689745408.0,Large,148.02999877929688,-13432.85,94.80195149455916
+CSX,CSX Corporation,Industrials,Railroads,United States,NMS,85121343488.0,Large,45.810001373291016,21.178135,26.3027317207692
+CTAS,Cintas Corporation,Industrials,Specialty Business Services,United States,NMS,69247688704.0,Large,173.05999755859375,31.888645,-6.393340010841597
+PCAR,PACCAR Inc.,Industrials,Farm & Heavy Construction Machinery,United States,NMS,59059843072.0,Large,112.22000122070312,16.567432,0.5916131916036793
+FAST,Fastenal Company,Industrials,Industrial Distribution,United States,NMS,51386048512.0,Large,44.7599983215332,32.716904,10.68249218972781
+FER,Ferrovial N.V.,Industrials,Engineering & Construction,Netherlands,NMS,48937566208.0,Large,68.30000305175781,45.603542,5.8094497640738485
+ODFL,"Old Dominion Freight Line, Inc.",Industrials,Trucking,United States,NMS,45931876352.0,Large,220.86000061035156,35.66601,38.739868850523095
+ESLT,Elbit Systems Ltd.,Industrials,Aerospace & Defense,Israel,NMS,41772687360.0,Large,892.6300048828125,49.41989,50.79227849005734
+UAL,"United Airlines Holdings, Inc.",Industrials,Airlines,United States,NMS,37344993280.0,Large,115.05999755859376,8.092895,1.8139946762341097
+TRI,Thomson Reuters Corp,Industrials,Specialty Business Services,Canada,NMS,36883165184.0,Large,84.48999786376953,16.696177,-33.135487926827366
+AXON,"Axon Enterprise, Inc.",Industrials,Aerospace & Defense,United States,NMS,35410108416.0,Large,439.3200073242187,41.549706,-22.03034913365177
+CPRT,"Copart, Inc.",Industrials,Specialty Business Services,United States,NMS,32058902528.0,Large,33.279998779296875,19.595142,-11.887745893696088
+RYAAY,Ryanair Holdings plc,Industrials,Airlines,Ireland,NMS,31856836608.0,Large,61.2400016784668,11.089362,-15.53103216763201
+SYM,Symbotic Inc.,Industrials,Specialty Industrial Machinery,United States,NGM,29463365632.0,Large,48.810001373291016,64.01647,-24.75720778990904
+FTAI,FTAI Aviation Ltd.,Industrials,Aerospace & Defense,United States,NMS,26956754944.0,Large,262.7799987792969,22.76334,24.925120586866
+STRL,"Sterling Infrastructure, Inc.",Industrials,Engineering & Construction,United States,NMS,25867032576.0,Large,842.9600219726562,36.828575,164.1183144192113
+JBHT,"J.B. Hunt Transport Services, I",Industrials,Integrated Freight & Logistics,United States,NMS,25698416640.0,Large,272.5199890136719,29.992172,38.48967918702088
+VRSK,"Verisk Analytics, Inc.",Industrials,Consulting Services,United States,NMS,22643195904.0,Large,172.82000732421875,19.962252,-21.807979375850508
+EQIX,"Equinix, Inc.",Real Estate,REIT - Specialty,United States,NMS,105472712704.0,Large,1069.43994140625,55.6324,39.95890145503162
+SBAC,SBA Communications Corporation,Real Estate,REIT - Specialty,United States,NMS,21702612992.0,Large,204.6199951171875,25.24549,6.3071486175804825
+NVDA,NVIDIA Corporation,Technology,Semiconductors,United States,NMS,5189349146624.0,Mega,214.25,16.926723,13.449824239116891
+AAPL,Apple Inc.,Technology,Consumer Electronics,United States,NMS,4589945880576.0,Mega,312.510009765625,32.526295,15.313087526136048
+MSFT,Microsoft Corporation,Technology,Software - Infrastructure,United States,NMS,3171867426816.0,Mega,426.989990234375,22.080667,-9.715822719547628
+AVGO,Broadcom Inc.,Technology,Semiconductors,United States,NMS,2019714793472.0,Mega,426.5799865722656,23.188208,22.71445617748762
+MU,"Micron Technology, Inc.",Technology,Semiconductors,United States,NMS,1041484939264.0,Mega,923.52001953125,8.801183,192.79055868876785
+AMD,"Advanced Micro Devices, Inc.",Technology,Semiconductors,United States,NMS,844797902848.0,Mega,518.0900268554688,39.9775,131.83873630706856
+ASML,ASML Holding N.V. - New York Re,Technology,Semiconductor Equipment & Materials,Netherlands,NMS,618892099584.0,Mega,1605.77001953125,33.778645,37.97882581826168
+INTC,Intel Corporation,Technology,Semiconductors,United States,NMS,607593103360.0,Mega,120.88999938964844,78.514275,206.98323034716552
+CSCO,"Cisco Systems, Inc.",Technology,Communication Equipment,United States,NMS,467611811840.0,Mega,118.63999938964844,24.859505,56.023143031580624
+LRCX,Lam Research Corporation,Technology,Semiconductor Equipment & Materials,United States,NMS,397681590272.0,Mega,318.0,40.038628,71.83616351195225
+ARM,Arm Holdings plc,Technology,Semiconductors,United Kingdom,NMS,358094766080.0,Mega,335.2699890136719,109.73893,192.22520631383748
+AMAT,"Applied Materials, Inc.",Technology,Semiconductor Equipment & Materials,United States,NMS,357027676160.0,Mega,449.6799926757813,27.810074,67.24811278394502
+PLTR,Palantir Technologies Inc.,Technology,Software - Infrastructure,United States,NMS,343630708736.0,Mega,143.33999633789062,69.10349,-14.607413429825067
+TXN,Texas Instruments Incorporated,Technology,Semiconductors,United States,NMS,287543820288.0,Mega,315.95001220703125,33.563107,77.97994851448145
+QCOM,QUALCOMM Incorporated,Technology,Semiconductors,United States,NMS,256427655168.0,Mega,243.2899932861328,22.873835,40.64631708590112
+KLAC,KLA Corporation,Technology,Semiconductor Equipment & Materials,United States,NMS,251801534464.0,Mega,1927.6300048828125,38.664906,51.24954288403822
+SNDK,Sandisk Corporation,Technology,Computer Hardware,United States,NMS,243110068224.0,Mega,1641.6400146484375,9.327701,496.4394974910922
+PANW,"Palo Alto Networks, Inc.",Technology,Software - Infrastructure,United States,NMS,209051467776.0,Mega,257.7699890136719,64.76779,43.708533216641634
+ADI,"Analog Devices, Inc.",Technology,Semiconductors,United States,NMS,204094341120.0,Mega,419.010009765625,28.362598,53.06861427403078
+STX,Seagate Technology Holdings PLC,Technology,Computer Hardware,Singapore,NMS,197482954752.0,Large,880.719970703125,33.302025,206.29475708787552
+WDC,Western Digital Corporation,Technology,Computer Hardware,United States,NMS,183088250880.0,Large,531.1799926757812,30.157738,182.9941402834721
+MRVL,"Marvell Technology, Inc.",Technology,Semiconductors,United States,NMS,179339558912.0,Large,204.8300018310547,37.029472,129.14196580112568
+CRWD,"CrowdStrike Holdings, Inc.",Technology,Software - Infrastructure,United States,NMS,170794008576.0,Large,671.0,108.73546,47.93421664628372
+SHOP,Shopify Inc.,Technology,Software - Application,Canada,NMS,149269217280.0,Large,115.02999877929688,49.33099,-26.825699101527142
+CDNS,"Cadence Design Systems, Inc.",Technology,Software - Application,United States,NMS,103113809920.0,Large,373.8500061035156,39.834843,20.441370314005635
+ADBE,Adobe Inc.,Technology,Software - Application,United States,NMS,97590050816.0,Large,241.44000244140625,9.150283,-27.560752690042666
+FTNT,"Fortinet, Inc.",Technology,Software - Infrastructure,United States,NMS,95024496640.0,Large,129.6999969482422,37.865185,66.53826595063211
+SNPS,"Synopsys, Inc.",Technology,Software - Infrastructure,United States,NMS,92032630784.0,Large,480.6400146484375,27.941996,0.0457935170380174
+ADP,"Automatic Data Processing, Inc.",Technology,Software - Application,United States,NMS,87885578240.0,Large,219.86000061035156,18.031006,-13.057578153623805
+INTU,Intuit Inc.,Technology,Software - Application,United States,NMS,85617082368.0,Large,313.0,11.468323,-50.27484048643891
+NXPI,NXP Semiconductors N.V.,Technology,Semiconductors,Netherlands,NMS,83386146816.0,Large,330.2799987792969,18.735336,49.25885782777677
+MPWR,"Monolithic Power Systems, Inc.",Technology,Semiconductors,United States,NMS,80237641728.0,Large,1633.1700439453125,54.15225,74.42621014447832
+DDOG,"Datadog, Inc.",Technology,Software - Application,United States,NMS,80176472064.0,Large,225.2400054931641,79.13988,68.37855894390066
+LITE,Lumentum Holdings Inc.,Technology,Communication Equipment,United States,NMS,66956234752.0,Large,860.6199951171875,47.546307,122.89503710544344
+TER,"Teradyne, Inc.",Technology,Semiconductor Equipment & Materials,United States,NMS,59900858368.0,Large,382.6499938964844,40.222973,84.35632992742885
+ALAB,"Astera Labs, Inc.",Technology,Semiconductors,United States,NMS,59850510336.0,Large,349.1700134277344,83.00351,94.45868688753671
+CRWV,"CoreWeave, Inc.",Technology,Software - Infrastructure,United States,NMS,58299650048.0,Large,106.86000061035156,-170.42519,34.72012231654658
+CBRS,Cerebras Systems Inc.,Technology,Semiconductors,United States,NMS,53275275264.0,Large,242.58999633789065,,-22.014340622351767
+MSTR,Strategy Inc,Technology,Software - Application,United States,NMS,53242249216.0,Large,151.63999938964844,33.985065,-3.512346744613748
+FLEX,Flex Ltd.,Technology,Electronic Components,United States,NMS,53069844480.0,Large,144.85000610351562,21.019928,127.46546075588272
+MCHP,Microchip Technology Incorporat,Technology,Semiconductors,United States,NMS,52061294592.0,Large,96.04000091552734,23.474316,47.68568771079678
+ASTS,"AST SpaceMobile, Inc.",Technology,Communication Equipment,United States,NMS,51655499776.0,Large,133.08999633789062,-447.91843,59.44650100817323
+ADSK,"Autodesk, Inc.",Technology,Software - Application,United States,NMS,50875445248.0,Large,240.9499969482422,17.074013,-15.966244300903965
+ON,ON Semiconductor Corporation,Technology,Semiconductors,United States,NMS,48122171392.0,Large,123.7699966430664,29.115707,118.28923276481788
+GFS,GlobalFoundries Inc.,Technology,Semiconductors,United States,NMS,44218818560.0,Large,80.62999725341797,32.09371,118.68727851708734
+ERIC,Ericsson,Technology,Communication Equipment,Sweden,NMS,42342473728.0,Large,12.739999771118164,18.763163,34.105260748612245
+CRDO,Credo Technology Group Holding ,Technology,Semiconductors,Cayman Islands,NMS,41012445184.0,Large,222.3500061035156,40.311764,55.25066625357204
+PAYX,"Paychex, Inc.",Technology,Software - Application,United States,NMS,34220361728.0,Large,95.51000213623048,16.193323,-12.053403795406048
+TSEM,Tower Semiconductor Ltd.,Technology,Semiconductors,Israel,NMS,32781475840.0,Large,275.5,48.013245,126.3019589570654
+FSLR,"First Solar, Inc.",Technology,Solar,United States,NMS,32599201792.0,Large,303.3800048828125,12.941983,10.585408227954773
+ROP,"Roper Technologies, Inc.",Technology,Software - Application,United States,NMS,32268324864.0,Large,319.75,13.381349,-26.41644182069719
+WDAY,"Workday, Inc.",Technology,Software - Application,United States,NMS,32109019136.0,Large,130.00999450683594,10.304816,-36.82394735002079
+MTSI,MACOM Technology Solutions Hold,Technology,Semiconductors,United States,NMS,29838514176.0,Large,391.0899963378906,57.136303,123.53108215038333
+ZM,"Zoom Communications, Inc.",Technology,Software - Application,United States,NMS,29458108416.0,Large,100.45999908447266,15.964328,20.571290749432357
+NTAP,"NetApp, Inc.",Technology,Software - Infrastructure,United States,NMS,28203792384.0,Large,142.39999389648438,16.689325,33.74658801900592
+VRSN,"VeriSign, Inc.",Technology,Software - Infrastructure,United States,NMS,26948741120.0,Large,296.1400146484375,27.800833,23.119783873680856
+MDB,"MongoDB, Inc.",Technology,Software - Infrastructure,United States,NGM,26217218048.0,Large,325.67999267578125,45.983177,-18.508695696330356
+CTSH,Cognizant Technology Solutions ,Technology,Information Technology Services,United States,NMS,25471049728.0,Large,53.849998474121094,8.741641,-33.74754025237827
+SMCI,"Super Micro Computer, Inc.",Technology,Computer Hardware,United States,NMS,24838584320.0,Large,41.29999923706055,12.825967,33.39793429701263
+TEAM,Atlassian Corporation,Technology,Software - Application,Australia,NMS,23674003456.0,Large,93.29000091552734,15.033124,-39.71956304805464
+MKSI,MKS Inc.,Technology,Scientific & Technical Instruments,United States,NMS,21844447232.0,Large,323.4100036621094,21.639044,92.0943231703841
+FFIV,"F5, Inc.",Technology,Software - Infrastructure,United States,NMS,21632831488.0,Large,383.4299926757813,21.934364,49.4096502281059
+FISV,"Fiserv, Inc.",Unknown,Unknown,Unknown,NMS,29771571200.0,Large,55.83000183105469,6.232905,-14.880309577327566
+CEG,Constellation Energy Corporatio,Utilities,Utilities - Independent Power Producers,United States,NMS,103412318208.0,Large,286.30999755859375,21.065775,-21.82662182700512
+AEP,American Electric Power Company,Utilities,Utilities - Regulated Electric,United States,NMS,69514862592.0,Large,127.76000213623048,18.643093,10.318629504841017
+XEL,Xcel Energy Inc.,Utilities,Utilities - Regulated Electric,United States,NMS,49479606272.0,Large,79.26000213623047,17.489239,6.132835849409157
+EXC,Exelon Corporation,Utilities,Utilities - Regulated Electric,United States,NMS,46637830144.0,Large,45.58000183105469,15.006107,3.77960776711308

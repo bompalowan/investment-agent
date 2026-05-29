@@ -1,0 +1,60 @@
+{
+  "ticker": "GOOGL",
+  "company_name": "Alphabet Inc.",
+  "analysis_date": "2026-05-29",
+  "price": 382.49,
+  "market_cap": 4634035879936.0,
+  "shares_out": 12115444154.0,
+  "share_source": "impliedSharesOutstanding (dual-class adjusted)",
+  "rf": 0.044549999237060545,
+  "rf_source": "live 10Y UST",
+  "beta": 1.267,
+  "cost_of_equity": 0.11423499923706054,
+  "cost_of_debt": 0.0076765824365518575,
+  "wacc": 0.11204946394773344,
+  "terminal_growth": 0.025,
+  "growth_path": [
+    0.1842,
+    0.1469,
+    0.1096,
+    0.0723,
+    0.035
+  ],
+  "ebit_margin": 0.32032638592380025,
+  "da_pct": 0.04325231346110296,
+  "capex_pct": 0.10811819717700379,
+  "nwc_pct": 0.010205241342673366,
+  "tax_rate": 0.16439510912657013,
+  "dcf_price": 188.90099041615545,
+  "relative_price": 352.9702000902806,
+  "blended_price": 270.935595253218,
+  "bull_price": 247.54298189176959,
+  "base_price": 188.90099041615545,
+  "bear_price": 145.80107390089515,
+  "peer_premium": 1.05,
+  "peer_medians": {
+    "forward_pe": 25.2100025,
+    "ev_rev": 8.821,
+    "ev_ebitda": 18.478
+  },
+  "relative_components": {
+    "pe": 383.5464654251475,
+    "ev_rev": 325.5490109595201,
+    "ev_ebitda": 352.9702000902806
+  },
+  "technicals": {
+    "stage_2": true,
+    "ma50": 347.619599609375,
+    "ma150": 321.7843997192383,
+    "ma200": 299.93234985351563,
+    "buy_zone_low": 402.6199951171875,
+    "buy_zone_high": 422.7509948730469,
+    "volume_ratio": 0.38986319039431616,
+    "earnings_days_away": 56
+  },
+  "options": {
+    "atm_option_iv": 0.2854075366210937
+  },
+  "verdict": "\ud83d\udd34 PASS",
+  "confidence": "Medium"
+}

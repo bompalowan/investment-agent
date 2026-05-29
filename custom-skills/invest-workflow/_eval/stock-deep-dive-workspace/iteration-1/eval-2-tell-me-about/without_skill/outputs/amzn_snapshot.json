@@ -1,0 +1,103 @@
+{
+  "symbol": "AMZN",
+  "data_as_of_utc": "2026-05-29 14:37 UTC",
+  "price_date": "2026-05-29",
+  "company": {
+    "longName": "Amazon.com, Inc.",
+    "sector": "Consumer Cyclical",
+    "industry": "Internet Retail",
+    "website": "https://www.amazon.com",
+    "employees": 1575000,
+    "summary": "Amazon.com, Inc. engages in the retail sale of consumer products, advertising, and subscriptions service through online and physical stores in North America and internationally. The company operates through three segments: North America, International, and Amazon Web Services (AWS). It also manufactures and sells electronic devices, including Kindle, fire tablets, fire TVs, echo, ring, blink, and eero; and develops and produces media content. In addition, the company offers programs that enable sellers to sell their products in its stores; and programs that allow authors, independent publishers, musicians, filmmakers, Twitch streamers, skill and app developers, and others to publish and sell content. Further, it provides compute, storage, Artificial intelligence, database, analytics, machine learning, and other services, as well as advertising services through programs, such as sponsored ads, display, and video advertising. Additionally, the company offers Amazon Prime, a membership program. The company's products offered through its stores include merchandise and content purchased for resale and products offered by third-party sellers. It serves consumers, sellers, developers, enterprises, content creators, advertisers, and employees. The company was incorporated in 1994 and is headquartered in Seattle, Washington."
+  },
+  "market": {
+    "currentPrice": 271.145,
+    "marketCap": 2916736303104,
+    "beta": 1.468,
+    "fiftyTwoWeekLow": 196.0,
+    "fiftyTwoWeekHigh": 278.56,
+    "volume": 10161418,
+    "averageVolume": 44730654
+  },
+  "valuation": {
+    "trailingPE": 31.310045,
+    "forwardPE": 27.49478,
+    "priceToSalesTrailing12Months": 3.9268048,
+    "enterpriseToEbitda": 19.504,
+    "enterpriseToRevenue": 4.093,
+    "pegRatio": 1.83
+  },
+  "fundamentals": {
+    "totalRevenue": 742775980032,
+    "ebitda": 155860992000,
+    "grossMargins": 0.50604,
+    "operatingMargins": 0.1314,
+    "profitMargins": 0.12224,
+    "revenueGrowth": 0.166,
+    "earningsGrowth": 0.748,
+    "freeCashflow": 9806624768,
+    "operatingCashflow": 148531003392,
+    "totalCash": 143088992256,
+    "totalDebt": 235540004864,
+    "debtToEquity": 53.3
+  },
+  "analyst_view": {
+    "recommendationKey": "strong_buy",
+    "numberOfAnalystOpinions": 62,
+    "targetMeanPrice": 312.6321,
+    "targetHighPrice": 370.0,
+    "targetLowPrice": 207.0
+  },
+  "performance": {
+    "returns": {
+      "1M": 0.030831755961479468,
+      "3M": 0.29119044712611597,
+      "6M": 0.18060694064631977,
+      "1Y": 0.31818180806638807,
+      "YTD": 0.1971302158785182
+    },
+    "qqq_returns": {
+      "3M": 0.21556429204532868,
+      "6M": 0.2123700413008991,
+      "1Y": 0.41980655589407245,
+      "YTD": 0.20400577062559644
+    },
+    "sma50": 246.6798001098633,
+    "sma200": 231.52309997558595
+  },
+  "earnings": {
+    "next_earnings_date": "2026-07-30"
+  },
+  "annual_financials_last_3y": [
+    {
+      "year": 2025,
+      "revenue": 716924000000.0,
+      "operating_income": 79975000000.0,
+      "net_income": 77670000000.0,
+      "operating_cash_flow": 139514000000.0,
+      "capital_expenditure": -131819000000.0,
+      "free_cash_flow": 7695000000.0
+    },
+    {
+      "year": 2024,
+      "revenue": 637959000000.0,
+      "operating_income": 68593000000.0,
+      "net_income": 59248000000.0,
+      "operating_cash_flow": 115877000000.0,
+      "capital_expenditure": -82999000000.0,
+      "free_cash_flow": 32878000000.0
+    },
+    {
+      "year": 2023,
+      "revenue": 574785000000.0,
+      "operating_income": 36852000000.0,
+      "net_income": 30425000000.0,
+      "operating_cash_flow": 84946000000.0,
+      "capital_expenditure": -52729000000.0,
+      "free_cash_flow": 32217000000.0
+    }
+  ],
+  "sources": [
+    "Yahoo Finance via yfinance"
+  ]
+}

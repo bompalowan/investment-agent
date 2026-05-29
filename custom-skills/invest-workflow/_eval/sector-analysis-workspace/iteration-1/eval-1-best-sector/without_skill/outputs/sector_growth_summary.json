@@ -1,0 +1,56 @@
+{
+  "run_timestamp": "2026-05-29T12:42:59",
+  "data_date": "2026-05-28",
+  "methodology": {
+    "universe": "NASDAQ-listed equities only (NMS, NGM, NCM)",
+    "filters": {
+      "market_cap_min": 300000000,
+      "volume_min": 100000,
+      "sample_per_sector": 20
+    },
+    "sampling": "Top liquid names per sector by market cap from Yahoo screener",
+    "growth_metric": "Latest quarterly revenue/EPS YoY where available; annual YoY fallback",
+    "ranking": "50% median revenue growth, 25% median EPS growth, 15% positive revenue breadth, 10% YTD ETF relative to QQQ"
+  },
+  "winner": {
+    "sector": "Technology",
+    "composite_score": 98.63636363636364,
+    "median_revenue_growth": 0.19321983852675118,
+    "median_eps_growth": 0.42888349514563084,
+    "sector_ytd": 0.2994535682651278,
+    "relative_ytd": 0.10050269392742206,
+    "sample_size": 20
+  },
+  "top3": [
+    {
+      "rank": 1,
+      "sector_display": "Technology",
+      "median_revenue_growth": 0.19321983852675118,
+      "median_eps_growth": 0.42888349514563084,
+      "sector_ytd": 0.2994535682651278,
+      "relative_ytd": 0.10050269392742206,
+      "sample_size": 20.0,
+      "composite_score": 98.63636363636364
+    },
+    {
+      "rank": 2,
+      "sector_display": "Financials",
+      "median_revenue_growth": 0.14088137705686643,
+      "median_eps_growth": 0.2137404580152671,
+      "sector_ytd": -0.059091719585855684,
+      "relative_ytd": -0.25804259392356144,
+      "sample_size": 20.0,
+      "composite_score": 78.63636363636364
+    },
+    {
+      "rank": 3,
+      "sector_display": "Consumer Discretionary",
+      "median_revenue_growth": 0.11574057135421234,
+      "median_eps_growth": 0.08333333333333348,
+      "sector_ytd": 0.02424581928344116,
+      "relative_ytd": -0.1747050550542646,
+      "sample_size": 20.0,
+      "composite_score": 69.54545454545456
+    }
+  ]
+}

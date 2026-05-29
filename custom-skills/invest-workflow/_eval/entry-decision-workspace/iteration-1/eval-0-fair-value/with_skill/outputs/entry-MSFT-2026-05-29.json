@@ -1,0 +1,38 @@
+{
+  "ticker": "MSFT",
+  "company_name": "Microsoft Corporation",
+  "as_of_date": "2026-05-29",
+  "last_price_date": "2026-05-29",
+  "price": 442.87,
+  "rf": 0.04449000358581543,
+  "wacc": 0.10133420661926106,
+  "beta": 1.093,
+  "tax_rate": 0.18231326597827197,
+  "ebit_margin": 0.44644299573273716,
+  "da_pct": 0.06916957618325253,
+  "capex_pct": 0.12655272533719675,
+  "nwc_pct": 0.006759063425944902,
+  "implied_price_dcf": 331.9441604513941,
+  "implied_price_relative": 407.8695872809261,
+  "blended_price": 369.90687386616014,
+  "bull_price": 421.7733881531631,
+  "bear_price": 330.6673629471609,
+  "buy_zone_low": 442.9100036621094,
+  "buy_zone_high": 465.05550384521484,
+  "entry_status": "\u23f3 Not yet",
+  "verdict": "\ud83d\udd34 PASS",
+  "confidence": "High",
+  "adjustment_factor": 1.1500000000000001,
+  "adjustment_reasons": [
+    "operating margin (46.3%) is >300 bps above peer median (21.8%)",
+    "dominant platform scale and moat support above-median trading multiples"
+  ],
+  "peer_tickers": [
+    "ORCL",
+    "CRM",
+    "NOW",
+    "SAP",
+    "WDAY"
+  ],
+  "growth_cap_flag": false
+}

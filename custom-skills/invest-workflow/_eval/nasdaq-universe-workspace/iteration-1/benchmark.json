@@ -1,0 +1,312 @@
+{
+  "skill_name": "nasdaq-universe",
+  "iteration": 1,
+  "configs": [
+    {
+      "name": "with_skill",
+      "evals": [
+        {
+          "eval_id": 0,
+          "eval_name": "map-nasdaq",
+          "pass_rate": 1.0,
+          "passed": 7,
+          "total": 7,
+          "duration_seconds": 550,
+          "expectations": [
+            {
+              "text": "Report markdown file created in outputs directory",
+              "passed": true,
+              "evidence": "Found 20246 chars of markdown"
+            },
+            {
+              "text": "Report contains a sector \u00d7 market cap matrix table",
+              "passed": true,
+              "evidence": "Found matrix table header"
+            },
+            {
+              "text": "Report contains sector metrics (avg P/E, median MCap, or avg YTD)",
+              "passed": true,
+              "evidence": "Found sector metrics"
+            },
+            {
+              "text": "Tickers classified into market cap tiers (Mega/Large/Mid/Small/Micro)",
+              "passed": true,
+              "evidence": "Found market cap tier references"
+            },
+            {
+              "text": "Data date and source explicitly stated in report",
+              "passed": true,
+              "evidence": "Found data source/date reference"
+            },
+            {
+              "text": "At least 50 tickers enriched with sector/industry data",
+              "passed": true,
+              "evidence": "Found 203 unique uppercase tokens (proxy for tickers)"
+            },
+            {
+              "text": "Per-sector ticker listing included in report",
+              "passed": true,
+              "evidence": "Found per-sector sections"
+            }
+          ]
+        },
+        {
+          "eval_id": 1,
+          "eval_name": "sector-breakdown",
+          "pass_rate": 1.0,
+          "passed": 7,
+          "total": 7,
+          "duration_seconds": 739,
+          "expectations": [
+            {
+              "text": "Report markdown file created in outputs directory",
+              "passed": true,
+              "evidence": "Found 346740 chars of markdown"
+            },
+            {
+              "text": "Report contains a sector \u00d7 market cap matrix table",
+              "passed": true,
+              "evidence": "Found matrix table header"
+            },
+            {
+              "text": "Report contains sector metrics (avg P/E, median MCap, or avg YTD)",
+              "passed": true,
+              "evidence": "Found sector metrics"
+            },
+            {
+              "text": "Tickers classified into market cap tiers (Mega/Large/Mid/Small/Micro)",
+              "passed": true,
+              "evidence": "Found market cap tier references"
+            },
+            {
+              "text": "Data date and source explicitly stated in report",
+              "passed": true,
+              "evidence": "Found data source/date reference"
+            },
+            {
+              "text": "At least 50 tickers enriched with sector/industry data",
+              "passed": true,
+              "evidence": "Found 4475 unique uppercase tokens (proxy for tickers)"
+            },
+            {
+              "text": "Total NASDAQ stock count clearly stated",
+              "passed": true,
+              "evidence": "Found total stock count"
+            }
+          ]
+        },
+        {
+          "eval_id": 2,
+          "eval_name": "mega-cap-sectors",
+          "pass_rate": 1.0,
+          "passed": 8,
+          "total": 8,
+          "duration_seconds": 439,
+          "expectations": [
+            {
+              "text": "Report markdown file created in outputs directory",
+              "passed": true,
+              "evidence": "Found 21598 chars of markdown"
+            },
+            {
+              "text": "Report contains a sector \u00d7 market cap matrix table",
+              "passed": true,
+              "evidence": "Found matrix table header"
+            },
+            {
+              "text": "Report contains sector metrics (avg P/E, median MCap, or avg YTD)",
+              "passed": true,
+              "evidence": "Found sector metrics"
+            },
+            {
+              "text": "Tickers classified into market cap tiers (Mega/Large/Mid/Small/Micro)",
+              "passed": true,
+              "evidence": "Found market cap tier references"
+            },
+            {
+              "text": "Data date and source explicitly stated in report",
+              "passed": true,
+              "evidence": "Found data source/date reference"
+            },
+            {
+              "text": "At least 50 tickers enriched with sector/industry data",
+              "passed": true,
+              "evidence": "Found 205 unique uppercase tokens (proxy for tickers)"
+            },
+            {
+              "text": "Specific mega-cap stocks listed by name/ticker",
+              "passed": true,
+              "evidence": "Found mega-cap references"
+            },
+            {
+              "text": "Sectors ranked or compared by performance",
+              "passed": true,
+              "evidence": "Found ranking/comparison"
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "mean_pass_rate": 1.0,
+        "stddev_pass_rate": 0.0,
+        "mean_duration_seconds": 576.0,
+        "stddev_duration_seconds": 123.84667940643382
+      }
+    },
+    {
+      "name": "without_skill",
+      "evals": [
+        {
+          "eval_id": 0,
+          "eval_name": "map-nasdaq",
+          "pass_rate": 1.0,
+          "passed": 7,
+          "total": 7,
+          "duration_seconds": 3561,
+          "expectations": [
+            {
+              "text": "Report markdown file created in outputs directory",
+              "passed": true,
+              "evidence": "Found 414305 chars of markdown"
+            },
+            {
+              "text": "Report contains a sector \u00d7 market cap matrix table",
+              "passed": true,
+              "evidence": "Found matrix table header"
+            },
+            {
+              "text": "Report contains sector metrics (avg P/E, median MCap, or avg YTD)",
+              "passed": true,
+              "evidence": "Found sector metrics"
+            },
+            {
+              "text": "Tickers classified into market cap tiers (Mega/Large/Mid/Small/Micro)",
+              "passed": true,
+              "evidence": "Found market cap tier references"
+            },
+            {
+              "text": "Data date and source explicitly stated in report",
+              "passed": true,
+              "evidence": "Found data source/date reference"
+            },
+            {
+              "text": "At least 50 tickers enriched with sector/industry data",
+              "passed": true,
+              "evidence": "Found 4553 unique uppercase tokens (proxy for tickers)"
+            },
+            {
+              "text": "Per-sector ticker listing included in report",
+              "passed": true,
+              "evidence": "Found per-sector sections"
+            }
+          ]
+        },
+        {
+          "eval_id": 1,
+          "eval_name": "sector-breakdown",
+          "pass_rate": 0.7142857142857143,
+          "passed": 5,
+          "total": 7,
+          "duration_seconds": 238,
+          "expectations": [
+            {
+              "text": "Report markdown file created in outputs directory",
+              "passed": true,
+              "evidence": "Found 2584 chars of markdown"
+            },
+            {
+              "text": "Report contains a sector \u00d7 market cap matrix table",
+              "passed": true,
+              "evidence": "Found matrix table header"
+            },
+            {
+              "text": "Report contains sector metrics (avg P/E, median MCap, or avg YTD)",
+              "passed": false,
+              "evidence": "No sector metrics found"
+            },
+            {
+              "text": "Tickers classified into market cap tiers (Mega/Large/Mid/Small/Micro)",
+              "passed": true,
+              "evidence": "Found market cap tier references"
+            },
+            {
+              "text": "Data date and source explicitly stated in report",
+              "passed": true,
+              "evidence": "Found data source/date reference"
+            },
+            {
+              "text": "At least 50 tickers enriched with sector/industry data",
+              "passed": false,
+              "evidence": "Found 4 unique uppercase tokens (proxy for tickers)"
+            },
+            {
+              "text": "Total NASDAQ stock count clearly stated",
+              "passed": true,
+              "evidence": "Found total stock count"
+            }
+          ]
+        },
+        {
+          "eval_id": 2,
+          "eval_name": "mega-cap-sectors",
+          "pass_rate": 0.875,
+          "passed": 7,
+          "total": 8,
+          "duration_seconds": 193,
+          "expectations": [
+            {
+              "text": "Report markdown file created in outputs directory",
+              "passed": true,
+              "evidence": "Found 4609 chars of markdown"
+            },
+            {
+              "text": "Report contains a sector \u00d7 market cap matrix table",
+              "passed": true,
+              "evidence": "Found matrix table header"
+            },
+            {
+              "text": "Report contains sector metrics (avg P/E, median MCap, or avg YTD)",
+              "passed": false,
+              "evidence": "No sector metrics found"
+            },
+            {
+              "text": "Tickers classified into market cap tiers (Mega/Large/Mid/Small/Micro)",
+              "passed": true,
+              "evidence": "Found market cap tier references"
+            },
+            {
+              "text": "Data date and source explicitly stated in report",
+              "passed": true,
+              "evidence": "Found data source/date reference"
+            },
+            {
+              "text": "At least 50 tickers enriched with sector/industry data",
+              "passed": true,
+              "evidence": "Found 42 unique uppercase tokens (proxy for tickers)"
+            },
+            {
+              "text": "Specific mega-cap stocks listed by name/ticker",
+              "passed": true,
+              "evidence": "Found mega-cap references"
+            },
+            {
+              "text": "Sectors ranked or compared by performance",
+              "passed": true,
+              "evidence": "Found ranking/comparison"
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "mean_pass_rate": 0.8630952380952381,
+        "stddev_pass_rate": 0.11694573038326488,
+        "mean_duration_seconds": 1330.6666666666667,
+        "stddev_duration_seconds": 1577.1908219644472
+      }
+    }
+  ],
+  "delta": {
+    "pass_rate_delta": 0.13690476190476186,
+    "duration_delta_seconds": -754.6666666666667
+  }
+}

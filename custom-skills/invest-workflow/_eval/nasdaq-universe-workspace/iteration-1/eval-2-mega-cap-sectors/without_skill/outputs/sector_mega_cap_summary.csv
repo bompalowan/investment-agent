@@ -1,0 +1,6 @@
+sector,mega_cap_count,sector_total_tickers,mega_cap_share_of_sector_pct,mega_cap_total_mcap,mega_cap_total_mcap_billions,mega_cap_weighted_ytd_pct,mega_cap_avg_ytd_pct,mega_cap_median_ytd_pct,best_mega_cap,best_mega_cap_ytd_pct
+Technology,19,641,2.96,21459720732672.0,21459.72,44.29,92.31,53.55,SNDK,496.44
+Communication Services,6,207,2.9,11786966908928.0,11786.97,17.92,5.21,-2.61,GOOGL,23.88
+Consumer Cyclical,2,311,0.64,4607853592576.0,4607.85,13.75,10.95,10.95,AMZN,20.97
+Consumer Defensive,2,147,1.36,1389273776128.0,1389.27,9.34,11.33,11.33,COST,16.79
+Basic Materials,1,105,0.95,232089108480.0,232.09,17.37,17.37,17.37,LIN,17.37

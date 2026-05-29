@@ -1,0 +1,392 @@
+{
+  "skill_name": "stock-deep-dive",
+  "iteration": 1,
+  "configs": [
+    {
+      "name": "with_skill",
+      "evals": [
+        {
+          "eval_id": 0,
+          "eval_name": "analyze-nvda",
+          "pass_rate": 1.0,
+          "passed": 10,
+          "total": 10,
+          "duration_seconds": 382,
+          "expectations": [
+            {
+              "text": "Report markdown file created",
+              "passed": true,
+              "evidence": "5174 chars"
+            },
+            {
+              "text": "Company snapshot section present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Financial summary with trends present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Estimates and revisions section present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Earnings beat/miss history present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "SEPA technical scorecard present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Relative strength vs QQQ section",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Analyst sentiment section present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Risk flags section present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Clear verdict (BUY/WATCH/PASS/NEUTRAL) stated",
+              "passed": true,
+              "evidence": "Found verdict emoji/text"
+            }
+          ]
+        },
+        {
+          "eval_id": 1,
+          "eval_name": "is-pltr-worth-looking",
+          "pass_rate": 1.0,
+          "passed": 10,
+          "total": 10,
+          "duration_seconds": 461,
+          "expectations": [
+            {
+              "text": "Report markdown file created",
+              "passed": true,
+              "evidence": "4855 chars"
+            },
+            {
+              "text": "Company snapshot section present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Financial summary with trends present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Estimates and revisions section present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Earnings beat/miss history present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "SEPA technical scorecard present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Relative strength vs QQQ section",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Analyst sentiment section present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Risk flags section present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Clear verdict (BUY/WATCH/PASS/NEUTRAL) stated",
+              "passed": true,
+              "evidence": "Found verdict emoji/text"
+            }
+          ]
+        },
+        {
+          "eval_id": 2,
+          "eval_name": "tell-me-about-amzn",
+          "pass_rate": 1.0,
+          "passed": 10,
+          "total": 10,
+          "duration_seconds": 395,
+          "expectations": [
+            {
+              "text": "Report markdown file created",
+              "passed": true,
+              "evidence": "5442 chars"
+            },
+            {
+              "text": "Company snapshot section present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Financial summary with trends present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Estimates and revisions section present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Earnings beat/miss history present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "SEPA technical scorecard present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Relative strength vs QQQ section",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Analyst sentiment section present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Risk flags section present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Clear verdict (BUY/WATCH/PASS/NEUTRAL) stated",
+              "passed": true,
+              "evidence": "Found verdict emoji/text"
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "mean_pass_rate": 1.0,
+        "stddev_pass_rate": 0.0,
+        "mean_duration_seconds": 412.6666666666667,
+        "stddev_duration_seconds": 34.58644564308715
+      }
+    },
+    {
+      "name": "without_skill",
+      "evals": [
+        {
+          "eval_id": 0,
+          "eval_name": "analyze-nvda",
+          "pass_rate": 1.0,
+          "passed": 10,
+          "total": 10,
+          "duration_seconds": 497,
+          "expectations": [
+            {
+              "text": "Report markdown file created",
+              "passed": true,
+              "evidence": "5475 chars"
+            },
+            {
+              "text": "Company snapshot section present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Financial summary with trends present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Estimates and revisions section present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Earnings beat/miss history present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "SEPA technical scorecard present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Relative strength vs QQQ section",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Analyst sentiment section present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Risk flags section present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Clear verdict (BUY/WATCH/PASS/NEUTRAL) stated",
+              "passed": true,
+              "evidence": "Found verdict emoji/text"
+            }
+          ]
+        },
+        {
+          "eval_id": 1,
+          "eval_name": "is-pltr-worth-looking",
+          "pass_rate": 1.0,
+          "passed": 10,
+          "total": 10,
+          "duration_seconds": 287,
+          "expectations": [
+            {
+              "text": "Report markdown file created",
+              "passed": true,
+              "evidence": "6424 chars"
+            },
+            {
+              "text": "Company snapshot section present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Financial summary with trends present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Estimates and revisions section present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Earnings beat/miss history present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "SEPA technical scorecard present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Relative strength vs QQQ section",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Analyst sentiment section present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Risk flags section present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Clear verdict (BUY/WATCH/PASS/NEUTRAL) stated",
+              "passed": true,
+              "evidence": "Found verdict emoji/text"
+            }
+          ]
+        },
+        {
+          "eval_id": 2,
+          "eval_name": "tell-me-about-amzn",
+          "pass_rate": 0.7,
+          "passed": 7,
+          "total": 10,
+          "duration_seconds": 194,
+          "expectations": [
+            {
+              "text": "Report markdown file created",
+              "passed": true,
+              "evidence": "3946 chars"
+            },
+            {
+              "text": "Company snapshot section present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Financial summary with trends present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Estimates and revisions section present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Earnings beat/miss history present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "SEPA technical scorecard present",
+              "passed": false,
+              "evidence": "Not found"
+            },
+            {
+              "text": "Relative strength vs QQQ section",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Analyst sentiment section present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Risk flags section present",
+              "passed": false,
+              "evidence": "Not found"
+            },
+            {
+              "text": "Clear verdict (BUY/WATCH/PASS/NEUTRAL) stated",
+              "passed": false,
+              "evidence": "No clear verdict"
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "mean_pass_rate": 0.9,
+        "stddev_pass_rate": 0.14142135623730953,
+        "mean_duration_seconds": 326.0,
+        "stddev_duration_seconds": 126.73594596640686
+      }
+    }
+  ],
+  "delta": {
+    "pass_rate_delta": 0.09999999999999998,
+    "duration_delta_seconds": 86.66666666666669
+  }
+}

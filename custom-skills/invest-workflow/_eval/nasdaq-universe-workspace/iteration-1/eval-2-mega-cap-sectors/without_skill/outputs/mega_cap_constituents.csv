@@ -1,0 +1,31 @@
+symbol,name,sector,exchange,market_cap,market_cap_billions,price,forward_pe,ytd_return_pct
+LIN,Linde plc,Basic Materials,NMS,232089108480.0,232.09,501.98,25.468292,17.37
+GOOGL,Alphabet Inc.,Communication Services,NMS,4726597877760.0,4726.6,390.13,26.924866,23.88
+GOOG,Alphabet Inc.,Communication Services,NMS,4678015254528.0,4678.02,386.12,26.6761,22.54
+META,"Meta Platforms, Inc.",Communication Services,NMS,1612634914816.0,1612.63,635.29,17.56783,-2.24
+NFLX,"Netflix, Inc.",Communication Services,NMS,363644583936.0,363.64,86.36,22.472788,-5.09
+TMUS,"T-Mobile US, Inc.",Communication Services,NMS,204547506176.0,204.55,189.01,13.527344,-4.84
+APP,Applovin Corporation,Communication Services,NMS,201526771712.0,201.53,599.89,27.359331,-2.98
+AMZN,"Amazon.com, Inc.",Consumer Cyclical,NMS,2947448045568.0,2947.45,274.0,27.790766,20.97
+TSLA,"Tesla, Inc.",Consumer Cyclical,NMS,1660405547008.0,1660.41,442.1,176.15721,0.92
+WMT,Walmart Inc.,Consumer Defensive,NMS,947750764544.0,947.75,118.9,36.152676,5.86
+COST,Costco Wholesale Corporation,Consumer Defensive,NMS,441523011584.0,441.52,995.2,44.14492,16.79
+NVDA,NVIDIA Corporation,Technology,NMS,5189349146624.0,5189.35,214.25,16.926723,13.46
+AAPL,Apple Inc.,Technology,NMS,4589945880576.0,4589.95,312.51,32.526295,15.53
+MSFT,Microsoft Corporation,Technology,NMS,3171867426816.0,3171.87,426.99,22.080667,-9.31
+AVGO,Broadcom Inc.,Technology,NMS,2019714793472.0,2019.71,426.58,23.188208,22.97
+MU,"Micron Technology, Inc.",Technology,NMS,1041484939264.0,1041.48,923.52,8.801183,192.91
+AMD,"Advanced Micro Devices, Inc.",Technology,NMS,844797902848.0,844.8,518.09,39.9775,131.84
+ASML,ASML Holding N.V. - New York Re,Technology,NMS,618892099584.0,618.89,1605.77,33.778645,38.46
+INTC,Intel Corporation,Technology,NMS,607593103360.0,607.59,120.89,78.514275,206.98
+CSCO,"Cisco Systems, Inc.",Technology,NMS,467611811840.0,467.61,118.64,24.859505,56.87
+LRCX,Lam Research Corporation,Technology,NMS,397681590272.0,397.68,318.0,40.038628,72.04
+ARM,Arm Holdings plc,Technology,NMS,358094766080.0,358.09,335.27,109.73893,192.23
+AMAT,"Applied Materials, Inc.",Technology,NMS,357027676160.0,357.03,449.68,27.810074,67.66
+PLTR,Palantir Technologies Inc.,Technology,NMS,343630708736.0,343.63,143.34,69.10349,-14.61
+TXN,Texas Instruments Incorporated,Technology,NMS,287543820288.0,287.54,315.95,33.563107,80.05
+QCOM,QUALCOMM Incorporated,Technology,NMS,256427655168.0,256.43,243.29,22.873835,41.55
+KLAC,KLA Corporation,Technology,NMS,251801534464.0,251.8,1927.63,38.664906,51.64
+SNDK,Sandisk Corporation,Technology,NMS,243110068224.0,243.11,1641.64,9.327701,496.44
+PANW,"Palo Alto Networks, Inc.",Technology,NMS,209051467776.0,209.05,257.77,64.76779,43.71
+ADI,"Analog Devices, Inc.",Technology,NMS,204094341120.0,204.09,419.01,28.362598,53.55

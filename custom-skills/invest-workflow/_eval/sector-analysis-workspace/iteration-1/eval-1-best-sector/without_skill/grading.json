@@ -1,0 +1,44 @@
+{
+  "eval_id": 1,
+  "eval_name": "best-sector",
+  "config": "without_skill",
+  "expectations": [
+    {
+      "text": "Report markdown file created in outputs directory",
+      "passed": true,
+      "evidence": "3015 chars"
+    },
+    {
+      "text": "Multiple sectors compared by growth metrics",
+      "passed": true,
+      "evidence": "Found sector names"
+    },
+    {
+      "text": "Sectors ranked or ordered by growth",
+      "passed": true,
+      "evidence": "Found ranking"
+    },
+    {
+      "text": "Revenue growth or EPS growth data included",
+      "passed": true,
+      "evidence": "Found growth data"
+    },
+    {
+      "text": "Clear answer identifying fastest-growing sector",
+      "passed": true,
+      "evidence": "Found clear answer"
+    },
+    {
+      "text": "Data date and source explicitly stated",
+      "passed": true,
+      "evidence": "Found"
+    },
+    {
+      "text": "At least 5 sectors compared",
+      "passed": true,
+      "evidence": "10 sectors found"
+    }
+  ],
+  "pass_count": 7,
+  "total_count": 7
+}

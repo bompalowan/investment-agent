@@ -1,0 +1,34 @@
+{
+  "eval_id": 0,
+  "eval_name": "fair-value-msft",
+  "prompt": "",
+  "assertions": [
+    {
+      "text": "Report markdown file created"
+    },
+    {
+      "text": "DCF valuation with WACC and FCFF"
+    },
+    {
+      "text": "Relative valuation with peer comps"
+    },
+    {
+      "text": "Blended fair value stated"
+    },
+    {
+      "text": "5x5 sensitivity matrix (WACC \u00d7 terminal g)"
+    },
+    {
+      "text": "Bull/Base/Bear scenarios present"
+    },
+    {
+      "text": "Entry plan with stop loss and sizing"
+    },
+    {
+      "text": "Clear verdict (BUY/WATCH/PASS) stated"
+    },
+    {
+      "text": "Data date and source stated"
+    }
+  ]
+}

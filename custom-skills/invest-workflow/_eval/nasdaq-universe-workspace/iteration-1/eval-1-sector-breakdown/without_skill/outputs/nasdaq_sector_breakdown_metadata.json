@@ -1,0 +1,23 @@
+{
+  "data_date": "2026-05-29",
+  "scan_timestamp_utc": "2026-05-29 02:44:22 UTC",
+  "source": "Yahoo Finance via yfinance",
+  "exchange_totals": {
+    "NMS": 1436,
+    "NGM": 1193,
+    "NCM": 1633
+  },
+  "reported_total_from_screen": 4262,
+  "unique_symbol_total": 4262,
+  "duplicate_symbol_count": 0,
+  "market_cap_tier_totals": {
+    "Mega": 30,
+    "Large": 268,
+    "Mid": 483,
+    "Small": 959,
+    "Micro": 1690
+  },
+  "unknown_market_cap_total": 832,
+  "known_sector_total": 3966,
+  "unknown_sector_total": 296
+}

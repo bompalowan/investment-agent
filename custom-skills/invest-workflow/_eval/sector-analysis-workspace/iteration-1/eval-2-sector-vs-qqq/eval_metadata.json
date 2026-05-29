@@ -1,0 +1,35 @@
+{
+  "eval_id": 2,
+  "eval_name": "sector-vs-qqq",
+  "prompt": "compare tech stocks vs QQQ over the last year and show me the leaders",
+  "assertions": [
+    {
+      "text": "Report markdown file created in outputs directory",
+      "type": "file_exists"
+    },
+    {
+      "text": "Performance vs QQQ benchmark comparison included",
+      "type": "content_check"
+    },
+    {
+      "text": "Multiple timeframe returns shown (3M/6M/12M or YTD)",
+      "type": "content_check"
+    },
+    {
+      "text": "SEPA quick screen results for top stocks",
+      "type": "content_check"
+    },
+    {
+      "text": "Sector leaders shortlist identified",
+      "type": "content_check"
+    },
+    {
+      "text": "Data date and source explicitly stated",
+      "type": "content_check"
+    },
+    {
+      "text": "At least 10 tech stocks analyzed",
+      "type": "content_check"
+    }
+  ]
+}

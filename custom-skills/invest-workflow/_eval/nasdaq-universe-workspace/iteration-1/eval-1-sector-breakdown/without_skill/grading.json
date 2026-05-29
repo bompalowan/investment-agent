@@ -1,0 +1,44 @@
+{
+  "eval_id": 1,
+  "eval_name": "sector-breakdown",
+  "config": "without_skill",
+  "expectations": [
+    {
+      "text": "Report markdown file created in outputs directory",
+      "passed": true,
+      "evidence": "Found 2584 chars of markdown"
+    },
+    {
+      "text": "Report contains a sector \u00d7 market cap matrix table",
+      "passed": true,
+      "evidence": "Found matrix table header"
+    },
+    {
+      "text": "Report contains sector metrics (avg P/E, median MCap, or avg YTD)",
+      "passed": false,
+      "evidence": "No sector metrics found"
+    },
+    {
+      "text": "Tickers classified into market cap tiers (Mega/Large/Mid/Small/Micro)",
+      "passed": true,
+      "evidence": "Found market cap tier references"
+    },
+    {
+      "text": "Data date and source explicitly stated in report",
+      "passed": true,
+      "evidence": "Found data source/date reference"
+    },
+    {
+      "text": "At least 50 tickers enriched with sector/industry data",
+      "passed": false,
+      "evidence": "Found 4 unique uppercase tokens (proxy for tickers)"
+    },
+    {
+      "text": "Total NASDAQ stock count clearly stated",
+      "passed": true,
+      "evidence": "Found total stock count"
+    }
+  ],
+  "pass_count": 5,
+  "total_count": 7
+}

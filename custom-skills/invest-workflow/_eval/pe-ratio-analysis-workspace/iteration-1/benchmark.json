@@ -1,0 +1,56 @@
+{
+  "configs": [
+    {
+      "name": "with_skill",
+      "runs": [
+        {
+          "eval": "eval-0-pe-chart",
+          "pass_rate": 100.0,
+          "duration": 231
+        },
+        {
+          "eval": "eval-1-expensive",
+          "pass_rate": 100.0,
+          "duration": 366
+        },
+        {
+          "eval": "eval-2-pe-vs-nasdaq",
+          "pass_rate": 100.0,
+          "duration": 223
+        }
+      ],
+      "mean_pass_rate": 100.0,
+      "stddev_pass_rate": 0.0,
+      "mean_duration": 273.3333333333333,
+      "stddev_duration": 65.6065714865685
+    },
+    {
+      "name": "without_skill",
+      "runs": [
+        {
+          "eval": "eval-0-pe-chart",
+          "pass_rate": 100.0,
+          "duration": 353
+        },
+        {
+          "eval": "eval-1-expensive",
+          "pass_rate": 100.0,
+          "duration": 245
+        },
+        {
+          "eval": "eval-2-pe-vs-nasdaq",
+          "pass_rate": 100.0,
+          "duration": 162
+        }
+      ],
+      "mean_pass_rate": 100.0,
+      "stddev_pass_rate": 0.0,
+      "mean_duration": 253.33333333333334,
+      "stddev_duration": 78.19775501182173
+    }
+  ],
+  "delta": {
+    "pass_rate": 0.0,
+    "duration": 20.0
+  }
+}

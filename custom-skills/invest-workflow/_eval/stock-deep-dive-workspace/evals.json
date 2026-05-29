@@ -1,0 +1,23 @@
+{
+  "skill_name": "stock-deep-dive",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "analyze NVDA",
+      "expected_output": "Full 8-step stock analysis with financials, SEPA, estimates, earnings, sentiment, risk flags, and verdict",
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "is PLTR worth looking at?",
+      "expected_output": "Comprehensive analysis with clear verdict answering whether PLTR is worth looking at",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "tell me about AMZN",
+      "expected_output": "Full stock deep dive report on Amazon with all 8 analysis steps",
+      "files": []
+    }
+  ]
+}

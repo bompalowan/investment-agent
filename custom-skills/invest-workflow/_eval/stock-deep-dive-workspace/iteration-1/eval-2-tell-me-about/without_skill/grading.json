@@ -1,0 +1,59 @@
+{
+  "eval_id": 2,
+  "eval_name": "tell-me-about-amzn",
+  "config": "without_skill",
+  "expectations": [
+    {
+      "text": "Report markdown file created",
+      "passed": true,
+      "evidence": "3946 chars"
+    },
+    {
+      "text": "Company snapshot section present",
+      "passed": true,
+      "evidence": "Found"
+    },
+    {
+      "text": "Financial summary with trends present",
+      "passed": true,
+      "evidence": "Found"
+    },
+    {
+      "text": "Estimates and revisions section present",
+      "passed": true,
+      "evidence": "Found"
+    },
+    {
+      "text": "Earnings beat/miss history present",
+      "passed": true,
+      "evidence": "Found"
+    },
+    {
+      "text": "SEPA technical scorecard present",
+      "passed": false,
+      "evidence": "Not found"
+    },
+    {
+      "text": "Relative strength vs QQQ section",
+      "passed": true,
+      "evidence": "Found"
+    },
+    {
+      "text": "Analyst sentiment section present",
+      "passed": true,
+      "evidence": "Found"
+    },
+    {
+      "text": "Risk flags section present",
+      "passed": false,
+      "evidence": "Not found"
+    },
+    {
+      "text": "Clear verdict (BUY/WATCH/PASS/NEUTRAL) stated",
+      "passed": false,
+      "evidence": "No clear verdict"
+    }
+  ],
+  "pass_count": 7,
+  "total_count": 10
+}

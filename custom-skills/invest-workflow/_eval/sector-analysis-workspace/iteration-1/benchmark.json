@@ -1,0 +1,302 @@
+{
+  "skill_name": "sector-analysis",
+  "iteration": 1,
+  "configs": [
+    {
+      "name": "with_skill",
+      "evals": [
+        {
+          "eval_id": 0,
+          "eval_name": "analyze-semis",
+          "pass_rate": 1.0,
+          "passed": 7,
+          "total": 7,
+          "duration_seconds": 430,
+          "expectations": [
+            {
+              "text": "Report markdown file created in outputs directory",
+              "passed": true,
+              "evidence": "8983 chars"
+            },
+            {
+              "text": "Growth ranking table with composite scores present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Performance vs QQQ benchmark comparison included",
+              "passed": true,
+              "evidence": "QQQ referenced"
+            },
+            {
+              "text": "SEPA quick screen results for top stocks",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Sector leaders shortlist with thesis",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Data date and source explicitly stated",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "At least 10 semiconductor stocks analyzed",
+              "passed": true,
+              "evidence": "9 known semi tickers found"
+            }
+          ]
+        },
+        {
+          "eval_id": 1,
+          "eval_name": "best-sector",
+          "pass_rate": 1.0,
+          "passed": 7,
+          "total": 7,
+          "duration_seconds": 617,
+          "expectations": [
+            {
+              "text": "Report markdown file created in outputs directory",
+              "passed": true,
+              "evidence": "9334 chars"
+            },
+            {
+              "text": "Multiple sectors compared by growth metrics",
+              "passed": true,
+              "evidence": "Found sector names"
+            },
+            {
+              "text": "Sectors ranked or ordered by growth",
+              "passed": true,
+              "evidence": "Found ranking"
+            },
+            {
+              "text": "Revenue growth or EPS growth data included",
+              "passed": true,
+              "evidence": "Found growth data"
+            },
+            {
+              "text": "Clear answer identifying fastest-growing sector",
+              "passed": true,
+              "evidence": "Found clear answer"
+            },
+            {
+              "text": "Data date and source explicitly stated",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "At least 5 sectors compared",
+              "passed": true,
+              "evidence": "10 sectors found"
+            }
+          ]
+        },
+        {
+          "eval_id": 2,
+          "eval_name": "sector-vs-qqq",
+          "pass_rate": 1.0,
+          "passed": 7,
+          "total": 7,
+          "duration_seconds": 1880,
+          "expectations": [
+            {
+              "text": "Report markdown file created in outputs directory",
+              "passed": true,
+              "evidence": "8448 chars"
+            },
+            {
+              "text": "Performance vs QQQ benchmark comparison included",
+              "passed": true,
+              "evidence": "QQQ referenced"
+            },
+            {
+              "text": "Multiple timeframe returns shown (3M/6M/12M or YTD)",
+              "passed": true,
+              "evidence": "Found timeframes"
+            },
+            {
+              "text": "SEPA quick screen results for top stocks",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Sector leaders shortlist identified",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Data date and source explicitly stated",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "At least 10 tech stocks analyzed",
+              "passed": true,
+              "evidence": "29 tickers"
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "mean_pass_rate": 1.0,
+        "stddev_pass_rate": 0.0,
+        "mean_duration_seconds": 975.6666666666666,
+        "stddev_duration_seconds": 644.0012077283361
+      }
+    },
+    {
+      "name": "without_skill",
+      "evals": [
+        {
+          "eval_id": 0,
+          "eval_name": "analyze-semis",
+          "pass_rate": 1.0,
+          "passed": 7,
+          "total": 7,
+          "duration_seconds": 238,
+          "expectations": [
+            {
+              "text": "Report markdown file created in outputs directory",
+              "passed": true,
+              "evidence": "9743 chars"
+            },
+            {
+              "text": "Growth ranking table with composite scores present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Performance vs QQQ benchmark comparison included",
+              "passed": true,
+              "evidence": "QQQ referenced"
+            },
+            {
+              "text": "SEPA quick screen results for top stocks",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Sector leaders shortlist with thesis",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Data date and source explicitly stated",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "At least 10 semiconductor stocks analyzed",
+              "passed": true,
+              "evidence": "12 known semi tickers found"
+            }
+          ]
+        },
+        {
+          "eval_id": 1,
+          "eval_name": "best-sector",
+          "pass_rate": 1.0,
+          "passed": 7,
+          "total": 7,
+          "duration_seconds": 392,
+          "expectations": [
+            {
+              "text": "Report markdown file created in outputs directory",
+              "passed": true,
+              "evidence": "3015 chars"
+            },
+            {
+              "text": "Multiple sectors compared by growth metrics",
+              "passed": true,
+              "evidence": "Found sector names"
+            },
+            {
+              "text": "Sectors ranked or ordered by growth",
+              "passed": true,
+              "evidence": "Found ranking"
+            },
+            {
+              "text": "Revenue growth or EPS growth data included",
+              "passed": true,
+              "evidence": "Found growth data"
+            },
+            {
+              "text": "Clear answer identifying fastest-growing sector",
+              "passed": true,
+              "evidence": "Found clear answer"
+            },
+            {
+              "text": "Data date and source explicitly stated",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "At least 5 sectors compared",
+              "passed": true,
+              "evidence": "10 sectors found"
+            }
+          ]
+        },
+        {
+          "eval_id": 2,
+          "eval_name": "sector-vs-qqq",
+          "pass_rate": 1.0,
+          "passed": 7,
+          "total": 7,
+          "duration_seconds": 456,
+          "expectations": [
+            {
+              "text": "Report markdown file created in outputs directory",
+              "passed": true,
+              "evidence": "7131 chars"
+            },
+            {
+              "text": "Performance vs QQQ benchmark comparison included",
+              "passed": true,
+              "evidence": "QQQ referenced"
+            },
+            {
+              "text": "Multiple timeframe returns shown (3M/6M/12M or YTD)",
+              "passed": true,
+              "evidence": "Found timeframes"
+            },
+            {
+              "text": "SEPA quick screen results for top stocks",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Sector leaders shortlist identified",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Data date and source explicitly stated",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "At least 10 tech stocks analyzed",
+              "passed": true,
+              "evidence": "29 tickers"
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "mean_pass_rate": 1.0,
+        "stddev_pass_rate": 0.0,
+        "mean_duration_seconds": 362.0,
+        "stddev_duration_seconds": 91.49134749617947
+      }
+    }
+  ],
+  "delta": {
+    "pass_rate_delta": 0.0,
+    "duration_delta_seconds": 613.6666666666666
+  }
+}

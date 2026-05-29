@@ -1,0 +1,37 @@
+{
+  "eval_id": 2,
+  "eval_name": "tell-me-about-amzn",
+  "prompt": "",
+  "assertions": [
+    {
+      "text": "Report markdown file created"
+    },
+    {
+      "text": "Company snapshot section present"
+    },
+    {
+      "text": "Financial summary with trends present"
+    },
+    {
+      "text": "Estimates and revisions section present"
+    },
+    {
+      "text": "Earnings beat/miss history present"
+    },
+    {
+      "text": "SEPA technical scorecard present"
+    },
+    {
+      "text": "Relative strength vs QQQ section"
+    },
+    {
+      "text": "Analyst sentiment section present"
+    },
+    {
+      "text": "Risk flags section present"
+    },
+    {
+      "text": "Clear verdict (BUY/WATCH/PASS/NEUTRAL) stated"
+    }
+  ]
+}

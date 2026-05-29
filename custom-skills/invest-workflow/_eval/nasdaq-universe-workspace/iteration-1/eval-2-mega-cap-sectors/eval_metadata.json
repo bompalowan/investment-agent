@@ -1,0 +1,14 @@
+{
+  "eval_id": 2,
+  "eval_name": "mega-cap-sectors",
+  "prompt": "show me which NASDAQ sectors have the most mega-cap stocks and best YTD performance",
+  "assertions": [
+    {"text": "Report markdown file created in outputs directory", "type": "file_exists"},
+    {"text": "Report identifies sectors with most mega-cap stocks", "type": "content_check"},
+    {"text": "Report includes YTD performance by sector", "type": "content_check"},
+    {"text": "Tickers classified into market cap tiers (Mega/Large/Mid/Small/Micro)", "type": "content_check"},
+    {"text": "Data date and source explicitly stated in report", "type": "content_check"},
+    {"text": "Specific mega-cap stocks listed by name/ticker", "type": "content_check"},
+    {"text": "Sectors ranked or compared by performance", "type": "content_check"}
+  ]
+}

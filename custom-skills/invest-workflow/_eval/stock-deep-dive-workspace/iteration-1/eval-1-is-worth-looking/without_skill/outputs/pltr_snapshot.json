@@ -1,0 +1,65 @@
+{
+  "generated_at_utc": "2026-05-29T14:38:38.858068+00:00",
+  "ticker": "PLTR",
+  "data_date": "2026-05-29",
+  "source": "Yahoo Finance via yfinance",
+  "company": "Palantir Technologies Inc.",
+  "sector": "Technology",
+  "industry": "Software - Infrastructure",
+  "exchange": "NMS",
+  "price": 157.60009765625,
+  "market_cap": 377576882176,
+  "trailing_pe": 176.96642,
+  "forward_pe": 75.930016,
+  "price_to_sales": 72.31619,
+  "enterprise_to_ebitda": 166.442,
+  "revenue_growth": 0.847,
+  "earnings_growth": 3.25,
+  "free_cash_flow": 1752997120,
+  "short_percent_float": 0.033099998,
+  "sepa_score": 3,
+  "sepa_checks": [
+    {
+      "name": "Price > 150-day MA",
+      "passed": false
+    },
+    {
+      "name": "Price > 200-day MA",
+      "passed": false
+    },
+    {
+      "name": "150-day MA > 200-day MA",
+      "passed": false
+    },
+    {
+      "name": "200-day MA rising vs 1 month ago",
+      "passed": false
+    },
+    {
+      "name": "50-day MA > 150-day and 200-day",
+      "passed": false
+    },
+    {
+      "name": "Price > 50-day MA",
+      "passed": true
+    },
+    {
+      "name": "Price at least 30% above 52-week low",
+      "passed": true
+    },
+    {
+      "name": "Price within 25% of 52-week high",
+      "passed": true
+    }
+  ],
+  "relative_returns": {
+    "pltr_3m": 0.085624437859666,
+    "qqq_3m": 0.21505939459720214,
+    "pltr_6m": -0.049284589525513955,
+    "qqq_6m": 0.20438473841749927,
+    "pltr_12m": 0.28842460799089253,
+    "qqq_12m": null
+  },
+  "verdict": "\ud83d\udfe1 WATCH",
+  "verdict_text": "Yes \u2014 worth researching, but the setup looks better on fundamentals than on valuation/technicals today."
+}

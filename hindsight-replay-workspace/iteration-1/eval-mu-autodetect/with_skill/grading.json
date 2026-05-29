@@ -1,0 +1,56 @@
+{
+  "eval_name": "eval-mu-autodetect",
+  "pass_rate": 1.0,
+  "expectations": [
+    {
+      "text": "Report file exists",
+      "passed": true,
+      "evidence": "File exists at with_skill/outputs/hindsight-MU-2026-05-29.md"
+    },
+    {
+      "text": "Has SEPA scorecard table",
+      "passed": true,
+      "evidence": "Found SEPA scorecard"
+    },
+    {
+      "text": "Has sentiment divergence analysis",
+      "passed": true,
+      "evidence": "Found sentiment divergence section"
+    },
+    {
+      "text": "Has narrative sections (Moment, Crowd, Data)",
+      "passed": true,
+      "evidence": "Moment:True, Crowd:True, Data:True"
+    },
+    {
+      "text": "Has Framework section",
+      "passed": true,
+      "evidence": "Found Framework section"
+    },
+    {
+      "text": "Has numbered checklist with thresholds",
+      "passed": true,
+      "evidence": "Found checklist"
+    },
+    {
+      "text": "Has Master Checklist (auto-detect)",
+      "passed": true,
+      "evidence": "Found Master Checklist"
+    },
+    {
+      "text": "Narrative uses present tense",
+      "passed": true,
+      "evidence": "Found 3/6 present-tense markers"
+    },
+    {
+      "text": "No future data in narrative",
+      "passed": true,
+      "evidence": "No future-data leakage found"
+    },
+    {
+      "text": "Data source attribution present",
+      "passed": true,
+      "evidence": "Found source attribution"
+    }
+  ]
+}

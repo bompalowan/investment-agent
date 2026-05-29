@@ -1,0 +1,35 @@
+{
+  "eval_id": 0,
+  "eval_name": "analyze-semis",
+  "prompt": "analyze NASDAQ semiconductor stocks",
+  "assertions": [
+    {
+      "text": "Report markdown file created in outputs directory",
+      "type": "file_exists"
+    },
+    {
+      "text": "Growth ranking table with composite scores present",
+      "type": "content_check"
+    },
+    {
+      "text": "Performance vs QQQ benchmark comparison included",
+      "type": "content_check"
+    },
+    {
+      "text": "SEPA quick screen results for top stocks",
+      "type": "content_check"
+    },
+    {
+      "text": "Sector leaders shortlist with thesis",
+      "type": "content_check"
+    },
+    {
+      "text": "Data date and source explicitly stated",
+      "type": "content_check"
+    },
+    {
+      "text": "At least 10 semiconductor stocks analyzed",
+      "type": "content_check"
+    }
+  ]
+}

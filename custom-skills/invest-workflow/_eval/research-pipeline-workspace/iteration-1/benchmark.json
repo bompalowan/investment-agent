@@ -1,0 +1,56 @@
+{
+  "configs": [
+    {
+      "name": "with_skill",
+      "runs": [
+        {
+          "eval": "eval-0-sector-focus",
+          "pass_rate": 100.0,
+          "duration": 670
+        },
+        {
+          "eval": "eval-1-stock-focus",
+          "pass_rate": 100.0,
+          "duration": 637
+        },
+        {
+          "eval": "eval-2-watchlist",
+          "pass_rate": 100.0,
+          "duration": 522
+        }
+      ],
+      "mean_pass_rate": 100.0,
+      "stddev_pass_rate": 0.0,
+      "mean_duration": 609.6666666666666,
+      "stddev_duration": 63.436757658491835
+    },
+    {
+      "name": "without_skill",
+      "runs": [
+        {
+          "eval": "eval-0-sector-focus",
+          "pass_rate": 100.0,
+          "duration": 455
+        },
+        {
+          "eval": "eval-1-stock-focus",
+          "pass_rate": 85.71428571428571,
+          "duration": 395
+        },
+        {
+          "eval": "eval-2-watchlist",
+          "pass_rate": 100.0,
+          "duration": 445
+        }
+      ],
+      "mean_pass_rate": 95.23809523809524,
+      "stddev_pass_rate": 6.734350297014741,
+      "mean_duration": 431.6666666666667,
+      "stddev_duration": 26.246692913372705
+    }
+  ],
+  "delta": {
+    "pass_rate": 4.8,
+    "duration": 178.0
+  }
+}

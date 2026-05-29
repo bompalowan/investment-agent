@@ -1,0 +1,26 @@
+{
+  "skill_name": "sector-analysis",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "analyze NASDAQ semiconductor stocks",
+      "expected_output": "Sector analysis of NASDAQ semiconductors with growth ranking, SEPA screen, sector leaders shortlist, and report",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 1,
+      "prompt": "which NASDAQ sector is growing fastest right now?",
+      "expected_output": "Multi-sector comparison showing growth metrics, ranking sectors by revenue/EPS growth, recommending top sectors",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 2,
+      "prompt": "compare tech stocks vs QQQ over the last year and show me the leaders",
+      "expected_output": "Tech sector performance vs QQQ benchmark across timeframes, with top-performing tech stocks identified",
+      "files": [],
+      "assertions": []
+    }
+  ]
+}

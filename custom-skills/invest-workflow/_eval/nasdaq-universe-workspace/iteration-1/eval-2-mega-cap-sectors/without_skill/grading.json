@@ -1,0 +1,49 @@
+{
+  "eval_id": 2,
+  "eval_name": "mega-cap-sectors",
+  "config": "without_skill",
+  "expectations": [
+    {
+      "text": "Report markdown file created in outputs directory",
+      "passed": true,
+      "evidence": "Found 4609 chars of markdown"
+    },
+    {
+      "text": "Report contains a sector \u00d7 market cap matrix table",
+      "passed": true,
+      "evidence": "Found matrix table header"
+    },
+    {
+      "text": "Report contains sector metrics (avg P/E, median MCap, or avg YTD)",
+      "passed": false,
+      "evidence": "No sector metrics found"
+    },
+    {
+      "text": "Tickers classified into market cap tiers (Mega/Large/Mid/Small/Micro)",
+      "passed": true,
+      "evidence": "Found market cap tier references"
+    },
+    {
+      "text": "Data date and source explicitly stated in report",
+      "passed": true,
+      "evidence": "Found data source/date reference"
+    },
+    {
+      "text": "At least 50 tickers enriched with sector/industry data",
+      "passed": true,
+      "evidence": "Found 42 unique uppercase tokens (proxy for tickers)"
+    },
+    {
+      "text": "Specific mega-cap stocks listed by name/ticker",
+      "passed": true,
+      "evidence": "Found mega-cap references"
+    },
+    {
+      "text": "Sectors ranked or compared by performance",
+      "passed": true,
+      "evidence": "Found ranking/comparison"
+    }
+  ],
+  "pass_count": 7,
+  "total_count": 8
+}

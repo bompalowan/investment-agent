@@ -1,0 +1,136 @@
+{
+  "ticker": "NVDA",
+  "analysis_date": "2026-05-29",
+  "verdict": "\ud83d\udfe1 WATCH",
+  "summary": "\ud83d\udfe1 WATCH at $214.70 \u2014 elite AI-driven earnings growth and rising analyst estimates remain intact, but price is still below a fresh volume-confirmed breakout trigger.",
+  "snapshot": {
+    "name": "NVIDIA Corporation",
+    "sector": "Technology",
+    "industry": "Semiconductors",
+    "market_cap": 5200733011968,
+    "price": 214.6999969482422,
+    "fifty_two_week_high": 235.74000549316406,
+    "fifty_two_week_low": 135.1300048828125,
+    "beta": 2.244,
+    "shares_outstanding": 24221000000,
+    "average_volume": 164380275,
+    "ytd_return": 0.13688106968107405
+  },
+  "sepa": {
+    "score": 8,
+    "stage": 2,
+    "pattern": "None",
+    "pivot": null,
+    "conditions": {
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true,
+      "8": true
+    }
+  },
+  "financials": [
+    {
+      "label": "FY2024",
+      "revenue": 60922000000.0,
+      "ebitda": 35583000000.0,
+      "eps": 1.19,
+      "fcf": 27021000000.0,
+      "gross_margin": 0.7271757329043695,
+      "operating_margin": 0.5412166376678376,
+      "net_margin": 0.4884934834706674,
+      "de_ratio": 0.25724789427148775
+    },
+    {
+      "label": "FY2025",
+      "revenue": 130497000000.0,
+      "ebitda": 86137000000.0,
+      "eps": 2.94,
+      "fcf": 60853000000.0,
+      "gross_margin": 0.7498869705816992,
+      "operating_margin": 0.6241752683969747,
+      "net_margin": 0.5584802715771244,
+      "de_ratio": 0.12583357494926065
+    },
+    {
+      "label": "FY2026",
+      "revenue": 215938000000.0,
+      "ebitda": 144552000000.0,
+      "eps": 4.9,
+      "fcf": 96676000000.0,
+      "gross_margin": 0.7106808435754708,
+      "operating_margin": 0.6038168363141272,
+      "net_margin": 0.5560253406070261,
+      "de_ratio": 0.07018748450344262
+    },
+    {
+      "label": "TTM",
+      "revenue": 253491000000.0,
+      "ebitda": 192970000000.0,
+      "eps": 6.53,
+      "fcf": 119076000000.0,
+      "gross_margin": 0.741454331711974,
+      "operating_margin": 0.6402002437956377,
+      "net_margin": 0.629659435640713,
+      "de_ratio": 0.08146580030897752
+    }
+  ],
+  "estimates": {
+    "current_fy": {
+      "eps_consensus": 8.9427,
+      "revenue_consensus": 391486764200.0,
+      "analysts": 49,
+      "rev30": 0.07233433299718084,
+      "rev90": 0.13809270491573788,
+      "eps_spread": 0.17779865141400247,
+      "up30": 40,
+      "down30": 2
+    },
+    "next_fy": {
+      "eps_consensus": 12.6575,
+      "revenue_consensus": 547672763019.0,
+      "analysts": 54,
+      "rev30": 0.12730258734090194,
+      "rev90": 0.25379754797515286,
+      "eps_spread": 0.5016788465336757,
+      "up30": 40,
+      "down30": 1
+    }
+  },
+  "relative_strength": {
+    "3M": {
+      "stock": 0.17656730586957492,
+      "benchmark": 0.21118580676982424,
+      "relative": -0.034618500900249316
+    },
+    "6M": {
+      "stock": 0.19105738095481972,
+      "benchmark": 0.19900041732080043,
+      "relative": -0.007943036365980705
+    },
+    "12M": {
+      "stock": 0.5424958199754526,
+      "benchmark": 0.41655611359373723,
+      "relative": 0.12593970638171537
+    }
+  },
+  "analyst_targets": {
+    "current": 214.515,
+    "high": 500.0,
+    "low": 180.0,
+    "mean": 296.81033,
+    "median": 285.0
+  },
+  "risk_flags": [
+    "Valuation remains rich even after the pullback: trailing P/E 32.88, EV/EBITDA 31.08, P/S 20.51.",
+    "Insider tape is one-way: 100 reported sales vs 0 purchases in the available log, with sale value around $3.02B.",
+    "The chart needs a fresh setup: current price sits 9.2% below the recent pivot candidate at $236.54.",
+    "AI capex concentration cuts both ways; consensus still expects FY revenue of $391.49B and next-FY revenue of $547.67B, so any hyperscaler spending slowdown would matter quickly.",
+    "Short interest is low at 1.3%, so there is little squeeze support if momentum fades.",
+    "Top institutional holder is Blackrock Inc. at 8.0%; no single-holder concentration flag above 15% is visible."
+  ],
+  "source": "Yahoo Finance via yfinance"
+}

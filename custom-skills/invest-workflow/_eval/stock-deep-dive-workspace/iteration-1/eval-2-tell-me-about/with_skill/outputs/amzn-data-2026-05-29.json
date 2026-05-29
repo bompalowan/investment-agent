@@ -1,0 +1,140 @@
+{
+  "ticker": "AMZN",
+  "report_date": "2026-05-29",
+  "price_date": "2026-05-29",
+  "snapshot": {
+    "name": "Amazon.com, Inc.",
+    "sector": "Consumer Cyclical",
+    "industry": "Internet Retail",
+    "market_cap": 2917758402560.0,
+    "price": 271.24,
+    "52w_high": 278.56,
+    "52w_low": 196.0,
+    "beta": 1.468,
+    "avg_volume": 44730654.0,
+    "forward_pe": 27.504414,
+    "trailing_pe": 31.321016,
+    "ev_ebitda": 19.504,
+    "ps_ttm": 3.928181,
+    "dividend_yield": null,
+    "short_pct_float": 0.0106,
+    "current_ratio": 1.177
+  },
+  "ytd_return_pct": 17.509304542467707,
+  "financial_rows": {
+    "FY-2": {
+      "Revenue": 637959000000.0,
+      "EBITDA": 123815000000.0,
+      "EPS": 5.53,
+      "FCF": 32878000000.0,
+      "Gross Margin": 0.48854393464156787,
+      "Operating Margin": 0.1075194487420038,
+      "Net Margin": 0.09287117197186653,
+      "Debt/Equity": 0.45774032241144175
+    },
+    "FY-1": {
+      "Revenue": 716924000000.0,
+      "EBITDA": 165341000000.0,
+      "EPS": 7.17,
+      "FCF": 7695000000.0,
+      "Gross Margin": 0.5028566486824266,
+      "Operating Margin": 0.11155296795755199,
+      "Net Margin": 0.10833784334183261,
+      "Debt/Equity": 0.37217228418863196
+    },
+    "FY0 (TTM)": {
+      "Revenue": 742776000000.0,
+      "EBITDA": 188438000000.0,
+      "EPS": 8.36,
+      "FCF": -2472000000.0,
+      "Gross Margin": 0.5060408521546199,
+      "Operating Margin": 0.11500371579049404,
+      "Net Margin": 0.12224142944844744,
+      "Debt/Equity": 0.47495214000914204
+    }
+  },
+  "estimates": {
+    "current_fy": {
+      "eps": 8.64623,
+      "rev": 823047483910.0,
+      "analysts": 58,
+      "rev30d_pct": 11.658627614306273,
+      "spread_low": 7.56,
+      "spread_high": 9.93,
+      "growth": 20.59
+    },
+    "next_fy": {
+      "eps": 9.85907,
+      "rev": 929338976120.0,
+      "analysts": 56,
+      "rev30d_pct": 3.312927280119693,
+      "spread_low": 7.75,
+      "spread_high": 11.41,
+      "growth": 14.029999000000002
+    }
+  },
+  "earnings_mode": "NEUTRAL",
+  "beat_rows": [
+    {
+      "quarter": "2025-06-30",
+      "eps_est": 1.33192,
+      "eps_actual": 1.68,
+      "eps_surprise": 26.13,
+      "rev_est": null,
+      "rev_actual": 167702000000.0,
+      "rev_surprise": null
+    },
+    {
+      "quarter": "2025-09-30",
+      "eps_est": 1.55757,
+      "eps_actual": 1.95,
+      "eps_surprise": 25.2,
+      "rev_est": null,
+      "rev_actual": 180169000000.0,
+      "rev_surprise": null
+    },
+    {
+      "quarter": "2025-12-31",
+      "eps_est": 1.95962,
+      "eps_actual": 1.95,
+      "eps_surprise": -0.49,
+      "rev_est": null,
+      "rev_actual": 213386000000.0,
+      "rev_surprise": null
+    },
+    {
+      "quarter": "2026-03-31",
+      "eps_est": 1.65303,
+      "eps_actual": 2.78,
+      "eps_surprise": 68.17999999999999,
+      "rev_est": null,
+      "rev_actual": 181519000000.0,
+      "rev_surprise": null
+    }
+  ],
+  "technicals": {
+    "price": 271.24,
+    "ma50": 246.6816000366211,
+    "ma150": 233.58153340657552,
+    "ma200": 231.52354995727538,
+    "ma200_1m": 226.95855003356934,
+    "stock_12m_pct": 31.86193206537764,
+    "qqq_12m_pct": 41.83448018573151,
+    "relative_pct": -9.972548120353867,
+    "conditions": {
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true,
+      "8": false
+    },
+    "stage": 2,
+    "pattern": "Flat Base",
+    "pivot": 278.55999755859375,
+    "volume_ratio": 0.27812914732018734
+  },
+  "verdict": "\ud83d\udfe1 WATCH"
+}

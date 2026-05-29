@@ -1,0 +1,385 @@
+{
+  "skill_name": "hindsight-replay",
+  "iteration": 1,
+  "configurations": [
+    {
+      "name": "with_skill",
+      "label": "Hindsight Replay Skill"
+    },
+    {
+      "name": "without_skill",
+      "label": "Baseline (No Skill)"
+    }
+  ],
+  "evals": [
+    {
+      "name": "eval-mu-autodetect",
+      "results": {
+        "with_skill": {
+          "pass_rate": 1.0,
+          "assertions_passed": 10,
+          "assertions_total": 10,
+          "duration_seconds": 674,
+          "expectations": [
+            {
+              "text": "Report file exists",
+              "passed": true,
+              "evidence": "File exists at with_skill/outputs/hindsight-MU-2026-05-29.md"
+            },
+            {
+              "text": "Has SEPA scorecard table",
+              "passed": true,
+              "evidence": "Found SEPA scorecard"
+            },
+            {
+              "text": "Has sentiment divergence analysis",
+              "passed": true,
+              "evidence": "Found sentiment divergence section"
+            },
+            {
+              "text": "Has narrative sections (Moment, Crowd, Data)",
+              "passed": true,
+              "evidence": "Moment:True, Crowd:True, Data:True"
+            },
+            {
+              "text": "Has Framework section",
+              "passed": true,
+              "evidence": "Found Framework section"
+            },
+            {
+              "text": "Has numbered checklist with thresholds",
+              "passed": true,
+              "evidence": "Found checklist"
+            },
+            {
+              "text": "Has Master Checklist (auto-detect)",
+              "passed": true,
+              "evidence": "Found Master Checklist"
+            },
+            {
+              "text": "Narrative uses present tense",
+              "passed": true,
+              "evidence": "Found 3/6 present-tense markers"
+            },
+            {
+              "text": "No future data in narrative",
+              "passed": true,
+              "evidence": "No future-data leakage found"
+            },
+            {
+              "text": "Data source attribution present",
+              "passed": true,
+              "evidence": "Found source attribution"
+            }
+          ]
+        },
+        "without_skill": {
+          "pass_rate": 0.5,
+          "assertions_passed": 5,
+          "assertions_total": 10,
+          "duration_seconds": 460,
+          "expectations": [
+            {
+              "text": "Report file exists",
+              "passed": true,
+              "evidence": "File exists"
+            },
+            {
+              "text": "Has SEPA scorecard table",
+              "passed": false,
+              "evidence": "False"
+            },
+            {
+              "text": "Has sentiment divergence analysis",
+              "passed": true,
+              "evidence": "True"
+            },
+            {
+              "text": "Has narrative sections",
+              "passed": false,
+              "evidence": "M:False,C:True,D:False"
+            },
+            {
+              "text": "Has Framework section",
+              "passed": false,
+              "evidence": "False"
+            },
+            {
+              "text": "Has checklist",
+              "passed": true,
+              "evidence": "True"
+            },
+            {
+              "text": "Has Master Checklist",
+              "passed": true,
+              "evidence": "True"
+            },
+            {
+              "text": "Present tense narrative",
+              "passed": false,
+              "evidence": "1/6"
+            },
+            {
+              "text": "No future data",
+              "passed": false,
+              "evidence": "1 markers"
+            },
+            {
+              "text": "Data source attribution",
+              "passed": true,
+              "evidence": "True"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "eval-nvda-2yr-lookback",
+      "results": {
+        "with_skill": {
+          "pass_rate": 1.0,
+          "assertions_passed": 10,
+          "assertions_total": 10,
+          "duration_seconds": 638,
+          "expectations": [
+            {
+              "text": "Report file exists",
+              "passed": true,
+              "evidence": "File exists at with_skill/outputs/hindsight-NVDA-2026-05-29.md"
+            },
+            {
+              "text": "Has SEPA scorecard table",
+              "passed": true,
+              "evidence": "Found SEPA scorecard"
+            },
+            {
+              "text": "Has sentiment divergence analysis",
+              "passed": true,
+              "evidence": "Found sentiment divergence section"
+            },
+            {
+              "text": "Has narrative sections (Moment, Crowd, Data)",
+              "passed": true,
+              "evidence": "Moment:True, Crowd:True, Data:True"
+            },
+            {
+              "text": "Has Framework section",
+              "passed": true,
+              "evidence": "Found Framework section"
+            },
+            {
+              "text": "Has numbered checklist with thresholds",
+              "passed": true,
+              "evidence": "Found checklist"
+            },
+            {
+              "text": "Has Master Checklist (auto-detect)",
+              "passed": true,
+              "evidence": "Found Master Checklist"
+            },
+            {
+              "text": "Narrative uses present tense",
+              "passed": true,
+              "evidence": "Found 5/6 present-tense markers"
+            },
+            {
+              "text": "No future data in narrative",
+              "passed": true,
+              "evidence": "No future-data leakage found"
+            },
+            {
+              "text": "Data source attribution present",
+              "passed": true,
+              "evidence": "Found source attribution"
+            }
+          ]
+        },
+        "without_skill": {
+          "pass_rate": 0.3,
+          "assertions_passed": 3,
+          "assertions_total": 10,
+          "duration_seconds": 287,
+          "expectations": [
+            {
+              "text": "Report file exists",
+              "passed": true,
+              "evidence": "File exists"
+            },
+            {
+              "text": "Has SEPA scorecard table",
+              "passed": false,
+              "evidence": "False"
+            },
+            {
+              "text": "Has sentiment divergence analysis",
+              "passed": false,
+              "evidence": "False"
+            },
+            {
+              "text": "Has narrative sections",
+              "passed": false,
+              "evidence": "M:False,C:False,D:False"
+            },
+            {
+              "text": "Has Framework section",
+              "passed": false,
+              "evidence": "False"
+            },
+            {
+              "text": "Has checklist",
+              "passed": false,
+              "evidence": "False"
+            },
+            {
+              "text": "Has Master Checklist",
+              "passed": false,
+              "evidence": "False"
+            },
+            {
+              "text": "Present tense narrative",
+              "passed": false,
+              "evidence": "1/6"
+            },
+            {
+              "text": "No future data",
+              "passed": true,
+              "evidence": "0 markers"
+            },
+            {
+              "text": "Data source attribution",
+              "passed": true,
+              "evidence": "True"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "eval-aapl-manual-date",
+      "results": {
+        "with_skill": {
+          "pass_rate": 1.0,
+          "assertions_passed": 9,
+          "assertions_total": 9,
+          "duration_seconds": 354,
+          "expectations": [
+            {
+              "text": "Report file exists",
+              "passed": true,
+              "evidence": "File exists at with_skill/outputs/hindsight-AAPL-2026-05-29.md"
+            },
+            {
+              "text": "Has SEPA scorecard table",
+              "passed": true,
+              "evidence": "Found SEPA scorecard"
+            },
+            {
+              "text": "Has sentiment divergence analysis",
+              "passed": true,
+              "evidence": "Found sentiment divergence section"
+            },
+            {
+              "text": "Has narrative sections (Moment, Crowd, Data)",
+              "passed": true,
+              "evidence": "Moment:True, Crowd:True, Data:True"
+            },
+            {
+              "text": "Has Framework section",
+              "passed": true,
+              "evidence": "Found Framework section"
+            },
+            {
+              "text": "Has numbered checklist with thresholds",
+              "passed": true,
+              "evidence": "Found checklist"
+            },
+            {
+              "text": "Narrative uses present tense",
+              "passed": true,
+              "evidence": "Found 4/6 present-tense markers"
+            },
+            {
+              "text": "No future data in narrative",
+              "passed": true,
+              "evidence": "No future-data leakage found"
+            },
+            {
+              "text": "Data source attribution present",
+              "passed": true,
+              "evidence": "Found source attribution"
+            }
+          ]
+        },
+        "without_skill": {
+          "pass_rate": 0.3333333333333333,
+          "assertions_passed": 3,
+          "assertions_total": 9,
+          "duration_seconds": 241,
+          "expectations": [
+            {
+              "text": "Report file exists",
+              "passed": true,
+              "evidence": "File exists"
+            },
+            {
+              "text": "Has SEPA scorecard table",
+              "passed": false,
+              "evidence": "False"
+            },
+            {
+              "text": "Has sentiment divergence analysis",
+              "passed": false,
+              "evidence": "False"
+            },
+            {
+              "text": "Has narrative sections",
+              "passed": false,
+              "evidence": "M:False,C:False,D:False"
+            },
+            {
+              "text": "Has Framework section",
+              "passed": false,
+              "evidence": "False"
+            },
+            {
+              "text": "Has checklist",
+              "passed": true,
+              "evidence": "True"
+            },
+            {
+              "text": "Present tense narrative",
+              "passed": false,
+              "evidence": "1/6"
+            },
+            {
+              "text": "No future data",
+              "passed": false,
+              "evidence": "1 markers"
+            },
+            {
+              "text": "Data source attribution",
+              "passed": true,
+              "evidence": "True"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "with_skill_aggregate": {
+    "mean_pass_rate": 1.0,
+    "stddev_pass_rate": 0.0,
+    "mean_duration": 555.3333333333334,
+    "stddev_duration": 175.2864322568445
+  },
+  "without_skill_aggregate": {
+    "mean_pass_rate": 0.37777777777777777,
+    "stddev_pass_rate": 0.10715167512214395,
+    "mean_duration": 329.3333333333333,
+    "stddev_duration": 115.47438388375724
+  },
+  "delta": {
+    "pass_rate_improvement": 0.6222222222222222,
+    "duration_increase": 226.00000000000006
+  }
+}

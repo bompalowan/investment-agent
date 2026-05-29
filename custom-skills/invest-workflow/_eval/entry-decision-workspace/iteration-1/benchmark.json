@@ -1,0 +1,362 @@
+{
+  "skill_name": "entry-decision",
+  "iteration": 1,
+  "configs": [
+    {
+      "name": "with_skill",
+      "evals": [
+        {
+          "eval_id": 0,
+          "eval_name": "fair-value-msft",
+          "pass_rate": 1.0,
+          "passed": 9,
+          "total": 9,
+          "duration_seconds": 449,
+          "expectations": [
+            {
+              "text": "Report markdown file created",
+              "passed": true,
+              "evidence": "5721 chars"
+            },
+            {
+              "text": "DCF valuation with WACC and FCFF",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Relative valuation with peer comps",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Blended fair value stated",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "5x5 sensitivity matrix (WACC \u00d7 terminal g)",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Bull/Base/Bear scenarios present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Entry plan with stop loss and sizing",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Clear verdict (BUY/WATCH/PASS) stated",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Data date and source stated",
+              "passed": true,
+              "evidence": "Found"
+            }
+          ]
+        },
+        {
+          "eval_id": 1,
+          "eval_name": "should-buy-amd",
+          "pass_rate": 1.0,
+          "passed": 9,
+          "total": 9,
+          "duration_seconds": 515,
+          "expectations": [
+            {
+              "text": "Report markdown file created",
+              "passed": true,
+              "evidence": "6192 chars"
+            },
+            {
+              "text": "DCF valuation with WACC and FCFF",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Relative valuation with peer comps",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Blended fair value stated",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "5x5 sensitivity matrix (WACC \u00d7 terminal g)",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Bull/Base/Bear scenarios present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Entry plan with stop loss and sizing",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Clear verdict (BUY/WATCH/PASS) stated",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Data date and source stated",
+              "passed": true,
+              "evidence": "Found"
+            }
+          ]
+        },
+        {
+          "eval_id": 2,
+          "eval_name": "dcf-googl",
+          "pass_rate": 1.0,
+          "passed": 9,
+          "total": 9,
+          "duration_seconds": 556,
+          "expectations": [
+            {
+              "text": "Report markdown file created",
+              "passed": true,
+              "evidence": "6319 chars"
+            },
+            {
+              "text": "DCF valuation with WACC and FCFF",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Relative valuation with peer comps",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Blended fair value stated",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "5x5 sensitivity matrix (WACC \u00d7 terminal g)",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Bull/Base/Bear scenarios present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Entry plan with stop loss and sizing",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Clear verdict (BUY/WATCH/PASS) stated",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Data date and source stated",
+              "passed": true,
+              "evidence": "Found"
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "mean_pass_rate": 1.0,
+        "stddev_pass_rate": 0.0,
+        "mean_duration_seconds": 506.6666666666667,
+        "stddev_duration_seconds": 44.078213313255894
+      }
+    },
+    {
+      "name": "without_skill",
+      "evals": [
+        {
+          "eval_id": 0,
+          "eval_name": "fair-value-msft",
+          "pass_rate": 1.0,
+          "passed": 9,
+          "total": 9,
+          "duration_seconds": 319,
+          "expectations": [
+            {
+              "text": "Report markdown file created",
+              "passed": true,
+              "evidence": "6119 chars"
+            },
+            {
+              "text": "DCF valuation with WACC and FCFF",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Relative valuation with peer comps",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Blended fair value stated",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "5x5 sensitivity matrix (WACC \u00d7 terminal g)",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Bull/Base/Bear scenarios present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Entry plan with stop loss and sizing",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Clear verdict (BUY/WATCH/PASS) stated",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Data date and source stated",
+              "passed": true,
+              "evidence": "Found"
+            }
+          ]
+        },
+        {
+          "eval_id": 1,
+          "eval_name": "should-buy-amd",
+          "pass_rate": 1.0,
+          "passed": 9,
+          "total": 9,
+          "duration_seconds": 285,
+          "expectations": [
+            {
+              "text": "Report markdown file created",
+              "passed": true,
+              "evidence": "5924 chars"
+            },
+            {
+              "text": "DCF valuation with WACC and FCFF",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Relative valuation with peer comps",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Blended fair value stated",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "5x5 sensitivity matrix (WACC \u00d7 terminal g)",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Bull/Base/Bear scenarios present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Entry plan with stop loss and sizing",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Clear verdict (BUY/WATCH/PASS) stated",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Data date and source stated",
+              "passed": true,
+              "evidence": "Found"
+            }
+          ]
+        },
+        {
+          "eval_id": 2,
+          "eval_name": "dcf-googl",
+          "pass_rate": 0.7777777777777778,
+          "passed": 7,
+          "total": 9,
+          "duration_seconds": 442,
+          "expectations": [
+            {
+              "text": "Report markdown file created",
+              "passed": true,
+              "evidence": "5646 chars"
+            },
+            {
+              "text": "DCF valuation with WACC and FCFF",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Relative valuation with peer comps",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Blended fair value stated",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "5x5 sensitivity matrix (WACC \u00d7 terminal g)",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Bull/Base/Bear scenarios present",
+              "passed": true,
+              "evidence": "Found"
+            },
+            {
+              "text": "Entry plan with stop loss and sizing",
+              "passed": false,
+              "evidence": "Not found"
+            },
+            {
+              "text": "Clear verdict (BUY/WATCH/PASS) stated",
+              "passed": false,
+              "evidence": "Not found"
+            },
+            {
+              "text": "Data date and source stated",
+              "passed": true,
+              "evidence": "Found"
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "mean_pass_rate": 0.9259259259259259,
+        "stddev_pass_rate": 0.10475656017578482,
+        "mean_duration_seconds": 348.6666666666667,
+        "stddev_duration_seconds": 67.44050876307371
+      }
+    }
+  ],
+  "delta": {
+    "pass_rate_delta": 0.07407407407407407,
+    "duration_delta_seconds": 158.0
+  }
+}

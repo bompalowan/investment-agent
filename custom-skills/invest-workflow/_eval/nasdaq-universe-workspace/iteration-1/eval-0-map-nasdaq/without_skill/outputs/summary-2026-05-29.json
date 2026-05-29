@@ -1,0 +1,12 @@
+{
+  "data_date": "2026-05-29",
+  "source": "Yahoo Finance via yfinance",
+  "scan_started_utc": "2026-05-29T04:23:36.254484+00:00",
+  "scan_finished_utc": "2026-05-29T04:24:00.595479+00:00",
+  "unique_symbols": 4262,
+  "sector_count": 12,
+  "unknown_sector_count": 296,
+  "market_cap_available": 3375,
+  "performance_available": 3859,
+  "notes": "Sector classification comes from Yahoo screener filters. Industry fields were not present in screener payloads, and 52-week change is used where YTD return is absent."
+}
