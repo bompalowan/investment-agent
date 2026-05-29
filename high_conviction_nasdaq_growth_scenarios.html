@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>High Conviction — The Compounding Machine</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: #f5f0eb;
+      color: #475569;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: rgba(79, 70, 229, 0.15);
+      color: #1e1b4b;
+    }
+
+    .grain {
+      position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0.012;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── OPENING ── */
+    .opening {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      padding: 80px 0;
+    }
+
+    .opening::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -300px;
+      width: 800px; height: 800px;
+      background: radial-gradient(circle, rgba(79, 70, 229, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .opening-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #4f46e5;
+      margin-bottom: 28px;
+      font-weight: 500;
+    }
+
+    .opening h1 {
+      font-size: clamp(38px, 6vw, 72px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      color: #0f172a;
+      margin-bottom: 36px;
+    }
+
+    .opening h1 .accent {
+      background: linear-gradient(135deg, #6366f1, #4f46e5, #4338ca);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .opening-text {
+      font-size: 19px;
+      max-width: 680px;
+      color: #64748b;
+      line-height: 1.85;
+      font-weight: 400;
+    }
+
+    .opening-text strong {
+      color: #1e293b;
+      font-weight: 600;
+    }
+
+    .capital-block {
+      margin-top: 48px;
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      padding: 20px 28px;
+      background: rgba(79, 70, 229, 0.04);
+      border: 1px solid rgba(79, 70, 229, 0.12);
+      border-radius: 12px;
+    }
+
+    .capital-block .label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #4f46e5;
+    }
+
+    .capital-block .amount {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0f172a;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .capital-block .sub {
+      font-size: 15px;
+      color: #94a3b8;
+    }
+
+    /* ── MANIFESTO ── */
+    .manifesto {
+      padding: 100px 0;
+      border-top: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .manifesto-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .manifesto-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #4f46e5;
+      position: sticky;
+      top: 40px;
+    }
+
+    .manifesto-content p {
+      font-size: 18px;
+      color: #64748b;
+      margin-bottom: 28px;
+      line-height: 1.9;
+    }
+
+    .manifesto-content p strong {
+      color: #1e293b;
+      font-weight: 600;
+    }
+
+    .manifesto-content .callout {
+      font-size: 24px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.5;
+      padding: 32px 0;
+      border-left: 3px solid #4f46e5;
+      padding-left: 28px;
+      margin: 40px 0;
+    }
+
+    /* ── PRINCIPLES ── */
+    .principles {
+      padding: 80px 0;
+      border-top: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      background: rgba(0,0,0,0.04);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .principle {
+      background: #fdfcfa;
+      padding: 36px 28px;
+      transition: background 0.3s ease;
+    }
+
+    .principle:hover {
+      background: #f7f4f0;
+    }
+
+    .principle .num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: #4f46e5;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+
+    .principle h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .principle p {
+      font-size: 15px;
+      color: #94a3b8;
+      line-height: 1.7;
+    }
+
+    /* ── TIME MACHINE ── */
+    .timemachine {
+      padding: 120px 0;
+      border-top: 1px solid rgba(0,0,0,0.06);
+      position: relative;
+    }
+
+    .timemachine::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .tm-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .tm-header .label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #ef4444;
+      margin-bottom: 24px;
+    }
+
+    .tm-header h2 {
+      font-size: clamp(28px, 4.5vw, 48px);
+      font-weight: 900;
+      color: #0f172a;
+      letter-spacing: -1.5px;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .tm-header h2 .ghost {
+      color: #e2e8f0;
+    }
+
+    .tm-header p {
+      font-size: 17px;
+      color: #94a3b8;
+      max-width: 620px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    .tm-year-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+
+    .tm-selector-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+
+    .tm-selector {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tm-selector-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .tm-selector-arrow {
+      font-size: 20px;
+      color: #cbd5e1;
+      margin: 0 4px;
+    }
+
+    .tm-year-tab {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 20px;
+      background: #fdfcfa;
+      color: #94a3b8;
+      border: 1px solid rgba(0,0,0,0.06);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border-radius: 0;
+      letter-spacing: 1px;
+    }
+
+    .tm-year-tab:first-child { border-radius: 8px 0 0 8px; }
+    .tm-year-tab:last-child { border-radius: 0 8px 8px 0; }
+
+    .tm-year-tab:hover { background: #f7f4f0; color: #64748b; }
+    .tm-year-tab.active { background: #4f46e5; color: #ffffff; border-color: #4f46e5; }
+    .tm-year-tab.active-dest { background: #059669; color: #ffffff; border-color: #059669; }
+    .tm-year-tab.disabled { opacity: 0.3; pointer-events: none; }
+
+    .tm-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 3px;
+    }
+
+    .tm-table th {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #cbd5e1;
+      text-align: left;
+      padding: 12px 20px;
+      font-weight: 500;
+    }
+
+    .tm-table th:nth-child(3),
+    .tm-table th:nth-child(4),
+    .tm-table th:nth-child(5) { text-align: right; }
+
+    .tm-table td {
+      padding: 18px 20px;
+      background: #fdfcfa;
+      font-size: 14px;
+      transition: background 0.2s ease;
+    }
+
+    .tm-table tr:hover td { background: #f7f4f0; }
+    .tm-table tr td:first-child { border-radius: 4px 0 0 4px; }
+    .tm-table tr td:last-child { border-radius: 0 4px 4px 0; }
+
+    .tm-table .t-ticker {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: #4f46e5;
+      letter-spacing: 2px;
+      font-size: 14px;
+    }
+
+    .tm-table .t-entry {
+      font-family: 'JetBrains Mono', monospace;
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    .tm-table .t-now {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: #059669;
+      font-size: 16px;
+    }
+
+    .tm-table .t-mult {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .tm-table .t-gain {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      color: #059669;
+      font-size: 14px;
+    }
+
+    .mult-extreme { color: #dc2626; text-shadow: none; }
+    .mult-high { color: #ea580c; }
+    .mult-mid { color: #ca8a04; }
+    .mult-low { color: #059669; }
+
+    .tm-portfolio-total {
+      margin-top: 32px;
+      padding: 32px 36px;
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.04), rgba(5, 150, 105, 0.03));
+      border: 1px solid rgba(79, 70, 229, 0.1);
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .tm-portfolio-total .total-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #94a3b8;
+    }
+
+    .tm-portfolio-total .total-desc {
+      font-size: 15px;
+      color: #94a3b8;
+      margin-top: 6px;
+    }
+
+    .tm-portfolio-total .total-amount {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 36px;
+      font-weight: 900;
+      color: #059669;
+      text-shadow: none;
+    }
+
+    .tm-portfolio-total .total-mult {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      color: #4f46e5;
+      margin-top: 4px;
+      text-align: right;
+    }
+
+    .tm-regret {
+      margin-top: 56px;
+      text-align: center;
+      padding: 48px 32px;
+      background: rgba(239, 68, 68, 0.03);
+      border: 1px solid rgba(239, 68, 68, 0.1);
+      border-radius: 12px;
+    }
+
+    .tm-regret .regret-main {
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .tm-regret .regret-main .red { color: #dc2626; }
+    .tm-regret .regret-main .dim { color: #cbd5e1; }
+
+    .tm-regret .regret-sub {
+      font-size: 16px;
+      color: #64748b;
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    .tm-regret .regret-sub strong { color: #1e293b; }
+
+    .tm-bestworst {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      margin-top: 32px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .tm-bestworst .bw-card {
+      padding: 28px 32px;
+      background: #fdfcfa;
+    }
+
+    .tm-bestworst .bw-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .tm-bestworst .bw-best .bw-label { color: #059669; }
+    .tm-bestworst .bw-worst .bw-label { color: #94a3b8; }
+
+    .tm-bestworst .bw-ticker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .tm-bestworst .bw-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+    }
+
+    .tm-bestworst .bw-best .bw-val { color: #059669; }
+    .tm-bestworst .bw-worst .bw-val { color: #94a3b8; }
+
+    /* ── POSITIONS ── */
+    .positions {
+      padding: 100px 0;
+      border-top: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .positions-header {
+      margin-bottom: 60px;
+    }
+
+    .positions-header .label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #4f46e5;
+      margin-bottom: 20px;
+    }
+
+    .positions-header h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+
+    .positions-header p {
+      font-size: 17px;
+      color: #94a3b8;
+      max-width: 600px;
+    }
+
+    .stock-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .stock {
+      display: grid;
+      grid-template-columns: 100px 200px 1fr 200px;
+      align-items: center;
+      padding: 28px 32px;
+      background: #fdfcfa;
+      border-radius: 2px;
+      transition: all 0.25s ease;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stock::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 0;
+      background: linear-gradient(135deg, #4f46e5, #4338ca);
+      transition: width 0.3s ease;
+    }
+
+    .stock:hover::before { width: 3px; }
+    .stock:hover { background: #f7f4f0; }
+
+    .stock .ticker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: #4f46e5;
+      letter-spacing: 2px;
+    }
+
+    .stock .name {
+      font-size: 17px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .stock .thesis {
+      font-size: 15px;
+      color: #94a3b8;
+      padding: 0 20px;
+    }
+
+    .stock .scenario-val {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .stock .scenario-val .multiplier {
+      font-size: 18px;
+      font-weight: 700;
+      color: #059669;
+    }
+
+    .stock .scenario-val .context {
+      font-size: 13px;
+      color: #cbd5e1;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* ── EXPANDED THESIS ── */
+    .thesis-section {
+      padding: 80px 0;
+      border-top: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .thesis-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3px;
+    }
+
+    .thesis-card {
+      background: #fdfcfa;
+      padding: 40px 36px;
+      position: relative;
+      transition: background 0.3s ease;
+    }
+
+    .thesis-card:hover { background: #f7f4f0; }
+
+    .thesis-card .card-ticker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 4px;
+      color: #4f46e5;
+      margin-bottom: 12px;
+    }
+
+    .thesis-card .card-name {
+      font-size: 24px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .thesis-card .card-theme {
+      font-size: 14px;
+      font-weight: 500;
+      color: #6366f1;
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .thesis-card .edge {
+      font-size: 16px;
+      color: #64748b;
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .thesis-card .edge strong {
+      color: #1e293b;
+      font-weight: 600;
+    }
+
+    .thesis-card .conviction-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .thesis-card .conviction-bar .bar-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+
+    .thesis-card .conviction-bar .bar-track {
+      flex: 1;
+      height: 3px;
+      background: rgba(0,0,0,0.06);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .thesis-card .conviction-bar .bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #4f46e5, #059669);
+    }
+
+    .thesis-card .conviction-bar .bar-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: #059669;
+    }
+
+    .scenario-block {
+      margin-top: 16px;
+      padding: 16px 20px;
+      background: rgba(5, 150, 105, 0.04);
+      border: 1px solid rgba(5, 150, 105, 0.12);
+      border-radius: 8px;
+    }
+
+    .scenario-block .scenario-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+
+    .scenario-block .scenario-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #059669;
+    }
+
+    .scenario-block .scenario-note {
+      font-size: 14px;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+
+    /* ── CRUCIBLE ── */
+    .crucible {
+      padding: 100px 0;
+      border-top: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .crucible-inner {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 60px;
+    }
+
+    .crucible-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #ef4444;
+      position: sticky;
+      top: 40px;
+    }
+
+    .crucible-content h2 {
+      font-size: 32px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 32px;
+      letter-spacing: -0.5px;
+    }
+
+    .crucible-content p {
+      font-size: 17px;
+      color: #64748b;
+      margin-bottom: 24px;
+      line-height: 1.85;
+    }
+
+    .crucible-content p strong {
+      color: #1e293b;
+    }
+
+    .drawdown-list {
+      list-style: none;
+      padding: 0;
+      margin: 36px 0;
+    }
+
+    .drawdown-list li {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      font-size: 15px;
+    }
+
+    .drawdown-list li .dd-ticker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: #4f46e5;
+      width: 60px;
+    }
+
+    .drawdown-list li .dd-drop {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: #ef4444;
+      width: 70px;
+    }
+
+    .drawdown-list li .dd-text {
+      color: #94a3b8;
+      font-size: 15px;
+    }
+
+    .crucible-callout {
+      margin-top: 40px;
+      padding: 32px;
+      background: rgba(239, 68, 68, 0.03);
+      border: 1px solid rgba(239, 68, 68, 0.1);
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #0f172a;
+      line-height: 1.7;
+    }
+
+    /* ── CLOSING ── */
+    .closing {
+      padding: 120px 0 80px;
+      border-top: 1px solid rgba(0,0,0,0.06);
+      text-align: center;
+    }
+
+    .closing .closer {
+      font-size: clamp(24px, 3.5vw, 36px);
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.4;
+      letter-spacing: -0.5px;
+      max-width: 700px;
+      margin: 0 auto 40px;
+    }
+
+    .closing .closer .dim {
+      color: #cbd5e1;
+    }
+
+    .closing .timestamp {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 3px;
+      color: #cbd5e1;
+      text-transform: uppercase;
+    }
+
+    .closing .disclaimer {
+      margin-top: 40px;
+      font-size: 14px;
+      color: #cbd5e1;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+    }
+
+    /* ── TOP NAV ── */
+    .top-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 9998;
+      background: rgba(245, 240, 235, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e8e0d8;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      height: 52px;
+      gap: 8px;
+    }
+
+    .top-nav .nav-brand {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #94a3b8;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-right: auto;
+    }
+
+    .top-nav a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: 7px;
+      transition: all 0.2s;
+      letter-spacing: 0.5px;
+    }
+
+    .top-nav a.nav-active {
+      background: #4f46e5;
+      color: #fff;
+    }
+
+    .top-nav a.nav-inactive {
+      color: #64748b;
+      background: #fdfcfa;
+      border: 1px solid #e8e0d8;
+    }
+
+    .top-nav a.nav-inactive:hover {
+      background: #f7f4f0;
+      border-color: #d4ccc4;
+      color: #0f172a;
+    }
+
+    body { padding-top: 52px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .manifesto-grid, .crucible-inner { grid-template-columns: 1fr; gap: 32px; }
+      .manifesto-label, .crucible-label { position: static; }
+      .principles-grid { grid-template-columns: repeat(2, 1fr); }
+      .thesis-grid { grid-template-columns: 1fr; }
+      .stock { grid-template-columns: 80px 1fr; gap: 8px; padding: 20px 24px; }
+      .stock .thesis { display: none; }
+      .stock .scenario-val { text-align: left; grid-column: 2; }
+      .tm-table { font-size: 14px; }
+      .tm-table th, .tm-table td { padding: 12px 10px; }
+      .tm-portfolio-total { flex-direction: column; text-align: center; }
+      .tm-portfolio-total .total-mult { text-align: center; }
+      .tm-bestworst { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .principles-grid { grid-template-columns: 1fr; }
+      .stock { grid-template-columns: 1fr; gap: 4px; }
+      .stock .scenario-val { text-align: left; }
+      .tm-table .t-entry { display: none; }
+      .tm-year-tab { padding: 10px 16px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+<div class="grain"></div>
+
+<!-- ═══════════════════════════════════ NAVIGATION ═══════════════════════════════════ -->
+<nav class="top-nav">
+  <span class="nav-brand">Investment Research</span>
+  <a href="high_conviction_nasdaq_growth_scenarios.html" class="nav-active">📈 Growth Thesis</a>
+  <a href="nasdaq_risk_awareness.html" class="nav-inactive">⚠️ Risk Awareness</a>
+</nav>
+
+<!-- ═══════════════════════════════════ OPENING ═══════════════════════════════════ -->
+<section class="opening">
+  <div class="container">
+    <div class="opening-label">High Conviction Thesis</div>
+    <h1>
+      The next decade<br>
+      will not reward<br>
+      the <span class="accent">patient.</span><br>
+      It will reward<br>
+      the <span class="accent">relentless.</span>
+    </h1>
+
+    <p class="opening-text">
+      You are sitting on a window that is <strong>already closing</strong>. The AI infrastructure buildout is the largest capital deployment cycle since the internet itself. Within five years, the companies powering this shift will either be worth multiples of today's price — or the opportunity will have already been priced in by everyone who moved before you did.
+    </p>
+    <p class="opening-text" style="margin-top: 16px;">
+      This is not about picking stocks. This is about <strong>understanding which technological shifts create permanent wealth</strong> — and having the conviction to act on it before the consensus catches up.
+    </p>
+
+    <div class="capital-block">
+      <div>
+        <div class="label">Deploying</div>
+        <div class="amount">$45,000</div>
+        <div class="sub">~1.4M THB · Concentrated. Asymmetric. Deliberate.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ MANIFESTO ═══════════════════════════════════ -->
+<section class="manifesto">
+  <div class="container">
+    <div class="manifesto-grid">
+      <div class="manifesto-label">The Operating System</div>
+      <div class="manifesto-content">
+        <p>
+          Most people treat investing like a lottery ticket. They scatter $500 across 40 names, check prices every morning, panic on red days, and sell the moment they see 20% gains — then watch the stock 5x without them.
+        </p>
+        <p>
+          That is not investing. That is <strong>emotional tourism</strong>.
+        </p>
+
+        <div class="callout">
+          Real wealth is built by people who identify a structural shift early, size their conviction appropriately, and then do the hardest thing in markets: <em>absolutely nothing</em> — for years.
+        </div>
+
+        <p>
+          Think about what actually happened. In 2019, you could buy NVIDIA at $35 adjusted. Everyone "knew" about GPUs. Almost nobody held through the 2022 crash to see $140. The information was available. <strong>The discipline was not.</strong>
+        </p>
+        <p>
+          Jeff Bezos asked Warren Buffett: "Your thesis is so simple. Why doesn't everyone just copy you?" Buffett's answer: <strong>"Because nobody wants to get rich slowly."</strong>
+        </p>
+        <p>
+          This document is not about making you feel good. It is about showing you what concentrated conviction in asymmetric technology positions actually looks like — the math, the pain, and the execution required to not flinch when the market tries to shake you out.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ PRINCIPLES ═══════════════════════════════════ -->
+<section class="principles">
+  <div class="container">
+    <div class="principles-grid">
+      <div class="principle">
+        <div class="num">01</div>
+        <h3>Concentration Beats Diversification</h3>
+        <p>Diversification protects wealth. Concentration creates it. If your goal is to 10x, you cannot spread across 30 positions. Pick the highest-conviction names. Accept the volatility.</p>
+      </div>
+      <div class="principle">
+        <div class="num">02</div>
+        <h3>Time In Position Is the Edge</h3>
+        <p>The market rewards sitting, not trading. Every person who sold NVDA at 2x missed the 15x. Every person who sold AAPL "too early" left generational wealth on the table. Your edge is patience under pressure.</p>
+      </div>
+      <div class="principle">
+        <div class="num">03</div>
+        <h3>Thesis Over Sentiment</h3>
+        <p>When your stock drops 40%, the market is testing whether you actually did the work. If your thesis hasn't changed, the price movement is irrelevant. If your thesis has changed, sell immediately — no ego.</p>
+      </div>
+      <div class="principle">
+        <div class="num">04</div>
+        <h3>Compounding Is Non-Linear</h3>
+        <p>$45K at 30% annual return: $58K after year 1. $98K after year 3. $168K after year 5. $557K after year 10. The first years feel slow. The last years feel impossible. That is the math. Don't interrupt it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ TIME MACHINE ═══════════════════════════════════ -->
+<section class="timemachine">
+  <div class="container">
+    <div class="tm-header">
+      <div class="label">The Cost of Waiting</div>
+      <h2>
+        You already had the thesis.<br>
+        You already had the capital.<br>
+        <span class="ghost">You just didn't move.</span>
+      </h2>
+      <p>
+        Every number below is real. $45,000 deployed into each stock at the start of that year. No leverage. No options. Just buying and holding. Source: Yahoo Finance via yfinance.
+      </p>
+    </div>
+
+    <div class="tm-selector-group">
+      <div class="tm-selector">
+        <span class="tm-selector-label">Bought in</span>
+        <div class="tm-year-tabs" id="source-tabs"></div>
+      </div>
+      <span class="tm-selector-arrow">→</span>
+      <div class="tm-selector">
+        <span class="tm-selector-label">Value at</span>
+        <div class="tm-year-tabs" id="dest-tabs"></div>
+      </div>
+    </div>
+
+    <div id="tm-dynamic-content"></div>
+
+    <!-- ── THE KNIFE ── -->
+    <div class="tm-regret">
+      <div class="regret-main">
+        In January 2020, you could have turned $45,000<br>
+        into <span class="red">$1.6 million</span> with a single stock.<br>
+        <span class="dim">You didn't need inside information. You needed a buy order.</span>
+      </div>
+      <div class="regret-sub">
+        The thesis was public. The GPU shortage was visible. ChatGPT hadn't even launched yet — the opportunity was <strong>years ahead of the crowd</strong>. Every day you spent "researching more" or "waiting for a pullback" was a day the compounding machine ran without you.
+      </div>
+    </div>
+
+    <div style="margin-top: 56px; padding: 40px 36px; background: #fdfcfa; border-radius: 12px; border: 1px solid rgba(0,0,0,0.06);">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 4px; text-transform: uppercase; color: #4f46e5; margin-bottom: 20px;">The Pattern You Keep Repeating</div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px;">
+        <div>
+          <div style="font-size: 17px; font-weight: 700; color: #0f172a; margin-bottom: 8px;">2020: "I'll wait for a crash"</div>
+          <div style="font-size: 15px; color: #94a3b8; line-height: 1.7;">The crash came in March. It lasted 3 weeks. By the time you felt "safe," stocks were already 40% above the bottom. You waited. NVDA went from $5 to $30.</div>
+        </div>
+        <div>
+          <div style="font-size: 17px; font-weight: 700; color: #0f172a; margin-bottom: 8px;">2021: "Everything is overvalued"</div>
+          <div style="font-size: 15px; color: #94a3b8; line-height: 1.7;">You said NVDA at $13 was expensive. AVGO at $38 was "too high." MU at $72 was "fully priced." You were right about the multiple. You were wrong about the earnings growth that made the multiple irrelevant.</div>
+        </div>
+        <div>
+          <div style="font-size: 17px; font-weight: 700; color: #0f172a; margin-bottom: 8px;">2022: "The market is crashing"</div>
+          <div style="font-size: 15px; color: #94a3b8; line-height: 1.7;">META dropped 77%. NVDA dropped 66%. PLTR dropped 80%. These were the <span style="color: #059669; font-weight: 600;">best entry points of the decade</span>. But you were reading headlines about recession, not studying balance sheets.</div>
+        </div>
+        <div>
+          <div style="font-size: 17px; font-weight: 700; color: #0f172a; margin-bottom: 8px;">2023: "I missed the bottom"</div>
+          <div style="font-size: 15px; color: #94a3b8; line-height: 1.7;">PLTR at $6.39 became $132. A 20.7x return — from a "missed bottom." The bottom is only obvious in hindsight. What was obvious in real time was the thesis: AI was real, and the infrastructure was being built.</div>
+        </div>
+      </div>
+      <div style="margin-top: 36px; padding-top: 24px; border-top: 1px solid rgba(0,0,0,0.06); font-size: 18px; font-weight: 700; color: #0f172a; text-align: center;">
+        The excuse changes every year. The result is the same: <span style="color: #dc2626;">you don't own the stock.</span>
+      </div>
+    </div>
+
+    <div style="margin-top: 48px; text-align: center; padding: 32px;">
+      <div style="font-size: 16px; color: #94a3b8; line-height: 1.9; max-width: 580px; margin: 0 auto;">
+        It is May 2026. You are reading this page. You know the companies. You understand the thesis. The question is the same one it was in 2020, 2021, 2022, and 2023:
+      </div>
+      <div style="margin-top: 24px; font-size: clamp(22px, 3vw, 32px); font-weight: 900; color: #0f172a; letter-spacing: -0.5px;">
+        Will you look back at <span style="color: #4f46e5;">today</span> the same way you look back at those years?
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+const PRICES = {
+  NVDA: { 2020:5.97, 2021:13.08, 2022:30.06, 2023:14.30, 2024:48.14, 2025:138.26, 2026:212.60 },
+  AVGO: { 2020:27.68, 2021:38.17, 2022:61.32, 2023:52.81, 2024:105.91, 2025:229.42, 2026:421.86 },
+  MU:   { 2020:54.02, 2021:72.22, 2022:93.61, 2023:49.63, 2024:81.69, 2025:87.01, 2026:928.41 },
+  MSFT: { 2020:151.83, 2021:207.96, 2022:322.46, 2023:232.95, 2024:363.80, 2025:413.67, 2026:412.67 },
+  AMZN: { 2020:94.90, 2021:159.33, 2022:170.40, 2023:85.82, 2024:149.93, 2025:220.22, 2026:271.85 },
+  META: { 2020:208.15, 2021:266.85, 2022:335.90, 2023:123.77, 2024:343.59, 2025:596.85, 2026:635.26 },
+  PLTR: { 2020:9.50, 2021:23.37, 2022:18.53, 2023:6.39, 2024:16.58, 2025:75.19, 2026:132.51 },
+  TSLA: { 2020:28.68, 2021:243.26, 2022:399.93, 2023:108.10, 2024:248.42, 2025:379.28, 2026:440.36 }
+};
+const INVEST = 45000;
+const SOURCE_YEARS = [2020,2021,2022,2023,2024,2025];
+const DEST_YEARS = [2021,2022,2023,2024,2025,2026];
+let curSource = 2020, curDest = 2026;
+
+function multClass(m) {
+  if (m >= 10) return 'mult-extreme';
+  if (m >= 5) return 'mult-high';
+  if (m >= 2.5) return 'mult-mid';
+  return 'mult-low';
+}
+
+function fmt(n) { return n.toLocaleString('en-US', {maximumFractionDigits:0}); }
+
+function renderTabs() {
+  const srcContainer = document.getElementById('source-tabs');
+  const destContainer = document.getElementById('dest-tabs');
+  srcContainer.innerHTML = SOURCE_YEARS.map(y => {
+    const cls = y === curSource ? 'tm-year-tab active' : 'tm-year-tab';
+    return `<div class="${cls}" onclick="setSource(${y})">${y}</div>`;
+  }).join('');
+  destContainer.innerHTML = DEST_YEARS.map(y => {
+    const disabled = y <= curSource;
+    const cls = y === curDest ? 'tm-year-tab active-dest' : (disabled ? 'tm-year-tab disabled' : 'tm-year-tab');
+    return `<div class="${cls}" onclick="${disabled ? '' : 'setDest('+y+')'}">${y === 2026 ? 'Now' : y}</div>`;
+  }).join('');
+}
+
+function renderTable() {
+  const tickers = Object.keys(PRICES);
+  const rows = tickers.map(t => {
+    const entry = PRICES[t][curSource];
+    const exit = PRICES[t][curDest];
+    const shares = INVEST / entry;
+    const value = shares * exit;
+    const mult = value / INVEST;
+    const gain = value - INVEST;
+    return { ticker: t, entry, exit, value, mult, gain };
+  }).sort((a, b) => b.mult - a.mult);
+
+  const totalPerStock = INVEST / tickers.length;
+  let portfolioTotal = 0;
+  rows.forEach(r => { portfolioTotal += totalPerStock * r.mult; });
+  const portfolioMult = portfolioTotal / INVEST;
+
+  const best = rows[0];
+  const worst = rows[rows.length - 1];
+
+  const destLabel = curDest === 2026 ? 'May 2026' : `Jan ${curDest}`;
+  const lossRows = rows.filter(r => r.mult < 1);
+  const hasLosses = lossRows.length > 0;
+
+  let html = `<table class="tm-table">
+    <thead><tr><th>Ticker</th><th>Entry · Jan ${curSource}</th><th>Value · ${destLabel}</th><th>Return</th><th>Profit</th></tr></thead><tbody>`;
+
+  rows.forEach(r => {
+    const gainColor = r.gain >= 0 ? '#059669' : '#dc2626';
+    const gainPrefix = r.gain >= 0 ? '+' : '';
+    html += `<tr>
+      <td class="t-ticker">${r.ticker}</td>
+      <td class="t-entry">$${r.entry.toFixed(2)}</td>
+      <td class="t-now" style="color:${gainColor}">$${fmt(r.value)}</td>
+      <td class="t-mult ${r.mult >= 1 ? multClass(r.mult) : ''}" style="${r.mult < 1 ? 'color:#dc2626' : ''}">${r.mult.toFixed(1)}x</td>
+      <td class="t-gain" style="color:${gainColor}">${gainPrefix}$${fmt(r.gain)}</td>
+    </tr>`;
+  });
+
+  html += `</tbody></table>`;
+
+  // Portfolio total
+  const portfolioGain = portfolioTotal - INVEST;
+  const portfolioColor = portfolioGain >= 0 ? '#059669' : '#dc2626';
+  html += `<div class="tm-portfolio-total">
+    <div>
+      <div class="total-label">Equal-weight portfolio · $${fmt(totalPerStock)} per stock</div>
+      <div class="total-desc">$${fmt(INVEST)} deployed Jan ${curSource} → split across all 8 names → valued ${destLabel}</div>
+    </div>
+    <div>
+      <div class="total-amount" style="color:${portfolioColor}">$${fmt(portfolioTotal)}</div>
+      <div class="total-mult">${portfolioMult.toFixed(1)}x return · ${portfolioGain >= 0 ? '+' : ''}$${fmt(portfolioGain)} profit</div>
+    </div>
+  </div>`;
+
+  // Best / worst
+  const worstNote = worst.mult >= 1 ? `still +$${fmt(worst.gain)}` : `lost $${fmt(Math.abs(worst.gain))}`;
+  html += `<div class="tm-bestworst">
+    <div class="bw-card bw-best">
+      <div class="bw-label">Best performer</div>
+      <div class="bw-ticker">${best.ticker}</div>
+      <div class="bw-val">$${fmt(INVEST)} → $${fmt(best.value)} · ${best.mult.toFixed(1)}x</div>
+    </div>
+    <div class="bw-card bw-worst">
+      <div class="bw-label">${worst.mult >= 1 ? 'Even the "worst"' : 'Worst performer'}</div>
+      <div class="bw-ticker">${worst.ticker}</div>
+      <div class="bw-val" style="color:${worst.gain >= 0 ? '#94a3b8' : '#dc2626'}">$${fmt(INVEST)} → $${fmt(worst.value)} · ${worst.mult.toFixed(1)}x — ${worstNote}</div>
+    </div>
+  </div>`;
+
+  document.getElementById('tm-dynamic-content').innerHTML = html;
+}
+
+function setSource(y) {
+  curSource = y;
+  if (curDest <= curSource) curDest = Math.min(curSource + 1, 2026);
+  renderTabs();
+  renderTable();
+}
+
+function setDest(y) {
+  if (y <= curSource) return;
+  curDest = y;
+  renderTabs();
+  renderTable();
+}
+
+renderTabs();
+renderTable();
+</script>
+
+<!-- ═══════════════════════════════════ POSITIONS ═══════════════════════════════════ -->
+<section class="positions">
+  <div class="container">
+    <div class="positions-header">
+      <div class="label">The Positions</div>
+      <h2>Eight asymmetric bets on the AI infrastructure buildout</h2>
+      <p>Each name was selected for structural exposure to the largest technology shift since mobile. No diversification for comfort. Every position has a reason.</p>
+    </div>
+
+    <div class="stock-list">
+      <div class="stock">
+        <div class="ticker">NVDA</div>
+        <div class="name">NVIDIA</div>
+        <div class="thesis">The picks-and-shovels monopoly of the AI gold rush. Not a bet on AI — a tax on it.</div>
+        <div class="scenario-val">
+          <div class="multiplier">10x–15x</div>
+          <div class="context">From 2020 entry</div>
+        </div>
+      </div>
+      <div class="stock">
+        <div class="ticker">AVGO</div>
+        <div class="name">Broadcom</div>
+        <div class="thesis">The invisible backbone. Custom silicon + networking for every hyperscaler on Earth.</div>
+        <div class="scenario-val">
+          <div class="multiplier">2x–4x</div>
+          <div class="context">Multi-year horizon</div>
+        </div>
+      </div>
+      <div class="stock">
+        <div class="ticker">MU</div>
+        <div class="name">Micron</div>
+        <div class="thesis">AI does not work without memory. HBM demand is structural, not cyclical this time.</div>
+        <div class="scenario-val">
+          <div class="multiplier">2x–5x</div>
+          <div class="context">Semiconductor supercycle</div>
+        </div>
+      </div>
+      <div class="stock">
+        <div class="ticker">MSFT</div>
+        <div class="name">Microsoft</div>
+        <div class="thesis">The enterprise AI platform play. Azure + OpenAI + $200B+ cash flow machine.</div>
+        <div class="scenario-val">
+          <div class="multiplier">2x–4x</div>
+          <div class="context">Lower vol compounder</div>
+        </div>
+      </div>
+      <div class="stock">
+        <div class="ticker">AMZN</div>
+        <div class="name">Amazon</div>
+        <div class="thesis">AWS is the cloud. Ads are the hidden margin engine. AI compute demand is the next leg up.</div>
+        <div class="scenario-val">
+          <div class="multiplier">2x–3x</div>
+          <div class="context">Multi-year cycles</div>
+        </div>
+      </div>
+      <div class="stock">
+        <div class="ticker">META</div>
+        <div class="name">Meta Platforms</div>
+        <div class="thesis">3.9 billion daily users. AI-powered ad targeting. Already proved it can 5x off a bottom.</div>
+        <div class="scenario-val">
+          <div class="multiplier">3x+</div>
+          <div class="context">Sentiment reversal play</div>
+        </div>
+      </div>
+      <div class="stock">
+        <div class="ticker">PLTR</div>
+        <div class="name">Palantir</div>
+        <div class="thesis">Operational AI for governments and enterprises. Highest ceiling, highest volatility.</div>
+        <div class="scenario-val">
+          <div class="multiplier">3x–10x</div>
+          <div class="context">Asymmetric upside</div>
+        </div>
+      </div>
+      <div class="stock">
+        <div class="ticker">TSLA</div>
+        <div class="name">Tesla</div>
+        <div class="thesis">Not an EV company. A robotics + autonomy + energy bet with binary upside.</div>
+        <div class="scenario-val">
+          <div class="multiplier">5x+</div>
+          <div class="context">Hype cycle potential</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ EXPANDED THESIS ═══════════════════════════════════ -->
+<section class="thesis-section">
+  <div class="container">
+    <div class="thesis-grid">
+
+      <div class="thesis-card">
+        <div class="card-ticker">NVDA</div>
+        <div class="card-name">NVIDIA</div>
+        <div class="card-theme">AI Infrastructure · GPUs · Data Centers</div>
+        <div class="edge">
+          Every AI model trained on the planet runs on NVIDIA silicon. This is not market share — it is <strong>market dependency</strong>. When OpenAI, Google, Meta, and every sovereign nation are all competing for the same GPU supply, you don't have a growth stock. You have a <strong>chokepoint</strong>.
+        </div>
+        <div class="scenario-block">
+          <div class="scenario-label">If $45K deployed ~2020</div>
+          <div class="scenario-number">$400K–$500K+</div>
+          <div class="scenario-note">~14M–17M THB · The thesis was available to everyone. The conviction was not.</div>
+        </div>
+        <div class="conviction-bar">
+          <div class="bar-label">Conviction</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 95%"></div></div>
+          <div class="bar-value">95%</div>
+        </div>
+      </div>
+
+      <div class="thesis-card">
+        <div class="card-ticker">AVGO</div>
+        <div class="card-name">Broadcom</div>
+        <div class="card-theme">AI Networking · Custom Silicon · Infrastructure</div>
+        <div class="edge">
+          While everyone watches NVIDIA, Broadcom builds the <strong>nervous system connecting every GPU cluster on the planet</strong>. Custom AI accelerators for Google, Meta, and every hyperscaler. Enterprise software with 90%+ retention. The market consistently underprices infrastructure plays until it is obvious.
+        </div>
+        <div class="scenario-block">
+          <div class="scenario-label">Multi-year potential</div>
+          <div class="scenario-number">2x–4x</div>
+          <div class="scenario-note">Data center expansion is measured in decades, not quarters.</div>
+        </div>
+        <div class="conviction-bar">
+          <div class="bar-label">Conviction</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 82%"></div></div>
+          <div class="bar-value">82%</div>
+        </div>
+      </div>
+
+      <div class="thesis-card">
+        <div class="card-ticker">MU</div>
+        <div class="card-name">Micron Technology</div>
+        <div class="card-theme">AI Memory · HBM · Semiconductor Cycle</div>
+        <div class="edge">
+          AI training and inference consume <strong>obscene amounts of memory bandwidth</strong>. HBM (High Bandwidth Memory) is not optional — it is physically required. Micron is one of three companies on the planet that can manufacture it at scale. In semiconductors, oligopoly is margin.
+        </div>
+        <div class="scenario-block">
+          <div class="scenario-label">Supercycle thesis</div>
+          <div class="scenario-number">2x–5x</div>
+          <div class="scenario-note">Cyclical by history. Structural this time if AI demand persists.</div>
+        </div>
+        <div class="conviction-bar">
+          <div class="bar-label">Conviction</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 70%"></div></div>
+          <div class="bar-value">70%</div>
+        </div>
+      </div>
+
+      <div class="thesis-card">
+        <div class="card-ticker">MSFT</div>
+        <div class="card-name">Microsoft</div>
+        <div class="card-theme">AI Platform · Cloud · Enterprise AI</div>
+        <div class="edge">
+          Microsoft did something almost impossible: <strong>it reinvented a $3T company around a new paradigm in under 2 years</strong>. Copilot is embedding AI into every enterprise workflow on Earth. Azure is the enterprise cloud default. OpenAI partnership gives it a structural edge no competitor can replicate at the same scale.
+        </div>
+        <div class="scenario-block">
+          <div class="scenario-label">Compounder thesis</div>
+          <div class="scenario-number">2x–4x</div>
+          <div class="scenario-note">Lower volatility. Higher probability. The boring wealth machine.</div>
+        </div>
+        <div class="conviction-bar">
+          <div class="bar-label">Conviction</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 88%"></div></div>
+          <div class="bar-value">88%</div>
+        </div>
+      </div>
+
+      <div class="thesis-card">
+        <div class="card-ticker">AMZN</div>
+        <div class="card-name">Amazon</div>
+        <div class="card-theme">Cloud · AI Compute · Logistics · Ads</div>
+        <div class="edge">
+          AWS prints cash. Advertising is a <strong>$50B+ hidden margin engine</strong> that most analysts still model as a side business. AI compute demand will pull forward years of cloud infrastructure spending. And they still have not finished building the logistics moat that will make last-mile delivery a utility.
+        </div>
+        <div class="scenario-block">
+          <div class="scenario-label">Multi-business compounder</div>
+          <div class="scenario-number">2x–3x</div>
+          <div class="scenario-note">Three independent $500B+ businesses inside one stock.</div>
+        </div>
+        <div class="conviction-bar">
+          <div class="bar-label">Conviction</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 80%"></div></div>
+          <div class="bar-value">80%</div>
+        </div>
+      </div>
+
+      <div class="thesis-card">
+        <div class="card-ticker">META</div>
+        <div class="card-name">Meta Platforms</div>
+        <div class="card-theme">AI Ads · Social Graph · Consumer AI</div>
+        <div class="edge">
+          In 2022, Meta dropped 77%. Everyone declared it dead. <strong>Then it 5x'd.</strong> The lesson: when a company with 3.9 billion daily users and 40%+ operating margins gets sold off on narrative, the asymmetry is violent. AI-powered ad targeting made their revenue machine even more efficient. The attention monopoly is intact.
+        </div>
+        <div class="scenario-block">
+          <div class="scenario-label">Sentiment reversal</div>
+          <div class="scenario-number">3x+</div>
+          <div class="scenario-note">The best time to buy attention monopolies is when everyone hates them.</div>
+        </div>
+        <div class="conviction-bar">
+          <div class="bar-label">Conviction</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 78%"></div></div>
+          <div class="bar-value">78%</div>
+        </div>
+      </div>
+
+      <div class="thesis-card">
+        <div class="card-ticker">PLTR</div>
+        <div class="card-name">Palantir</div>
+        <div class="card-theme">AI Software · Defense · Enterprise Automation</div>
+        <div class="edge">
+          Palantir builds <strong>the operating system for decision-making under complexity</strong>. Defense contracts provide baseline revenue. Enterprise AIP adoption is the growth vector. This is the most asymmetric name on the list — the ceiling is extraordinarily high if enterprise AI platforms become as standard as ERP systems.
+        </div>
+        <div class="scenario-block">
+          <div class="scenario-label">Asymmetric bet</div>
+          <div class="scenario-number">3x–10x</div>
+          <div class="scenario-note">Highest upside. Highest volatility. Requires the strongest hands.</div>
+        </div>
+        <div class="conviction-bar">
+          <div class="bar-label">Conviction</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 65%"></div></div>
+          <div class="bar-value">65%</div>
+        </div>
+      </div>
+
+      <div class="thesis-card">
+        <div class="card-ticker">TSLA</div>
+        <div class="card-name">Tesla</div>
+        <div class="card-theme">Autonomous Driving · Robotics · Energy</div>
+        <div class="edge">
+          Tesla is not an EV company. It is a <strong>bet on Elon Musk's ability to solve autonomy, robotics, and energy storage simultaneously</strong>. If FSD works at scale, the economics become software-like. If Optimus ships, it is a new TAM larger than automotive. The stock trades on future optionality, not current earnings — and that makes it both the most compelling and most dangerous name here.
+        </div>
+        <div class="scenario-block">
+          <div class="scenario-label">Binary outcome</div>
+          <div class="scenario-number">5x+</div>
+          <div class="scenario-note">Extreme hype cycle upside. Equally extreme drawdown risk.</div>
+        </div>
+        <div class="conviction-bar">
+          <div class="bar-label">Conviction</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 55%"></div></div>
+          <div class="bar-value">55%</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ THE CRUCIBLE ═══════════════════════════════════ -->
+<section class="crucible">
+  <div class="container">
+    <div class="crucible-inner">
+      <div class="crucible-label">The Crucible</div>
+      <div class="crucible-content">
+        <h2>The cost of asymmetric returns is asymmetric pain.</h2>
+
+        <p>
+          Every position on this page will, at some point, make you want to sell. That is not a possibility — it is a certainty. The question is not whether you will face a 30–50% drawdown. <strong>The question is whether you will still be holding when it recovers.</strong>
+        </p>
+
+        <ul class="drawdown-list">
+          <li>
+            <span class="dd-ticker">NVDA</span>
+            <span class="dd-drop">−66%</span>
+            <span class="dd-text">Peak-to-trough during 2022 tech selloff. Then 8x'd from the bottom.</span>
+          </li>
+          <li>
+            <span class="dd-ticker">TSLA</span>
+            <span class="dd-drop">−73%</span>
+            <span class="dd-text">Multiple 40–70% drawdowns. Each one shook out a generation of holders.</span>
+          </li>
+          <li>
+            <span class="dd-ticker">META</span>
+            <span class="dd-drop">−77%</span>
+            <span class="dd-text">The entire market consensus said it was finished. Then 5x recovery.</span>
+          </li>
+          <li>
+            <span class="dd-ticker">PLTR</span>
+            <span class="dd-drop">−80%</span>
+            <span class="dd-text">From IPO highs to brutal lows. Only the thesis-driven survived.</span>
+          </li>
+        </ul>
+
+        <p>
+          The people who made generational wealth on these names did not have secret information. They had <strong>ordinary information and extraordinary discipline</strong>. They held while their portfolio was red for months. They added when it felt physically uncomfortable. They did not check the price every hour.
+        </p>
+
+        <div class="crucible-callout">
+          The market does not pay you for being smart. It pays you for being right and staying right long enough for the thesis to compound. Most people are right at the beginning and wrong at the end — because they exit too early.
+        </div>
+
+        <p style="margin-top: 32px;">
+          If you are going to concentrate, you must accept the terms: there will be periods where your account is down 30%, your confidence is gone, and every headline says you were wrong. <strong>Those are the moments that separate tourist investors from owners.</strong>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ CLOSING ═══════════════════════════════════ -->
+<section class="closing">
+  <div class="container">
+    <p class="closer">
+      The window is open.<br>
+      The thesis is clear.<br>
+      The math is simple.<br><br>
+      <span class="dim">The only variable left is you.</span>
+    </p>
+
+    <div class="timestamp">Scenario analysis · Not financial advice · Built for clarity under pressure</div>
+
+    <div class="disclaimer">
+      This document is educational and scenario-based only. Future returns are never guaranteed. The market can remain irrational longer than you can remain solvent. Concentrated investing amplifies both gains and losses. Do your own research. Own your decisions.
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

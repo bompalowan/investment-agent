@@ -1,0 +1,6 @@
+{
+  "eval_id": 2,
+  "eval_name": "aapl-manual-date",
+  "prompt": "replay AAPL on 2025-08-05",
+  "assertions": []
+}

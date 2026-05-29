@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Price of Being Wrong — Risk Awareness</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: #f5f0eb;
+      color: #475569;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: rgba(220, 38, 38, 0.12);
+      color: #7f1d1d;
+    }
+
+    .grain {
+      position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0.012;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── OPENING ── */
+    .opening {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      padding: 80px 0;
+    }
+
+    .opening::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -300px;
+      width: 800px; height: 800px;
+      background: radial-gradient(circle, rgba(220, 38, 38, 0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .opening-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #dc2626;
+      margin-bottom: 28px;
+      font-weight: 500;
+    }
+
+    .opening h1 {
+      font-size: clamp(38px, 6vw, 72px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      color: #0f172a;
+      margin-bottom: 36px;
+    }
+
+    .opening h1 .accent {
+      background: linear-gradient(135deg, #ef4444, #dc2626, #b91c1c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .opening-text {
+      font-size: 17px;
+      color: #475569;
+      max-width: 680px;
+      line-height: 1.85;
+    }
+
+    .opening-text strong {
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .context-block {
+      margin-top: 48px;
+      padding: 28px 32px;
+      background: #fdfcfa;
+      border: 1px solid #e8e0d8;
+      border-left: 3px solid #dc2626;
+      border-radius: 8px;
+    }
+
+    .context-block .label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #dc2626;
+      margin-bottom: 8px;
+    }
+
+    .context-block .stat {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.5px;
+    }
+
+    .context-block .sub {
+      font-size: 14px;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+
+    /* ── THE REALITY CHECK ── */
+    .reality {
+      padding: 100px 0;
+      border-top: 1px solid #e8e0d8;
+    }
+
+    .reality-grid {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 60px;
+    }
+
+    .reality-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #dc2626;
+      position: sticky;
+      top: 40px;
+      align-self: start;
+    }
+
+    .reality-content p {
+      font-size: 16px;
+      color: #475569;
+      margin-bottom: 24px;
+      line-height: 1.85;
+    }
+
+    .reality-content strong {
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .callout {
+      padding: 28px 32px;
+      background: #fdfcfa;
+      border-left: 3px solid #dc2626;
+      border-radius: 0 8px 8px 0;
+      font-size: 16px;
+      color: #334155;
+      margin: 32px 0;
+      line-height: 1.85;
+      font-style: italic;
+    }
+
+    .callout em { font-weight: 600; color: #0f172a; font-style: normal; }
+
+    /* ── CRASH EXPLORER ── */
+    .explorer {
+      padding: 100px 0;
+      border-top: 1px solid #e8e0d8;
+    }
+
+    .explorer-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .explorer-header .label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #dc2626;
+      margin-bottom: 16px;
+    }
+
+    .explorer-header h2 {
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+
+    .explorer-header p {
+      font-size: 16px;
+      color: #64748b;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .ticker-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .ticker-tab {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 24px;
+      background: #fdfcfa;
+      border: 1px solid #e8e0d8;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: #475569;
+      user-select: none;
+    }
+
+    .ticker-tab:hover { background: #f7f4f0; border-color: #d4ccc4; }
+
+    .ticker-tab.active {
+      background: #dc2626;
+      color: #fff;
+      border-color: #dc2626;
+    }
+
+    .crash-panel {
+      background: #fdfcfa;
+      border: 1px solid #e8e0d8;
+      border-radius: 12px;
+      padding: 40px;
+    }
+
+    .crash-stock-header {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .crash-stock-header .ticker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .crash-stock-header .name {
+      font-size: 18px;
+      color: #64748b;
+    }
+
+    .crash-stock-header .current {
+      margin-left: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      color: #94a3b8;
+    }
+
+    .crash-timeline {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .crash-event {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 24px;
+      padding: 24px;
+      background: #f9f6f3;
+      border-radius: 10px;
+      border: 1px solid #ede8e3;
+      transition: all 0.2s;
+    }
+
+    .crash-event:hover {
+      border-color: #dcd4ca;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+
+    .crash-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .crash-period {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: #0f172a;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .crash-drawdown {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 32px;
+      font-weight: 800;
+      color: #dc2626;
+      letter-spacing: -1px;
+    }
+
+    .crash-recovery-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #059669;
+      margin-top: 4px;
+    }
+
+    .crash-details {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .crash-prices {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .crash-price-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .crash-price-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #94a3b8;
+    }
+
+    .crash-price-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .crash-bar-container {
+      width: 100%;
+      height: 8px;
+      background: #ede8e3;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .crash-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #dc2626, #ef4444);
+      border-radius: 4px;
+      transition: width 0.6s ease;
+    }
+
+    .crash-narrative {
+      font-size: 14px;
+      color: #64748b;
+      line-height: 1.7;
+    }
+
+    .crash-narrative strong { color: #475569; }
+
+    .crash-impact {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .impact-card {
+      padding: 16px;
+      background: #fdfcfa;
+      border: 1px solid #ede8e3;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .impact-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+
+    .impact-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .impact-value.loss { color: #dc2626; }
+    .impact-value.recovery { color: #059669; }
+    .impact-value.time { color: #d97706; }
+
+    /* ── ANATOMY CARDS ── */
+    .anatomy {
+      padding: 100px 0;
+      border-top: 1px solid #e8e0d8;
+    }
+
+    .anatomy-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .anatomy-header .label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #dc2626;
+      margin-bottom: 16px;
+    }
+
+    .anatomy-header h2 {
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+
+    .anatomy-header p {
+      font-size: 16px;
+      color: #64748b;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .anatomy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .anatomy-card {
+      background: #fdfcfa;
+      border: 1px solid #e8e0d8;
+      border-radius: 12px;
+      padding: 32px;
+      transition: all 0.2s;
+    }
+
+    .anatomy-card:hover {
+      border-color: #dcd4ca;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+
+    .anatomy-card .card-top {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .anatomy-card .card-ticker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #dc2626;
+    }
+
+    .anatomy-card .card-name {
+      font-size: 15px;
+      color: #64748b;
+    }
+
+    .anatomy-card .card-crash-stat {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 36px;
+      font-weight: 800;
+      color: #dc2626;
+      margin: 12px 0 4px;
+      letter-spacing: -1px;
+    }
+
+    .anatomy-card .card-dates {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 20px;
+    }
+
+    .anatomy-phase {
+      margin-bottom: 16px;
+    }
+
+    .anatomy-phase:last-child { margin-bottom: 0; }
+
+    .phase-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .phase-label.hype { color: #d97706; }
+    .phase-label.reality { color: #dc2626; }
+    .phase-label.pain { color: #7f1d1d; }
+    .phase-label.lesson { color: #059669; }
+
+    .phase-text {
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.7;
+    }
+
+    .phase-text strong { color: #0f172a; }
+
+    /* ── WARNING SIGNS ── */
+    .warnings {
+      padding: 100px 0;
+      border-top: 1px solid #e8e0d8;
+    }
+
+    .warnings-grid {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 60px;
+    }
+
+    .warnings-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #dc2626;
+      position: sticky;
+      top: 40px;
+      align-self: start;
+    }
+
+    .warnings-content h2 {
+      font-size: 32px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.5px;
+      margin-bottom: 20px;
+    }
+
+    .warnings-content > p {
+      font-size: 16px;
+      color: #475569;
+      margin-bottom: 36px;
+      line-height: 1.85;
+    }
+
+    .warning-category {
+      margin-bottom: 36px;
+    }
+
+    .warning-category h3 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e8e0d8;
+    }
+
+    .warning-category h3.val { color: #dc2626; }
+    .warning-category h3.momentum { color: #d97706; }
+    .warning-category h3.sentiment { color: #7c3aed; }
+    .warning-category h3.macro { color: #0369a1; }
+
+    .warning-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .warning-list li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      align-items: start;
+      font-size: 15px;
+      color: #475569;
+      line-height: 1.7;
+    }
+
+    .warning-list li strong { color: #0f172a; }
+
+    .warning-icon {
+      font-size: 16px;
+      margin-top: 4px;
+    }
+
+    /* ── DEFENSE PLAYBOOK ── */
+    .defense {
+      padding: 100px 0;
+      border-top: 1px solid #e8e0d8;
+    }
+
+    .defense-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .defense-header .label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #059669;
+      margin-bottom: 16px;
+    }
+
+    .defense-header h2 {
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+
+    .defense-header p {
+      font-size: 16px;
+      color: #64748b;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .defense-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .defense-card {
+      background: #fdfcfa;
+      border: 1px solid #e8e0d8;
+      border-radius: 12px;
+      padding: 32px;
+      transition: all 0.2s;
+    }
+
+    .defense-card:hover {
+      border-color: #dcd4ca;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+
+    .defense-card .rule-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 40px;
+      font-weight: 800;
+      color: #e8e0d8;
+      margin-bottom: 8px;
+    }
+
+    .defense-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 12px;
+    }
+
+    .defense-card p {
+      font-size: 15px;
+      color: #475569;
+      line-height: 1.75;
+    }
+
+    .defense-card p strong { color: #0f172a; }
+
+    .defense-card .example {
+      margin-top: 16px;
+      padding: 16px;
+      background: #f5f0eb;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #64748b;
+      line-height: 1.7;
+      border-left: 3px solid #059669;
+    }
+
+    .defense-card .example strong { color: #059669; }
+
+    /* ── CLOSING ── */
+    .closing {
+      padding: 120px 0 80px;
+      text-align: center;
+      border-top: 1px solid #e8e0d8;
+    }
+
+    .closer {
+      font-size: clamp(22px, 3.5vw, 34px);
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.5;
+      letter-spacing: -0.5px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .closer .dim {
+      color: #94a3b8;
+      font-weight: 400;
+    }
+
+    .closer .green { color: #059669; }
+
+    .timestamp {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: #94a3b8;
+      margin-top: 48px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .disclaimer {
+      margin-top: 40px;
+      font-size: 14px;
+      color: #94a3b8;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+    }
+
+    /* ── TOP NAV ── */
+    .top-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 9998;
+      background: rgba(245, 240, 235, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e8e0d8;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      height: 52px;
+      gap: 8px;
+    }
+
+    .top-nav .nav-brand {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #94a3b8;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-right: auto;
+    }
+
+    .top-nav a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: 7px;
+      transition: all 0.2s;
+      letter-spacing: 0.5px;
+    }
+
+    .top-nav a.nav-active {
+      background: #dc2626;
+      color: #fff;
+    }
+
+    .top-nav a.nav-inactive {
+      color: #64748b;
+      background: #fdfcfa;
+      border: 1px solid #e8e0d8;
+    }
+
+    .top-nav a.nav-inactive:hover {
+      background: #f7f4f0;
+      border-color: #d4ccc4;
+      color: #0f172a;
+    }
+
+    body { padding-top: 52px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .reality-grid, .warnings-grid { grid-template-columns: 1fr; gap: 32px; }
+      .reality-label, .warnings-label { position: static; }
+      .anatomy-grid, .defense-grid { grid-template-columns: 1fr; }
+      .crash-event { grid-template-columns: 1fr; gap: 12px; }
+      .crash-impact { grid-template-columns: repeat(3, 1fr); }
+      .crash-stock-header { flex-wrap: wrap; }
+      .crash-stock-header .current { margin-left: 0; }
+    }
+
+    @media (max-width: 600px) {
+      .crash-panel { padding: 24px; }
+      .crash-impact { grid-template-columns: 1fr; }
+      .crash-prices { flex-direction: column; }
+      .ticker-tab { padding: 10px 16px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+<div class="grain"></div>
+
+<!-- ═══════════════════════════════════ NAVIGATION ═══════════════════════════════════ -->
+<nav class="top-nav">
+  <span class="nav-brand">Investment Research</span>
+  <a href="high_conviction_nasdaq_growth_scenarios.html" class="nav-inactive">📈 Growth Thesis</a>
+  <a href="nasdaq_risk_awareness.html" class="nav-active">⚠️ Risk Awareness</a>
+</nav>
+
+<!-- ═══════════════════════════════════ OPENING ═══════════════════════════════════ -->
+<section class="opening">
+  <div class="container">
+    <div class="opening-label">Risk Awareness Report</div>
+    <h1>
+      Every great stock<br>
+      has a moment<br>
+      that <span class="accent">destroys</span><br>
+      the undisciplined.
+    </h1>
+
+    <p class="opening-text">
+      The other document showed you the upside. The compounding. The life-changing returns. <strong>This is the document most people skip.</strong> Because it shows the other side — the 40%, 60%, 80% drawdowns that happen to <em>the same stocks</em> that eventually deliver generational wealth.
+    </p>
+    <p class="opening-text" style="margin-top: 16px;">
+      The gap between a 10x return and a total wipeout is not the stock you pick. It is <strong>when you enter, how you size, and whether you have a plan for the pain</strong>. NVIDIA, Tesla, Meta — they all created millionaires. They also destroyed accounts. Often in the same year.
+    </p>
+
+    <div class="context-block">
+      <div>
+        <div class="label">The Stakes</div>
+        <div class="stat">$45,000 at risk</div>
+        <div class="sub">A 50% drawdown takes $45K to $22.5K. You now need a 100% gain just to break even. The math of loss is not symmetric.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ THE REALITY CHECK ═══════════════════════════════════ -->
+<section class="reality">
+  <div class="container">
+    <div class="reality-grid">
+      <div class="reality-label">The Reality Check</div>
+      <div class="reality-content">
+        <p>
+          Between 2020 and 2025, every single stock on this list experienced <strong>at least one drawdown of 30% or more</strong>. Half of them dropped over 50%. Two of them crashed more than 75%. These are not penny stocks. These are the biggest, most talked-about companies on the NASDAQ.
+        </p>
+
+        <div class="callout">
+          The cruelest feature of the market is this: <em>stocks crash the hardest exactly when the most people own them</em>. The peak is always crowded. The bottom is always lonely. And the distance between the two is where most investors die.
+        </div>
+
+        <p>
+          Here is what actually happened if you bought these stocks at the worst possible moment. Not hypothetical. Not theoretical. <strong>Real prices. Real drawdowns. Real pain.</strong>
+        </p>
+        <p>
+          The point is not to scare you. The point is to <strong>arm you</strong>. Because the person who understands how bad it can get — and builds a plan for it — is the person who survives to collect the 10x on the other side.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ CRASH EXPLORER ═══════════════════════════════════ -->
+<section class="explorer">
+  <div class="container">
+    <div class="explorer-header">
+      <div class="label">The Crash Explorer</div>
+      <h2>Click a stock. See the damage.</h2>
+      <p>Every major drawdown for your 8 holdings since 2020 — with real prices, real timelines, and the narrative that trapped buyers at the top.</p>
+    </div>
+
+    <div class="ticker-tabs" id="ticker-tabs"></div>
+    <div id="crash-panel"></div>
+  </div>
+</section>
+
+<script>
+const INVEST = 10000;
+
+const CRASHES = {
+  NVDA: {
+    name: 'NVIDIA',
+    current: 212.60,
+    crashes: [
+      {
+        period: 'COVID Crash',
+        peakDate: 'Feb 19, 2020', peakPrice: 7.83,
+        troughDate: 'Mar 16, 2020', troughPrice: 4.89,
+        drawdown: 37.6, recoveryDays: 56,
+        narrative: 'Global pandemic panic hit every stock. NVIDIA dropped with the market despite no fundamental damage to its GPU business. <strong>Pure fear selling.</strong>',
+        why: 'Exogenous shock. No company-specific issue — the entire market crashed in 23 trading days.'
+      },
+      {
+        period: '2022 Bear Market',
+        peakDate: 'Nov 29, 2021', peakPrice: 33.31,
+        troughDate: 'Oct 14, 2022', troughPrice: 11.21,
+        drawdown: 66.3, recoveryDays: 223,
+        narrative: 'Crypto mining demand collapsed. GPU inventory built up. The Fed started the most aggressive rate hike cycle in 40 years. NVIDIA\'s revenue from crypto was evaporating, and the market priced it as a <strong>cyclical semiconductor, not an AI monopoly</strong>.',
+        why: 'Buyers at $33 were pricing in crypto-driven GPU demand that was already peaking. The AI narrative hadn\'t taken hold yet. They bought the hype cycle, not the structural thesis.'
+      },
+      {
+        period: 'DeepSeek Panic',
+        peakDate: 'Jan 6, 2025', peakPrice: 149.38,
+        troughDate: 'Apr 4, 2025', troughPrice: 94.29,
+        drawdown: 36.9, recoveryDays: 82,
+        narrative: 'Chinese AI lab DeepSeek showed AI could be trained efficiently with fewer GPUs. The market panicked: <strong>what if NVIDIA\'s TAM is smaller than expected?</strong> Trade war tariffs added fuel. $600B in market cap evaporated in days.',
+        why: 'Stock had run from $50 to $149 in 12 months. Extreme valuation + efficiency narrative shift + tariff escalation. The narrative was fragile at those multiples.'
+      }
+    ]
+  },
+  AVGO: {
+    name: 'Broadcom',
+    current: 421.86,
+    crashes: [
+      {
+        period: 'COVID Crash',
+        peakDate: 'Feb 12, 2020', peakPrice: 27.88,
+        troughDate: 'Mar 18, 2020', troughPrice: 14.41,
+        drawdown: 48.3, recoveryDays: 110,
+        narrative: 'Broadcom was seen as a legacy chip company with heavy enterprise exposure. <strong>Pandemic lockdowns threatened its entire demand chain.</strong> No one was thinking about AI networking in March 2020.',
+        why: 'Supply chain panic + enterprise spending freeze. The market treated it as a cyclical chip stock.'
+      },
+      {
+        period: '2022 Bear Market',
+        peakDate: 'Dec 27, 2021', peakPrice: 62.33,
+        troughDate: 'Oct 14, 2022', troughPrice: 40.41,
+        drawdown: 35.2, recoveryDays: 215,
+        narrative: 'Rate hikes crushed all semiconductor valuations. Broadcom\'s VMware acquisition created integration uncertainty. The market was pricing in <strong>execution risk + multiple compression</strong> simultaneously.',
+        why: 'Peak semi cycle valuation + massive M&A uncertainty + rising rates. Triple headwind.'
+      },
+      {
+        period: 'AI Reversal',
+        peakDate: 'Dec 16, 2024', peakPrice: 246.58,
+        troughDate: 'Apr 4, 2025', troughPrice: 145.11,
+        drawdown: 41.1, recoveryDays: 59,
+        narrative: 'After a parabolic 3x run in 2024 on AI custom silicon hype, Broadcom got caught in the DeepSeek/tariff double-whammy. <strong>Stocks that go parabolic correct parabolically.</strong>',
+        why: 'Parabolic chart + extreme sentiment + efficiency concerns. The stock had priced in perfection.'
+      }
+    ]
+  },
+  MU: {
+    name: 'Micron Technology',
+    current: 928.41,
+    crashes: [
+      {
+        period: 'COVID Crash',
+        peakDate: 'Feb 19, 2020', peakPrice: 58.51,
+        troughDate: 'Mar 16, 2020', troughPrice: 33.62,
+        drawdown: 42.5, recoveryDays: 245,
+        narrative: 'Memory is the most cyclical segment of semiconductors. Pandemic demand uncertainty + oversupply fears = <strong>brutal selloff</strong>. Memory stocks are always the first to get dumped in fear.',
+        why: 'Cyclical stock in a demand shock. Memory inventory was already elevated pre-COVID.'
+      },
+      {
+        period: '2022 Memory Downturn',
+        peakDate: 'Jan 14, 2022', peakPrice: 95.19,
+        troughDate: 'Sep 26, 2022', troughPrice: 47.95,
+        drawdown: 49.6, recoveryDays: 528,
+        narrative: 'The memory cycle turned viciously. DRAM and NAND spot prices collapsed 30–50%. Micron went from record revenue to <strong>revenue declines and operating losses within two quarters</strong>. Classic semiconductor downcycle — fast, deep, painful.',
+        why: 'Peak cycle earnings at peak cycle multiples. The oldest trap in semis. Revenue was unsustainably inflated by pandemic pull-forward demand.'
+      },
+      {
+        period: 'HBM Reality Check',
+        peakDate: 'Jun 18, 2024', peakPrice: 152.38,
+        troughDate: 'Apr 4, 2025', troughPrice: 64.57,
+        drawdown: 57.6, recoveryDays: 161,
+        narrative: 'Micron peaked on HBM (AI memory) hype, then crashed nearly 58% as <strong>the market questioned whether HBM margins justified the valuation</strong>. Tariff fears and inventory channel checks spooked institutional holders.',
+        why: 'Cyclical stock priced on structural thesis. When margins disappointed even slightly, the market reverted to cyclical punishment.'
+      }
+    ]
+  },
+  MSFT: {
+    name: 'Microsoft',
+    current: 412.67,
+    crashes: [
+      {
+        period: 'COVID Crash',
+        peakDate: 'Feb 10, 2020', peakPrice: 178.37,
+        troughDate: 'Mar 16, 2020', troughPrice: 128.36,
+        drawdown: 28.0, recoveryDays: 84,
+        narrative: 'Even the safest large-cap tech dropped 28%. Cloud spending concerns + general panic. <strong>Microsoft recovered fastest because its thesis was genuinely durable.</strong>',
+        why: 'Market-wide panic. Microsoft was collateral damage — not target damage.'
+      },
+      {
+        period: '2022 Bear Market',
+        peakDate: 'Nov 19, 2021', peakPrice: 330.52,
+        troughDate: 'Nov 3, 2022', troughPrice: 207.73,
+        drawdown: 37.1, recoveryDays: 224,
+        narrative: 'Azure growth was decelerating (from 50%+ to ~30%). Rate hikes compressed tech multiples. MSFT was trading at <strong>35x earnings at the peak — expensive even for Microsoft</strong>. The market recalibrated "quality premium" downward.',
+        why: 'Paid a growth premium during a period when growth was decelerating. Valuation was stretched for even the highest-quality compounder.'
+      },
+      {
+        period: 'AI Capex Anxiety',
+        peakDate: 'Jul 5, 2024', peakPrice: 460.33,
+        troughDate: 'Apr 8, 2025', troughPrice: 351.11,
+        drawdown: 23.7, recoveryDays: 58,
+        narrative: 'Spending $80B+ on AI infrastructure with unclear near-term ROI. The market asked: <strong>is Copilot actually generating revenue, or is this the next metaverse?</strong> Tariff anxiety compounded the selloff.',
+        why: 'Massive capex with uncertain payback period. The market wanted proof of AI monetization, not more investment slides.'
+      }
+    ]
+  },
+  AMZN: {
+    name: 'Amazon',
+    current: 271.85,
+    crashes: [
+      {
+        period: 'Post-COVID Unwind',
+        peakDate: 'Jul 8, 2021', peakPrice: 186.57,
+        troughDate: 'Dec 28, 2022', troughPrice: 81.82,
+        drawdown: 56.1, recoveryDays: 469,
+        narrative: 'Amazon over-hired by 300,000+ people and over-built logistics capacity during COVID. E-commerce growth mean-reverted violently. AWS growth decelerated. <strong>The stock was priced for pandemic-level growth that was never coming back.</strong>',
+        why: 'Peak COVID beneficiary at peak valuation. The pull-forward in e-commerce spending reversed, and Amazon was left with massive overcapacity.'
+      },
+      {
+        period: 'Tariff Shock',
+        peakDate: 'Feb 4, 2025', peakPrice: 242.06,
+        troughDate: 'Apr 21, 2025', troughPrice: 167.32,
+        drawdown: 30.9, recoveryDays: 193,
+        narrative: 'Trade war escalation threatened Amazon\'s entire e-commerce import model. <strong>40%+ of marketplace goods come from Chinese sellers.</strong> Tariff-driven cost increases with no ability to pass through immediately.',
+        why: 'Structural exposure to US-China trade. The market realized tariffs could permanently compress retail margins.'
+      }
+    ]
+  },
+  META: {
+    name: 'Meta Platforms',
+    current: 635.26,
+    crashes: [
+      {
+        period: 'The Metaverse Collapse',
+        peakDate: 'Sep 7, 2021', peakPrice: 379.20,
+        troughDate: 'Nov 3, 2022', troughPrice: 88.22,
+        drawdown: 76.7, recoveryDays: 442,
+        narrative: 'The most spectacular crash of a mega-cap stock in modern history. <strong>Three crises hit simultaneously:</strong> Apple\'s iOS privacy changes destroyed ad targeting ($10B+ revenue impact), TikTok was stealing attention from Instagram, and Zuckerberg bet the company on a metaverse nobody asked for — burning $10B/year on Reality Labs with nothing to show.',
+        why: 'Existential-level narrative collapse. Revenue headwinds (iOS), competitive threats (TikTok), and capital destruction (metaverse) all at once. The market priced in the possibility that Meta was in permanent decline.'
+      },
+      {
+        period: 'Trade War Selloff',
+        peakDate: 'Feb 14, 2025', peakPrice: 733.73,
+        troughDate: 'Apr 21, 2025', troughPrice: 483.15,
+        drawdown: 34.2, recoveryDays: 70,
+        narrative: 'After a historic 7x recovery from the 2022 lows, Meta got caught in trade war/tariff anxiety. <strong>International ad revenue exposure + regulatory risk</strong> in both US and EU spooked holders.',
+        why: 'Valuation re-stretched after a massive run. Any macro shock becomes an excuse to take profits.'
+      }
+    ]
+  },
+  PLTR: {
+    name: 'Palantir',
+    current: 132.51,
+    crashes: [
+      {
+        period: 'Post-IPO Meme Collapse',
+        peakDate: 'Jan 27, 2021', peakPrice: 39.00,
+        troughDate: 'Dec 27, 2022', troughPrice: 6.00,
+        drawdown: 84.6, recoveryDays: 645,
+        narrative: 'The most brutal drawdown on this list. Palantir went public in Sept 2020, got caught up in the meme/Reddit mania of Jan 2021, and then <strong>bled for two straight years</strong>. Lock-up expiry flooded the market with insider shares. The company was burning cash with no clear path to profitability. Revenue growth was real but <strong>$45B valuation on $1B revenue was pure speculation</strong>.',
+        why: 'IPO/meme-driven speculation at absurd valuations. No earnings, no profitability, massive insider selling on lock-up expiry. This was gambling, not investing.'
+      }
+    ]
+  },
+  TSLA: {
+    name: 'Tesla',
+    current: 440.36,
+    crashes: [
+      {
+        period: 'COVID Crash',
+        peakDate: 'Feb 19, 2020', peakPrice: 61.16,
+        troughDate: 'Mar 18, 2020', troughPrice: 24.08,
+        drawdown: 60.6, recoveryDays: 82,
+        narrative: 'Factory shutdowns, demand uncertainty, and Tesla was not yet profitable on a GAAP basis. The market questioned <strong>whether Tesla could survive a recession</strong>. Elon himself later admitted the company was weeks from bankruptcy multiple times.',
+        why: 'Pre-profitability company in a demand shock. The survival thesis was genuinely uncertain.'
+      },
+      {
+        period: 'The Great Unwind',
+        peakDate: 'Nov 4, 2021', peakPrice: 409.97,
+        troughDate: 'Jan 3, 2023', troughPrice: 108.10,
+        drawdown: 73.6, recoveryDays: 708,
+        narrative: 'Tesla peaked at $1.2T market cap with a 300+ P/E. Then everything unraveled. <strong>Elon bought Twitter, distracted leadership, sold $40B+ in TSLA shares, competition intensified from BYD and legacy OEMs, margins compressed from price cuts.</strong> The stock lost 74% in 14 months. Every bullish narrative was systematically dismantled.',
+        why: 'Peak narrative euphoria at impossible valuations. CEO distraction. Fundamental margin compression. Competition arrival. This was every red flag at once.'
+      },
+      {
+        period: 'Political Risk',
+        peakDate: 'Dec 17, 2024', peakPrice: 479.86,
+        troughDate: 'Apr 8, 2025', troughPrice: 221.86,
+        drawdown: 53.8, recoveryDays: 252,
+        narrative: 'Tesla surged on post-election Elon/DOGE speculation, then collapsed. <strong>Brand damage from political polarization tanked European and Chinese sales.</strong> Robotaxi timeline slipped again. The stock that rallied on politics crashed on politics.',
+        why: 'Political narrative premium at extreme valuations. Brand-dependent company with CEO causing brand damage. The thesis contradicted itself.'
+      }
+    ]
+  }
+};
+
+let activeTicker = 'NVDA';
+
+function renderTickerTabs() {
+  const el = document.getElementById('ticker-tabs');
+  el.innerHTML = Object.keys(CRASHES).map(t => {
+    const cls = 'ticker-tab' + (t === activeTicker ? ' active' : '');
+    return `<div class="${cls}" onclick="selectTicker('${t}')">${t}</div>`;
+  }).join('');
+}
+
+function renderCrashPanel() {
+  const stock = CRASHES[activeTicker];
+  let html = `<div class="crash-panel">
+    <div class="crash-stock-header">
+      <span class="ticker">${activeTicker}</span>
+      <span class="name">${stock.name}</span>
+      <span class="current">Current: $${stock.current.toFixed(2)}</span>
+    </div>
+    <div class="crash-timeline">`;
+
+  stock.crashes.forEach(c => {
+    const peakInvest = INVEST;
+    const troughValue = (c.troughPrice / c.peakPrice) * peakInvest;
+    const loss = peakInvest - troughValue;
+    const recoveryMonths = Math.round(c.recoveryDays / 30);
+    const fromTrough = ((stock.current - c.troughPrice) / c.troughPrice * 100).toFixed(0);
+
+    html += `<div class="crash-event">
+      <div class="crash-meta">
+        <div class="crash-period">${c.period}</div>
+        <div class="crash-drawdown">−${c.drawdown.toFixed(0)}%</div>
+        <div class="crash-recovery-badge">↻ ${recoveryMonths} months to recover</div>
+      </div>
+      <div class="crash-details">
+        <div class="crash-prices">
+          <div class="crash-price-item">
+            <div class="crash-price-label">Peak</div>
+            <div class="crash-price-value">$${c.peakPrice.toFixed(2)} · ${c.peakDate}</div>
+          </div>
+          <div class="crash-price-item">
+            <div class="crash-price-label">Trough</div>
+            <div class="crash-price-value" style="color:#dc2626">$${c.troughPrice.toFixed(2)} · ${c.troughDate}</div>
+          </div>
+        </div>
+        <div class="crash-bar-container">
+          <div class="crash-bar" style="width:${c.drawdown}%"></div>
+        </div>
+        <div class="crash-narrative">${c.narrative}</div>
+        <div class="crash-impact">
+          <div class="impact-card">
+            <div class="impact-label">$10K becomes</div>
+            <div class="impact-value loss">$${Math.round(troughValue).toLocaleString()}</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-label">Recovery</div>
+            <div class="impact-value time">${recoveryMonths} months</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-label">From trough to now</div>
+            <div class="impact-value recovery">+${fromTrough}%</div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  });
+
+  html += `</div></div>`;
+  document.getElementById('crash-panel').innerHTML = html;
+}
+
+function selectTicker(t) {
+  activeTicker = t;
+  renderTickerTabs();
+  renderCrashPanel();
+}
+
+renderTickerTabs();
+renderCrashPanel();
+</script>
+
+<!-- ═══════════════════════════════════ ANATOMY OF THE WORST ENTRY ═══════════════════════════════════ -->
+<section class="anatomy">
+  <div class="container">
+    <div class="anatomy-header">
+      <div class="label">Anatomy of The Worst Entry</div>
+      <h2>The story behind each stock's deepest crash</h2>
+      <p>What the hype machine was saying, what was actually happening, how bad it got, and the lesson that will save you next time.</p>
+    </div>
+
+    <div class="anatomy-grid">
+
+      <div class="anatomy-card">
+        <div class="card-top">
+          <span class="card-ticker">NVDA</span>
+          <span class="card-name">NVIDIA</span>
+        </div>
+        <div class="card-crash-stat">−66%</div>
+        <div class="card-dates">Nov 2021 → Oct 2022 · 11 months</div>
+        <div class="anatomy-phase">
+          <div class="phase-label hype">The Hype</div>
+          <div class="phase-text">"GPUs are the future! Crypto mining is printing money! NVIDIA can't make chips fast enough!" Stock tripled in 18 months on crypto + gaming demand.</div>
+        </div>
+        <div class="anatomy-phase">
+          <div class="phase-label reality">The Reality</div>
+          <div class="phase-text"><strong>Crypto mining revenue was cyclical, not structural.</strong> When Ethereum moved to proof-of-stake, GPU mining demand vanished overnight. Excess GPU inventory flooded the market.</div>
+        </div>
+        <div class="anatomy-phase">
+          <div class="phase-label pain">The Pain</div>
+          <div class="phase-text">$10K invested at the peak → <strong>$3,370 at the trough</strong>. For 11 months, every rally was a trap. Crypto was dead, AI hadn't arrived yet. The thesis felt broken.</div>
+        </div>
+        <div class="anatomy-phase">
+          <div class="phase-label lesson">The Lesson</div>
+          <div class="phase-text">Distinguish between <strong>cyclical demand and structural demand</strong>. Crypto mining was cyclical. AI training is structural. The stock recovered because the next demand wave was real — but you couldn't know that in October 2022.</div>
+        </div>
+      </div>
+
+      <div class="anatomy-card">
+        <div class="card-top">
+          <span class="card-ticker">META</span>
+          <span class="card-name">Meta Platforms</span>
+        </div>
+        <div class="card-crash-stat">−77%</div>
+        <div class="card-dates">Sep 2021 → Nov 2022 · 14 months</div>
+        <div class="anatomy-phase">
+          <div class="phase-label hype">The Hype</div>
+          <div class="phase-text">"3 billion users, unstoppable ad machine, and now Zuckerberg is building the METAVERSE — the next computing platform!" Facebook rebranded to Meta at peak euphoria.</div>
+        </div>
+        <div class="anatomy-phase">
+          <div class="phase-label reality">The Reality</div>
+          <div class="phase-text"><strong>Three simultaneous crises:</strong> Apple's iOS 14.5 broke ad tracking ($10B revenue hit), TikTok was stealing young users, and Reality Labs was burning $10B/year with no product anyone wanted.</div>
+        </div>
+        <div class="anatomy-phase">
+          <div class="phase-label pain">The Pain</div>
+          <div class="phase-text">$10K invested at the peak → <strong>$2,330 at the trough</strong>. Meta went from "inevitable monopoly" to "existential crisis" in 14 months. Analysts set $100 price targets. <strong>The obituaries were written.</strong></div>
+        </div>
+        <div class="anatomy-phase">
+          <div class="phase-label lesson">The Lesson</div>
+          <div class="phase-text"><strong>CEO hubris is a risk factor.</strong> When a CEO bets the company on a vision nobody validates (metaverse), and the core business faces headwinds simultaneously — the downside is unlimited. Meta recovered because Zuckerberg eventually pivoted to AI and "efficiency." But many companies don't get a second act.</div>
+        </div>
+      </div>
+
+      <div class="anatomy-card">
+        <div class="card-top">
+          <span class="card-ticker">PLTR</span>
+          <span class="card-name">Palantir</span>
+        </div>
+        <div class="card-crash-stat">−85%</div>
+        <div class="card-dates">Jan 2021 → Dec 2022 · 23 months</div>
+        <div class="anatomy-phase">
+          <div class="phase-label hype">The Hype</div>
+          <div class="phase-text">"Government AI! Reddit loves it! PLTR to the moon! 🚀" Fresh IPO + meme stock mania + mysterious government contracts = the ultimate speculation cocktail.</div>
+        </div>
+        <div class="anatomy-phase">
+          <div class="phase-label reality">The Reality</div>
+          <div class="phase-text"><strong>$45B valuation on $1B revenue with no path to profitability.</strong> Lock-up expiry in Feb 2021 flooded the market with insider shares. Insiders were selling as fast as retail was buying.</div>
+        </div>
+        <div class="anatomy-phase">
+          <div class="phase-label pain">The Pain</div>
+          <div class="phase-text">$10K invested at the peak → <strong>$1,540 at the trough</strong>. The most painful drawdown on this list. Nearly two years of relentless decline. Every bounce was a bull trap. <strong>85% of your money — gone.</strong></div>
+        </div>
+        <div class="anatomy-phase">
+          <div class="phase-label lesson">The Lesson</div>
+          <div class="phase-text"><strong>Never buy a stock because the internet is excited about it.</strong> IPO + meme mania + no profitability + insider selling = a trap designed to transfer money from retail to insiders. The thesis eventually worked (PLTR is now $130+), but it took 3 years of underwater pain.</div>
+        </div>
+      </div>
+
+      <div class="anatomy-card">
+        <div class="card-top">
+          <span class="card-ticker">TSLA</span>
+          <span class="card-name">Tesla</span>
+        </div>
+        <div class="card-crash-stat">−74%</div>
+        <div class="card-dates">Nov 2021 → Jan 2023 · 14 months</div>
+        <div class="anatomy-phase">
+          <div class="phase-label hype">The Hype</div>
+          <div class="phase-text">"FSD is coming! Robotaxis by 2023! Tesla will be a $3T company!" Hertz placed a 100K car order. The stock hit $1.2T market cap at a 300+ P/E.</div>
+        </div>
+        <div class="anatomy-phase">
+          <div class="phase-label reality">The Reality</div>
+          <div class="phase-text"><strong>Elon bought Twitter for $44B</strong>, distracted from Tesla, sold $40B in TSLA shares to fund it. BYD outsold Tesla in China. Margins compressed from aggressive price cuts. Autopilot lawsuits mounted.</div>
+        </div>
+        <div class="anatomy-phase">
+          <div class="phase-label pain">The Pain</div>
+          <div class="phase-text">$10K invested at the peak → <strong>$2,640 at the trough</strong>. Every Tesla bull narrative was systematically destroyed. <strong>It took 708 days — nearly two years — to recover to the previous peak.</strong></div>
+        </div>
+        <div class="anatomy-phase">
+          <div class="phase-label lesson">The Lesson</div>
+          <div class="phase-text"><strong>Key-man risk is real.</strong> When one person IS the company, their distractions become your losses. Also: a 300 P/E prices in a decade of perfection. One stumble and the math doesn't work.</div>
+        </div>
+      </div>
+
+      <div class="anatomy-card">
+        <div class="card-top">
+          <span class="card-ticker">AMZN</span>
+          <span class="card-name">Amazon</span>
+        </div>
+        <div class="card-crash-stat">−56%</div>
+        <div class="card-dates">Jul 2021 → Dec 2022 · 18 months</div>
+        <div class="anatomy-phase">
+          <div class="phase-label hype">The Hype</div>
+          <div class="phase-text">"COVID accelerated e-commerce by 10 years! AWS is unstoppable! Amazon is the everything store — and now it's the everything cloud." Peak pandemic narrative.</div>
+        </div>
+        <div class="anatomy-phase">
+          <div class="phase-label reality">The Reality</div>
+          <div class="phase-text"><strong>COVID pull-forward reversed hard.</strong> Amazon over-hired 300K+ people, over-built warehouse capacity, and e-commerce growth decelerated from 40% to single digits. The "10 years of acceleration" was actually 2 years of pull-forward followed by payback.</div>
+        </div>
+        <div class="anatomy-phase">
+          <div class="phase-label pain">The Pain</div>
+          <div class="phase-text">$10K invested at the peak → <strong>$4,390 at the trough</strong>. Amazon — the company everyone thought was "safe" — cut 27,000 jobs. Revenue growth stalled. <strong>Even dominance doesn't protect against overpaying.</strong></div>
+        </div>
+        <div class="anatomy-phase">
+          <div class="phase-label lesson">The Lesson</div>
+          <div class="phase-text"><strong>Don't mistake temporary acceleration for permanent change.</strong> COVID pulled forward demand that would have taken years. When it normalized, the hangover was brutal. Always ask: "Is this growth rate sustainable, or am I buying a peak?"</div>
+        </div>
+      </div>
+
+      <div class="anatomy-card">
+        <div class="card-top">
+          <span class="card-ticker">MU</span>
+          <span class="card-name">Micron</span>
+        </div>
+        <div class="card-crash-stat">−58%</div>
+        <div class="card-dates">Jun 2024 → Apr 2025 · 10 months</div>
+        <div class="anatomy-phase">
+          <div class="phase-label hype">The Hype</div>
+          <div class="phase-text">"HBM is the next big thing! AI can't work without Micron's memory! This time the cycle is structural, not cyclical!" Peak AI memory narrative.</div>
+        </div>
+        <div class="anatomy-phase">
+          <div class="phase-label reality">The Reality</div>
+          <div class="phase-text"><strong>Memory is always cyclical — even when people say it isn't.</strong> HBM margins disappointed expectations. Tariff fears added pressure. Channel inventory built up faster than demand absorbed it.</div>
+        </div>
+        <div class="anatomy-phase">
+          <div class="phase-label pain">The Pain</div>
+          <div class="phase-text">$10K invested at the peak → <strong>$4,240 at the trough</strong>. The "this time is different" narrative collapsed. Memory investors learned the same lesson they always learn: <strong>the cycle doesn't care about your thesis.</strong></div>
+        </div>
+        <div class="anatomy-phase">
+          <div class="phase-label lesson">The Lesson</div>
+          <div class="phase-text"><strong>"This time is different" is the four most dangerous words in investing.</strong> Cyclical businesses deserve cyclical valuations. If you're going to hold MU, you must accept — and budget for — 40–60% drawdowns as a cost of admission.</div>
+        </div>
+      </div>
+
+      <div class="anatomy-card">
+        <div class="card-top">
+          <span class="card-ticker">AVGO</span>
+          <span class="card-name">Broadcom</span>
+        </div>
+        <div class="card-crash-stat">−48%</div>
+        <div class="card-dates">Feb 2020 (COVID) · 5 weeks</div>
+        <div class="anatomy-phase">
+          <div class="phase-label hype">The Hype</div>
+          <div class="phase-text">"Broadcom is a diversified chip powerhouse. Steady enterprise revenue. Safe dividend play." The "boring but reliable" narrative.</div>
+        </div>
+        <div class="anatomy-phase">
+          <div class="phase-label reality">The Reality</div>
+          <div class="phase-text"><strong>No stock is safe in a liquidity crisis.</strong> When margin calls hit, institutions sell what they can — not what they should. Broadcom's enterprise exposure made it a prime candidate for panic selling.</div>
+        </div>
+        <div class="anatomy-phase">
+          <div class="phase-label pain">The Pain</div>
+          <div class="phase-text">$10K → <strong>$5,170 in 5 weeks</strong>. The speed of the decline made it psychologically devastating. By the time you processed the drop, it was already recovering.</div>
+        </div>
+        <div class="anatomy-phase">
+          <div class="phase-label lesson">The Lesson</div>
+          <div class="phase-text"><strong>Crashes don't ask permission.</strong> They happen faster than you can react. The defense isn't selling faster — it's <strong>position sizing and cash reserves</strong> so you never face forced liquidation.</div>
+        </div>
+      </div>
+
+      <div class="anatomy-card">
+        <div class="card-top">
+          <span class="card-ticker">MSFT</span>
+          <span class="card-name">Microsoft</span>
+        </div>
+        <div class="card-crash-stat">−37%</div>
+        <div class="card-dates">Nov 2021 → Nov 2022 · 12 months</div>
+        <div class="anatomy-phase">
+          <div class="phase-label hype">The Hype</div>
+          <div class="phase-text">"Microsoft is the safest stock in tech. Azure is growing 50%. It's a forever hold." Peak quality-premium narrative.</div>
+        </div>
+        <div class="anatomy-phase">
+          <div class="phase-label reality">The Reality</div>
+          <div class="phase-text"><strong>Even the best company can be overpriced.</strong> At 35x earnings with growth decelerating, the risk-reward was poor. Rising rates mechanically compress the present value of future earnings.</div>
+        </div>
+        <div class="anatomy-phase">
+          <div class="phase-label pain">The Pain</div>
+          <div class="phase-text">$10K → <strong>$6,290</strong>. The "safest" stock on your list still lost 37%. If Microsoft can drop a third, <strong>nothing is immune.</strong></div>
+        </div>
+        <div class="anatomy-phase">
+          <div class="phase-label lesson">The Lesson</div>
+          <div class="phase-text"><strong>Quality is not a substitute for valuation discipline.</strong> A great company at a bad price is a bad investment — at least temporarily. Even Microsoft needs to be bought at reasonable multiples.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ WARNING SIGNS ═══════════════════════════════════ -->
+<section class="warnings">
+  <div class="container">
+    <div class="warnings-grid">
+      <div class="warnings-label">The Warning Signs</div>
+      <div class="warnings-content">
+        <h2>Every crash left fingerprints. Here's what to watch.</h2>
+        <p>
+          None of these crashes were surprises in hindsight. The warning signs were there — but most investors were too euphoric, too anchored, or too lazy to check. <strong>Build these checks into your process.</strong>
+        </p>
+
+        <div class="warning-category">
+          <h3 class="val">🔴 Valuation Warnings</h3>
+          <ul class="warning-list">
+            <li>
+              <span class="warning-icon">⚠</span>
+              <span><strong>P/E above 50x on decelerating growth.</strong> TSLA at 300x. PLTR at 200x. When growth is slowing and multiples are expanding, you're in the danger zone. Growth justifies premium — but <em>decelerating</em> growth at a premium is a trap.</span>
+            </li>
+            <li>
+              <span class="warning-icon">⚠</span>
+              <span><strong>Revenue-only valuation with no path to earnings.</strong> If bulls can only justify the price using revenue multiples because earnings don't exist — that's a red flag, not a feature.</span>
+            </li>
+            <li>
+              <span class="warning-icon">⚠</span>
+              <span><strong>Price-to-Sales above 30x.</strong> PLTR traded at 45x sales at peak. At those levels, even exceptional growth takes years to grow into the valuation.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="warning-category">
+          <h3 class="momentum">🟠 Momentum Warnings</h3>
+          <ul class="warning-list">
+            <li>
+              <span class="warning-icon">⚠</span>
+              <span><strong>Parabolic chart (3x+ in under 12 months).</strong> AVGO went 3x in 2024. TSLA went 3x post-election. NVDA went 3x in late 2024. Parabolic moves always correct — the only question is when and how much.</span>
+            </li>
+            <li>
+              <span class="warning-icon">⚠</span>
+              <span><strong>Stock price far above the 200-day moving average.</strong> When price is 50%+ above the 200MA, the rubber band is stretched. Mean reversion is not a theory — it's physics.</span>
+            </li>
+            <li>
+              <span class="warning-icon">⚠</span>
+              <span><strong>Volume climax on exhaustion gaps.</strong> Massive volume on a gap-up after an extended run often marks the top. This is where institutions sell into retail euphoria.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="warning-category">
+          <h3 class="sentiment">🟣 Sentiment Warnings</h3>
+          <ul class="warning-list">
+            <li>
+              <span class="warning-icon">⚠</span>
+              <span><strong>"Everyone" owns it.</strong> When your Uber driver, your barber, and your cousin are all buying the same stock — you are the exit liquidity. Crowded positioning is the prerequisite for crashes.</span>
+            </li>
+            <li>
+              <span class="warning-icon">⚠</span>
+              <span><strong>Insider selling accelerates.</strong> PLTR insiders sold hundreds of millions at the peak. TSLA's Elon sold $40B+ worth. When the people with the best information are selling, listen.</span>
+            </li>
+            <li>
+              <span class="warning-icon">⚠</span>
+              <span><strong>"This time is different" becomes consensus.</strong> When you hear this about MU's cycle, TSLA's valuation, or any stock's premium — the cycle is about to prove it's exactly the same.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="warning-category">
+          <h3 class="macro">🔵 Macro Warnings</h3>
+          <ul class="warning-list">
+            <li>
+              <span class="warning-icon">⚠</span>
+              <span><strong>The Fed is hiking rates.</strong> Rising rates mechanically compress equity multiples. The 2022 crash wasn't about individual companies — it was about the cost of capital going up. Rates rising = future earnings worth less today.</span>
+            </li>
+            <li>
+              <span class="warning-icon">⚠</span>
+              <span><strong>Yield curve inversion.</strong> When 2-year yields exceed 10-year yields, a recession historically follows within 12–18 months. Not always — but often enough to tighten risk.</span>
+            </li>
+            <li>
+              <span class="warning-icon">⚠</span>
+              <span><strong>Geopolitical escalation with supply chain exposure.</strong> Tariffs, trade wars, and sanctions hit companies like AMZN (Chinese sellers) and MU (DRAM supply concentration) disproportionately.</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ DEFENSE PLAYBOOK ═══════════════════════════════════ -->
+<section class="defense">
+  <div class="container">
+    <div class="defense-header">
+      <div class="label">The Defense Playbook</div>
+      <h2>How to avoid being the person who buys the top</h2>
+      <p>You can't predict crashes. But you can build a system that makes you antifragile — where drawdowns hurt but never destroy.</p>
+    </div>
+
+    <div class="defense-grid">
+
+      <div class="defense-card">
+        <div class="rule-number">01</div>
+        <h3>Never buy a parabolic chart</h3>
+        <p>
+          If a stock has gone up 3x+ in the last 12 months, <strong>you are late</strong>. The best entries come after consolidations — not after vertical moves. Wait for the stock to build a base (6–12 weeks of sideways action) before entering.
+        </p>
+        <div class="example">
+          <strong>Example:</strong> NVDA in Oct 2022 ($11) was a better entry than NVDA in Nov 2021 ($33) — even though the narrative was worse. The chart was base-building, not parabolic. That $11 entry became $212.
+        </div>
+      </div>
+
+      <div class="defense-card">
+        <div class="rule-number">02</div>
+        <h3>Scale in — never all at once</h3>
+        <p>
+          Deploy capital in 3–4 tranches over weeks or months. <strong>No one can consistently time the exact bottom.</strong> Scaling in ensures your average cost is reasonable even if your first entry is wrong.
+        </p>
+        <div class="example">
+          <strong>Example:</strong> Instead of putting $45K into META at $379 in Sept 2021, deploy $11K at $300, $11K at $200, $11K at $150, $11K at $100. Your average: ~$187. Even the worst crash only puts you down 53% instead of 77%.
+        </div>
+      </div>
+
+      <div class="defense-card">
+        <div class="rule-number">03</div>
+        <h3>Set a stop-loss before you enter</h3>
+        <p>
+          Decide your maximum acceptable loss <em>before</em> you buy. <strong>7–10% below your entry for growth stocks. 15–20% for high-volatility names.</strong> If the stock hits your stop, exit mechanically. No renegotiating with yourself.
+        </p>
+        <div class="example">
+          <strong>Example:</strong> Buy TSLA at $300 with a stop at $255 (–15%). If it drops to $255, you lose $2,250 on a $15K position — painful but survivable. Without a stop, that same position went to $108. That's $9,600 gone.
+        </div>
+      </div>
+
+      <div class="defense-card">
+        <div class="rule-number">04</div>
+        <h3>Check the 200-day moving average</h3>
+        <p>
+          <strong>If the stock is below its 200MA, the trend is broken.</strong> Don't try to catch falling knives. Wait for the stock to reclaim the 200MA with volume before entering. This single rule would have kept you out of every major crash on this list.
+        </p>
+        <div class="example">
+          <strong>Example:</strong> META broke below its 200MA in Feb 2022 at ~$300. It didn't reclaim it until Feb 2023 at ~$170. Waiting for confirmation saved you from the $300→$88 drawdown entirely.
+        </div>
+      </div>
+
+      <div class="defense-card">
+        <div class="rule-number">05</div>
+        <h3>Watch insider selling — not insider buying</h3>
+        <p>
+          Insiders buy for one reason: they think the stock is going up. <strong>Insiders sell for many reasons — but clustered selling at peaks is the loudest alarm bell in markets.</strong> Check SEC Form 4 filings before any large entry.
+        </p>
+        <div class="example">
+          <strong>Example:</strong> PLTR insiders dumped hundreds of millions in shares within months of the Jan 2021 peak. Elon sold $40B+ in TSLA through 2022. This wasn't diversification — it was the tell.
+        </div>
+      </div>
+
+      <div class="defense-card">
+        <div class="rule-number">06</div>
+        <h3>Respect the earnings cycle</h3>
+        <p>
+          <strong>Never initiate a large position within 2 weeks of earnings.</strong> Earnings are binary events. If the report is bad, you take the gap down with no chance to exit. Wait for the reaction — then decide.
+        </p>
+        <div class="example">
+          <strong>Example:</strong> META dropped 26% overnight in Feb 2022 on a single earnings miss. If you'd waited 48 hours to assess the reaction, you'd have entered 26% lower — or not at all.
+        </div>
+      </div>
+
+      <div class="defense-card">
+        <div class="rule-number">07</div>
+        <h3>Size positions by conviction AND volatility</h3>
+        <p>
+          <strong>High-conviction doesn't mean high-concentration.</strong> TSLA with 55% conviction and 74% max drawdown should be a smaller position than MSFT with 88% conviction and 37% max drawdown. Size inversely to expected drawdown.
+        </p>
+        <div class="example">
+          <strong>Formula:</strong> Position size = (Account risk %) / (Stop distance %). If you risk 1% of a $45K account ($450) with a 15% stop, your position size is $3,000. Discipline protects capital.
+        </div>
+      </div>
+
+      <div class="defense-card">
+        <div class="rule-number">08</div>
+        <h3>Keep a cash reserve — always</h3>
+        <p>
+          <strong>The best buying opportunities appear when you have no money left.</strong> Keep 15–25% in cash at all times. This isn't "missing returns" — it's ammunition for the moments when great stocks are on sale.
+        </p>
+        <div class="example">
+          <strong>Example:</strong> Having $10K in cash during the Oct 2022 bottom let you buy NVDA at $11, META at $88, or TSLA at $108. Those entries produced 10–20x returns. Cash is not a drag — it's optionality.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ CLOSING ═══════════════════════════════════ -->
+<section class="closing">
+  <div class="container">
+    <p class="closer">
+      Risk is not the enemy.<br>
+      <span class="dim">Ignorance of risk is the enemy.</span><br><br>
+      The stocks on this list <span class="green">created extraordinary wealth.</span><br>
+      They also <span class="accent" style="background:linear-gradient(135deg,#ef4444,#dc2626);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">destroyed the unprepared.</span><br><br>
+      <span class="dim">Know the price. Plan for the pain.<br>Then — and only then — deploy with conviction.</span>
+    </p>
+
+    <div class="timestamp">Risk analysis · Prices as of May 28, 2026 · Source: Yahoo Finance via yfinance</div>
+
+    <div class="disclaimer">
+      This document is educational and based on historical data. Past drawdowns do not predict future drawdowns. The stocks analyzed here may experience larger or different types of losses in the future. All prices are split-adjusted. Do your own research. Own your decisions.
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

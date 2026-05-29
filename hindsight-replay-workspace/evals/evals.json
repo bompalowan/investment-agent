@@ -1,0 +1,23 @@
+{
+  "skill_name": "hindsight-replay",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "hindsight replay MU",
+      "expected_output": "Auto-detect mode finds top 3 entry points for MU in the past year, with composite scores, SEPA scorecards, sentiment divergence analysis, narratives, and master checklist. Report saved to reports/hindsight-MU-*.md",
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "when should I have bought NVDA last 2 years",
+      "expected_output": "Auto-detect mode with 2-year lookback finds top 3 entry points for NVDA, with full reconstruction and cross-entry pattern analysis. Report saved to reports/hindsight-NVDA-*.md",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "replay AAPL on 2025-08-05",
+      "expected_output": "Manual mode reconstructs AAPL on Aug 5 2025 (or nearest trading day). Single entry point with full SEPA scorecard, financial snapshot, sentiment divergence, narrative, and checklist. Report saved to reports/hindsight-AAPL-*.md",
+      "files": []
+    }
+  ]
+}

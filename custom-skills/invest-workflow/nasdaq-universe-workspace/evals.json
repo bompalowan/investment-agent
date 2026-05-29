@@ -1,0 +1,26 @@
+{
+  "skill_name": "nasdaq-universe",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "map NASDAQ",
+      "expected_output": "Full NASDAQ universe scan with sector breakdown, market cap tiers, and comprehensive report saved to reports/",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 1,
+      "prompt": "how many stocks are on NASDAQ? break them down by sector and market cap",
+      "expected_output": "Count of NASDAQ stocks with sector × market cap matrix table, sector metrics, and report file",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 2,
+      "prompt": "show me which NASDAQ sectors have the most mega-cap stocks and best YTD performance",
+      "expected_output": "Filtered analysis showing mega-cap distribution by sector, YTD performance ranking, with specific sectors called out",
+      "files": [],
+      "assertions": []
+    }
+  ]
+}
